@@ -78,7 +78,7 @@
     };
     const favs = (window.OV && window.OV.getFavorites ? window.OV.getFavorites() : []).filter(id => !plan.carreras.includes(id));
     return bloque("Carreras que me interesan", [
-      items.length ? h("ul", { class: "ov-list" }, items) : h("p", { class: "ov-empty", text: "Todavía no elegiste carreras. Podés traerlas desde tus favoritas, desde el asistente o escribir el nombre." }),
+      items.length ? h("ul", { class: "ov-list" }, items) : h("div", { class: "ov-empty-box" }, [h("img", { src: "img/empty-plan.svg", alt: "", class: "empty-illustration", width: 120, height: 93, loading: "lazy" }), h("p", { class: "ov-empty", text: "Todavía no elegiste carreras. Podés traerlas desde tus favoritas, desde el asistente o escribir el nombre." })]),
       h("div", { class: "ov-inline-form ov-no-print" }, [input, dl, h("button", { type: "button", class: "ov-btn", onclick: agregar }, "Agregar")]),
       err,
       h("div", { class: "ov-actions ov-no-print" }, [

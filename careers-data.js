@@ -1106,6 +1106,7 @@ const DATOS_PERMANENCIA = {
 const CAREERS = [
   {
     "id": "abogacia",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Abogacía",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": [
@@ -1235,6 +1236,7 @@ const CAREERS = [
   },
   {
     "id": "actuario-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Actuario",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -1334,6 +1336,7 @@ const CAREERS = [
   },
   {
     "id": "analista-en-relaciones-laborales-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Analista en Relaciones Laborales",
     "categoria": "Ciencias Económicas",
     "institucion": "unne-eco",
@@ -1425,6 +1428,7 @@ const CAREERS = [
   },
   {
     "id": "analista-programador-universitario-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Analista Programador Universitario",
     "categoria": "Tecnología",
     "institucion": "unne-exa",
@@ -1512,6 +1516,7 @@ const CAREERS = [
   },
   {
     "id": "analista-quimico-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Analista Químico",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-exa",
@@ -1605,6 +1610,7 @@ const CAREERS = [
   },
   {
     "id": "analista-universitario-contable",
+    "modalidadTipo": ["presencial"],
     "nombre": "Analista Universitario Contable",
     "categoria": "Ciencias Económicas",
     "institucion": "ucp",
@@ -1693,6 +1699,7 @@ const CAREERS = [
   },
   {
     "id": "analista-universitario-en-administracion-de-empresas",
+    "modalidadTipo": ["presencial"],
     "nombre": "Analista Universitario en Administración de Empresas",
     "categoria": "Ciencias Económicas",
     "institucion": "ucp",
@@ -1785,6 +1792,7 @@ const CAREERS = [
   },
   {
     "id": "analista-universitario-en-comercio-internacional",
+    "modalidadTipo": ["presencial"],
     "nombre": "Analista Universitario en Comercio Internacional",
     "categoria": "Ciencias Económicas",
     "institucion": "ucp",
@@ -1872,6 +1880,7 @@ const CAREERS = [
   },
   {
     "id": "archivista-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Archivista",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unne-hum",
@@ -1959,6 +1968,7 @@ const CAREERS = [
   },
   {
     "id": "armada-argentina",
+    "modalidadTipo": ["presencial"],
     "nombre": "Armada Argentina (ARA)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -2066,6 +2076,7 @@ const CAREERS = [
   },
   {
     "id": "arquitectura-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Arquitectura",
     "categoria": "Ingeniería",
     "institucion": [
@@ -2170,6 +2181,7 @@ const CAREERS = [
   },
   {
     "id": "auxiliar-docente",
+    "modalidadTipo": ["presencial"],
     "nombre": "Auxiliar Docente",
     "categoria": "Educación",
     "institucion": "iset",
@@ -2256,6 +2268,7 @@ const CAREERS = [
   },
   {
     "id": "bibliotecario-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Bibliotecario",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unne-hum",
@@ -2342,6 +2355,7 @@ const CAREERS = [
   },
   {
     "id": "bioquimica-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Bioquímica",
     "categoria": "Salud",
     "institucion": "unne-exa",
@@ -2433,6 +2447,7 @@ const CAREERS = [
   },
   {
     "id": "ciencias-veterinarias",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ciencias Veterinarias",
     "categoria": "Salud",
     "institucion": [
@@ -2550,6 +2565,7 @@ const CAREERS = [
   },
   {
     "id": "contador-publico",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Contador Público",
     "categoria": "Ciencias Económicas",
     "institucion": [
@@ -2965,6 +2981,7 @@ const CAREERS = [
   },
   {
     "id": "diseno-grafico-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Diseño Gráfico",
     "categoria": "Diseño y Comunicación",
     "institucion": "unne-fau",
@@ -3234,6 +3251,7 @@ const CAREERS = [
   },
   {
     "id": "educador-sanitario-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Educador Sanitario",
     "categoria": "Salud",
     "institucion": "unse-fhu",
@@ -3317,6 +3335,7 @@ const CAREERS = [
   },
   {
     "id": "ejercito-argentino",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ejército Argentino (EA)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -3425,6 +3444,7 @@ const CAREERS = [
   },
   {
     "id": "enfermeria-pregrado-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Enfermería (pregrado)",
     "categoria": "Salud",
     "institucion": [
@@ -3539,6 +3559,7 @@ const CAREERS = [
   },
   {
     "id": "escribania-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Escribanía (para Abogados)",
     "categoria": "Derecho y Seguridad",
     "institucion": "siglo21",
@@ -3812,6 +3833,7 @@ const CAREERS = [
   },
   {
     "id": "estimulacion-temprana",
+    "modalidadTipo": ["presencial"],
     "nombre": "Estimulación Temprana",
     "categoria": "Salud",
     "institucion": "iset",
@@ -3901,6 +3923,7 @@ const CAREERS = [
   },
   {
     "id": "farmacia",
+    "modalidadTipo": ["presencial"],
     "nombre": "Farmacia",
     "categoria": "Salud",
     "institucion": [
@@ -4017,6 +4040,7 @@ const CAREERS = [
   },
   {
     "id": "fuerza-aerea-argentina",
+    "modalidadTipo": ["presencial"],
     "nombre": "Fuerza Aérea Argentina (FAA)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -4126,6 +4150,7 @@ const CAREERS = [
   },
   {
     "id": "gendarmeria-nacional-argentina",
+    "modalidadTipo": ["presencial"],
     "nombre": "Gendarmería Nacional Argentina (GNA)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -4232,6 +4257,7 @@ const CAREERS = [
   },
   {
     "id": "geologia-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Geología",
     "categoria": "Ciencias Exactas y Naturales",
     "institucion": "unsa-nat",
@@ -4327,6 +4353,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-agronomica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Agronómica",
     "categoria": "Ingeniería",
     "descripcionBreve": "Aplica ciencia y tecnología a la producción agrícola, el suelo y los recursos naturales.",
@@ -4460,6 +4487,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-civil-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Civil",
     "categoria": "Ingeniería",
     "institucion": [
@@ -4577,6 +4605,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-electrica-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Eléctrica",
     "categoria": "Ingeniería",
     "institucion": [
@@ -4684,6 +4713,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-electromecanica-utnfrre",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Electromecánica",
     "categoria": "Ingeniería",
     "institucion": [
@@ -4811,6 +4841,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-agrimensura-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Agrimensura",
     "categoria": "Ingeniería",
     "institucion": [
@@ -4916,6 +4947,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-alimentos",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Alimentos",
     "categoria": "Ingeniería",
     "descripcionBreve": "Diseña y controla los procesos de producción, conservación y calidad de los alimentos.",
@@ -5032,6 +5064,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-electronica-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Electrónica",
     "categoria": "Ingeniería",
     "institucion": [
@@ -5139,6 +5172,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-industrias-forestales-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Industrias Forestales",
     "categoria": "Ingeniería",
     "institucion": "unse-fcf",
@@ -5227,6 +5261,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-perforaciones-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Perforaciones",
     "categoria": "Ingeniería",
     "institucion": "unsa-nat",
@@ -5320,6 +5355,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-recursos-naturales-y-medio-ambiente-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Recursos Naturales y Medio Ambiente",
     "categoria": "Ingeniería",
     "institucion": "unsa-nat",
@@ -5415,6 +5451,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-en-sistemas-de-informacion",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería en Sistemas de Información",
     "categoria": "Ingeniería",
     "descripcionBreve": "Diseña, desarrolla y gestiona software y sistemas informáticos para empresas y organismos. Se dicta en UNCAUS (5 años) y en UTN FRRE (5 años, modalidad presencial).",
@@ -5533,6 +5570,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-forestal-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Forestal",
     "categoria": "Ingeniería",
     "institucion": [
@@ -5640,6 +5678,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-hidraulica-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Hidráulica",
     "categoria": "Ingeniería",
     "institucion": "unse-fce",
@@ -5732,6 +5771,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-industrial",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Industrial",
     "categoria": "Ingeniería",
     "descripcionBreve": "Optimiza procesos productivos, logísticos y de gestión para que las organizaciones funcionen de forma más eficiente.",
@@ -5863,6 +5903,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-mecanica-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Mecánica",
     "categoria": "Ingeniería",
     "institucion": "unne-ing",
@@ -5954,6 +5995,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-quimica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Química",
     "categoria": "Ingeniería",
     "descripcionBreve": "Diseña y opera procesos industriales que transforman materias primas en productos químicos, energéticos o de consumo. Se dicta en UNCAUS (5 años) y en UTN FRRE (5 años, modalidad presencial).",
@@ -6079,6 +6121,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-vial-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Vial",
     "categoria": "Ingeniería",
     "institucion": "unse-fce",
@@ -6170,6 +6213,7 @@ const CAREERS = [
   },
   {
     "id": "ingenieria-zootecnista",
+    "modalidadTipo": ["presencial"],
     "nombre": "Ingeniería Zootecnista",
     "categoria": "Ingeniería",
     "descripcionBreve": "Se especializa en la producción, genética y bienestar de animales de granja para optimizar su rendimiento.",
@@ -6285,6 +6329,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-administracion",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Licenciatura en Administración",
     "categoria": "Ciencias Económicas",
     "institucion": [
@@ -6497,6 +6542,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-administracion-agraria-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Administración Agraria",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -6710,6 +6756,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-infraestructura-tecnologica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Administración de Infraestructura Tecnológica",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -6803,6 +6850,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-administracion-servicios-salud-ccc-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Administración de Servicios de Salud (CCC)",
     "categoria": "Salud",
     "institucion": "siglo21",
@@ -6900,6 +6948,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-administracion-hotelera-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Administración Hotelera",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "siglo21",
@@ -6993,6 +7042,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-administracion-publica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Administración Pública (Siglo 21)",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -7089,6 +7139,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-administracion-rural-utnfrrq",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Administración Rural",
     "categoria": "Ciencias Económicas",
     "institucion": "utn-frrq",
@@ -7183,6 +7234,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-administracion-rural-utnfrre",
+    "modalidadTipo": ["presencial"],
     "modalidadTipo": null,
     "nombre": "Licenciatura en Administración Rural (UTN FRRE)",
     "categoria": "Ciencias Económicas",
@@ -7284,6 +7336,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-administracion-y-gestion-agropecuaria-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Administración y Gestión Agropecuaria (CCC)",
     "categoria": "Ciencias Económicas",
     "institucion": "unne-vet",
@@ -7377,6 +7430,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-agroinformatica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Agroinformática",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -7472,6 +7526,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-ambiente-energias-renovables-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Ambiente y Energías Renovables",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "siglo21",
@@ -7565,6 +7620,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-analisis-de-sistemas-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Análisis de Sistemas",
     "categoria": "Tecnología",
     "institucion": "unsa-exa",
@@ -7663,6 +7719,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-antropologia-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Antropología",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unsa-hum",
@@ -7758,6 +7815,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-antropologia-organizacional-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Antropología Organizacional",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "siglo21",
@@ -7855,6 +7913,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-artes-combinadas-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Artes Combinadas",
     "categoria": "Diseño y Comunicación",
     "institucion": "unne-artes",
@@ -7941,6 +8000,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-bioinformatica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Bioinformática",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -8035,6 +8095,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-biotecnologia",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Biotecnología",
     "categoria": "Salud",
     "institucion": [
@@ -8151,6 +8212,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-bromatologia-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Bromatología",
     "categoria": "Salud",
     "institucion": [
@@ -8256,6 +8318,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-ciencia-de-datos-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Ciencia de Datos",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -8355,6 +8418,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-ciencia-politica-gobierno-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Ciencia Política y Gobierno",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "siglo21",
@@ -8454,6 +8518,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ciencias-biologicas-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias Biológicas",
     "categoria": "Ciencias Exactas y Naturales",
     "institucion": [
@@ -8559,6 +8624,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ciencias-de-la-comunicacion-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias de la Comunicación",
     "categoria": "Diseño y Comunicación",
     "institucion": "unsa-hum",
@@ -8650,6 +8716,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ciencias-de-la-educacion-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias de la Educación",
     "categoria": "Educación",
     "institucion": [
@@ -8756,6 +8823,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ciencias-de-la-informacion-archivologia-o-bibliotecologia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias de la Información (Archivología o Bibliotecología)",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unne-hum",
@@ -8841,6 +8909,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ciencias-fisicas-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias Físicas",
     "categoria": "Ciencias Exactas y Naturales",
     "institucion": "unne-exa",
@@ -8928,6 +8997,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ciencias-quimicas-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias Químicas",
     "categoria": "Ciencias Exactas y Naturales",
     "institucion": "unne-exa",
@@ -9018,6 +9088,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-ciencias-tecnologia-alimentos-unl",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ciencias y Tecnología de los Alimentos (Ciclo de Licenciatura)",
     "categoria": "Tecnología",
     "institucion": "unl-cura",
@@ -9116,6 +9187,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-comercializacion-marketing-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Comercialización - Marketing",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -9215,6 +9287,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-comercio-exterior-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Comercio Exterior",
     "categoria": "Ciencias Económicas",
     "institucion": [
@@ -9324,6 +9397,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-comercio-internacional",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Licenciatura en Comercio Internacional",
     "categoria": "Ciencias Económicas",
     "institucion": [
@@ -9430,6 +9504,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-comunicacion-social-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Comunicación Social",
     "categoria": "Diseño y Comunicación",
     "institucion": "unne-hum",
@@ -9522,6 +9597,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-cooperativismo-y-mutualismo-unse",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Cooperativismo y Mutualismo",
     "categoria": "Ciencias Económicas",
     "institucion": "unse-fhu",
@@ -9610,6 +9686,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-criminalistica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Criminalística",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -9727,6 +9804,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-criminologia-seguridad-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Criminología y Seguridad",
     "categoria": "Derecho y Seguridad",
     "institucion": "siglo21",
@@ -9824,6 +9902,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-negocios-inmobiliarios-ccc-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Desarrollo de Negocios Inmobiliarios (Ciclo de Complementación Curricular)",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -9916,6 +9995,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-diseno-muebles-interiores-ucp",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Diseño de Muebles e Interiores",
     "categoria": "Diseño y Comunicación",
     "institucion": "ucp",
@@ -10010,6 +10090,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-diseno-grafico-multimedia-ucp",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Diseño Gráfico y Multimedia",
     "categoria": "Diseño y Comunicación",
     "institucion": "ucp",
@@ -10106,6 +10187,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-diseno-industrial-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Diseño Industrial",
     "categoria": "Diseño y Comunicación",
     "institucion": "unne-fau",
@@ -10194,6 +10276,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-diseno-animacion-digital-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Diseño y Animación Digital",
     "categoria": "Diseño y Comunicación",
     "institucion": "siglo21",
@@ -10293,6 +10376,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ecologia-y-conservacion-del-ambiente-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Ecología y Conservación del Ambiente",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "unse-fcf",
@@ -10381,6 +10465,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-economia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Economía",
     "categoria": "Ciencias Económicas",
     "institucion": [
@@ -10486,6 +10571,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-educacion-ccc-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Educación (CCC)",
     "categoria": "Educación",
     "institucion": [
@@ -10746,6 +10832,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-educacion-inicial-ccc-uncaus",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Educación Inicial",
     "categoria": "Educación",
     "institucion": [
@@ -10851,6 +10938,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-educacion-intercultural-ccc-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Educación Intercultural (CCC)",
     "categoria": "Educación",
     "institucion": "unse-fhu",
@@ -10934,6 +11022,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-educacion-para-la-salud-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Educación para la Salud",
     "categoria": "Educación",
     "institucion": "unse-fhu",
@@ -11102,6 +11191,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-educacion-primaria-ccc-unse",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Educación Primaria (CCC)",
     "categoria": "Educación",
     "institucion": "unse-eie",
@@ -11187,6 +11277,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-educacion-nuevas-tecnologias-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Educación y Nuevas Tecnologías",
     "categoria": "Educación",
     "institucion": "siglo21",
@@ -11281,6 +11372,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-emprendimiento-ccc-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Emprendimiento (CCC)",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -11369,6 +11461,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-energias-renovables-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Energías Renovables",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "unsa-exa",
@@ -11461,6 +11554,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-enfermeria-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Enfermería",
     "categoria": "Salud",
     "institucion": [
@@ -11579,6 +11673,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-ensenanza-de-la-biologia-ciclo-de-licenciatura-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Enseñanza de la Biología (Ciclo de Licenciatura)",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unse-fcf",
@@ -11663,6 +11758,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-estudios-internacionales",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Estudios Internacionales",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "uncaus",
@@ -11760,6 +11856,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-filosofia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Filosofía",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": [
@@ -11867,6 +11964,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-filosofia-ccc-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Filosofía (CCC)",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unse-fhu",
@@ -11950,6 +12048,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-finanzas-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Finanzas",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -12050,6 +12149,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-fisica-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Física",
     "categoria": "Ciencias Exactas y Naturales",
     "institucion": "unsa-exa",
@@ -12142,6 +12242,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-geografia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Geografía",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": [
@@ -12246,6 +12347,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-gerontologia-ccc-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Gerontología (CCC)",
     "categoria": "Salud",
     "institucion": "siglo21",
@@ -12343,6 +12445,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-gestion-ambiental-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Gestión Ambiental (Siglo 21)",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "siglo21",
@@ -12438,6 +12541,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-gestion-de-la-informacion-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Gestión de la Información",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -12534,6 +12638,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-gestion-de-rrhh-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Gestión de Recursos Humanos",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -12633,6 +12738,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-gestion-educativa-ccc-unse",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Gestión Educativa (CCC)",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unse-eie",
@@ -12798,6 +12904,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-gestion-turistica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Gestión Turística",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "siglo21",
@@ -12892,6 +12999,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-gestion-y-desarrollo-cultural-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Gestión y Desarrollo Cultural",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unne-artes",
@@ -12979,6 +13087,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-hidrocarburos-geociencias-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Hidrocarburos y Geociencias",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "siglo21",
@@ -13074,6 +13183,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-hidrologia-subterranea-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Hidrología Subterránea",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "unse-fce",
@@ -13272,6 +13382,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-higiene-seguridad-trabajo-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Higiene, Seguridad y Medio Ambiente del Trabajo",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "siglo21",
@@ -13365,6 +13476,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-historia",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Historia",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": [
@@ -13482,6 +13594,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-informatica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Informática",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -13577,6 +13690,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-ia-robotica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Inteligencia Artificial y Robótica",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -13675,6 +13789,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-inteligencia-de-negocios-digitales-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Inteligencia de Negocios Digitales",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -13776,6 +13891,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-kinesiologia-y-fisiatria-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Kinesiología y Fisiatría",
     "categoria": "Salud",
     "institucion": "unne-med",
@@ -13866,6 +13982,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-letras-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Letras",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": [
@@ -13979,6 +14096,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-logistica-global-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Logística Global",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -14078,6 +14196,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-matematica-siglo21",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Licenciatura en Matemática",
     "categoria": "Tecnología",
     "institucion": [
@@ -14194,6 +14313,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-matematica-ccc-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Matemática (CCC)",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unse-fce",
@@ -14277,6 +14397,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-nutricion",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Nutrición",
     "categoria": "Salud",
     "institucion": [
@@ -14408,6 +14529,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-obstetricia-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Obstetricia",
     "categoria": "Salud",
     "institucion": "unse-fhu",
@@ -14496,6 +14618,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-periodismo-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Periodismo",
     "categoria": "Diseño y Comunicación",
     "institucion": "siglo21",
@@ -14591,6 +14714,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-periodismo-ccc-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Periodismo (CCC)",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unse-fhu",
@@ -14677,6 +14801,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-produccion-de-bioimagenes-utnfrre",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Producción de Bioimágenes — Ciclo de Complementación (UTN FRRE)",
     "categoria": "Salud",
     "institucion": "utn-frre",
@@ -14882,6 +15007,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-psicopedagogia",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Licenciatura en Psicopedagogía",
     "categoria": "Educación",
     "institucion": [
@@ -14997,6 +15123,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-publicidad-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Publicidad",
     "categoria": "Diseño y Comunicación",
     "institucion": "siglo21",
@@ -15096,6 +15223,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-quimica-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Química",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": [
@@ -15198,6 +15326,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-relaciones-internacionales-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Relaciones Internacionales",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "siglo21",
@@ -15297,6 +15426,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-relaciones-laborales-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Relaciones Laborales",
     "categoria": "Ciencias Económicas",
     "institucion": "unne-eco",
@@ -15391,6 +15521,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-relaciones-publicas-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Relaciones Públicas e Institucionales",
     "categoria": "Diseño y Comunicación",
     "institucion": "siglo21",
@@ -15488,6 +15619,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-seguridad-informatica-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Licenciatura en Seguridad Informática",
     "categoria": "Tecnología",
     "institucion": "siglo21",
@@ -15704,6 +15836,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-sistemas-de-informacion-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Sistemas de Información",
     "categoria": "Tecnología",
     "institucion": [
@@ -16111,6 +16244,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-terapia-ocupacional-siglo21",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Licenciatura en Terapia Ocupacional y Desarrollo Humano",
     "categoria": "Salud",
     "institucion": "siglo21",
@@ -16208,6 +16342,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-trabajo-social-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Trabajo Social",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "unse-fhu",
@@ -16304,6 +16439,7 @@ const CAREERS = [
   },
   {
     "id": "licenciatura-en-turismo-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Licenciatura en Turismo",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "unne-artes",
@@ -16581,6 +16717,7 @@ const CAREERS = [
   },
   {
     "id": "martillero-publico-y-corredor-de-comercio-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Martillero Público y Corredor de Comercio",
     "categoria": "Derecho y Seguridad",
     "institucion": "unne-der",
@@ -16668,6 +16805,7 @@ const CAREERS = [
   },
   {
     "id": "martillero-corredor-publico-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Martillero, Corredor Público y Corredor Inmobiliario",
     "categoria": "Ciencias Económicas",
     "institucion": "siglo21",
@@ -16766,6 +16904,7 @@ const CAREERS = [
   },
   {
     "id": "medicina",
+    "modalidadTipo": ["presencial"],
     "nombre": "Medicina",
     "categoria": "Salud",
     "institucion": [
@@ -16898,6 +17037,7 @@ const CAREERS = [
   },
   {
     "id": "ciclo-de-complementacion-de-notariado-para-abogados-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Notariado para Abogados (CCC)",
     "categoria": "Derecho y Seguridad",
     "institucion": "unne-der",
@@ -16981,6 +17121,7 @@ const CAREERS = [
   },
   {
     "id": "odontologia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Odontología",
     "categoria": "Salud",
     "institucion": "unne-odn",
@@ -17166,6 +17307,7 @@ const CAREERS = [
   },
   {
     "id": "policia-de-la-provincia-del-chaco",
+    "modalidadTipo": ["presencial"],
     "nombre": "Policía de la Provincia del Chaco",
     "categoria": "Derecho y Seguridad",
     "institucion": "issp-chaco",
@@ -17273,6 +17415,7 @@ const CAREERS = [
   },
   {
     "id": "policia-de-seguridad-aeroportuaria",
+    "modalidadTipo": ["presencial"],
     "nombre": "Policía de Seguridad Aeroportuaria (PSA)",
     "categoria": "Derecho y Seguridad",
     "institucion": "psa-issa",
@@ -17370,6 +17513,7 @@ const CAREERS = [
   },
   {
     "id": "policia-federal-argentina",
+    "modalidadTipo": ["presencial"],
     "nombre": "Policía Federal Argentina (PFA)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -17476,6 +17620,7 @@ const CAREERS = [
   },
   {
     "id": "prefectura-naval-argentina",
+    "modalidadTipo": ["presencial"],
     "nombre": "Prefectura Naval Argentina (PNA)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -17583,6 +17728,7 @@ const CAREERS = [
   },
   {
     "id": "procurador-siglo21",
+    "modalidadTipo": ["presencial", "virtual"],
     "nombre": "Procurador",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -17686,6 +17832,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-de-educacion-especial",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado de Educación Especial",
     "categoria": "Educación",
     "institucion": "ies-juan-mantovani",
@@ -17776,6 +17923,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-de-educacion-especial-sordos-hipoacusicos",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado de Educación Especial con Orientación en Sordos e Hipoacúsicos",
     "categoria": "Educación",
     "institucion": "don-orione",
@@ -17860,6 +18008,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-de-educacion-primaria",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado de Educación Primaria",
     "categoria": "Educación",
     "institucion": "ies-juan-mantovani",
@@ -17950,6 +18099,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-lengua-y-literatura",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado de Educación Secundaria en Lengua y Literatura",
     "categoria": "Educación",
     "institucion": "nuestra-senora-misericordia",
@@ -18040,6 +18190,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-de-artes-visuales",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado de Educación Superior en Artes Visuales (Grabado, Pintura o Escultura)",
     "categoria": "Educación",
     "institucion": "ies-juan-mantovani",
@@ -18128,6 +18279,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-de-ingles",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado de Inglés",
     "categoria": "Educación",
     "institucion": "ies-juan-mantovani",
@@ -18221,6 +18373,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-bibliotecologia",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Bibliotecología",
     "categoria": "Educación",
     "institucion": "ies-juan-mantovani",
@@ -18312,6 +18465,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-biologia",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Biología",
     "categoria": "Educación",
     "institucion": [
@@ -18422,6 +18576,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-ciencias-biologicas-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Ciencias Biológicas",
     "categoria": "Educación",
     "institucion": "unsa-nat",
@@ -18514,6 +18669,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-ciencias-de-la-educacion",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Ciencias de la Educación",
     "categoria": "Educación",
     "institucion": [
@@ -18626,6 +18782,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-ciencias-politicas",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Ciencias Políticas",
     "categoria": "Educación",
     "institucion": "don-orione",
@@ -18715,6 +18872,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-ciencias-quimicas-y-del-ambiente-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Ciencias Químicas y del Ambiente",
     "categoria": "Educación",
     "institucion": "unne-exa",
@@ -18800,6 +18958,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-educacion-especial-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Educación Especial",
     "categoria": "Educación",
     "institucion": "unaf-hum",
@@ -18887,6 +19046,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-filosofia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Filosofía",
     "categoria": "Educación",
     "institucion": [
@@ -18986,6 +19146,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-fisica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Física",
     "categoria": "Educación",
     "institucion": [
@@ -19108,6 +19269,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-geografia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Geografía",
     "categoria": "Educación",
     "institucion": [
@@ -19208,6 +19370,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-historia",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Historia",
     "categoria": "Educación",
     "institucion": [
@@ -19323,6 +19486,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-informatica-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Informática",
     "categoria": "Educación",
     "institucion": "unse-fce",
@@ -19408,6 +19572,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-letras-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Letras",
     "categoria": "Educación",
     "institucion": [
@@ -19519,6 +19684,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-matematica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Matemática",
     "categoria": "Educación",
     "institucion": [
@@ -19645,6 +19811,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-nivel-inicial",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Nivel Inicial (Educación Inicial)",
     "categoria": "Educación",
     "institucion": [
@@ -19751,6 +19918,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-quimica-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Química",
     "categoria": "Educación",
     "institucion": [
@@ -19857,6 +20025,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-teatro",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en Teatro",
     "categoria": "Educación",
     "institucion": "ies-juan-mantovani",
@@ -19946,6 +20115,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-en-tics",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado en TICs",
     "categoria": "Educación",
     "institucion": "don-orione",
@@ -20038,6 +20208,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-universitario-en-educacion-para-la-salud-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Profesorado Universitario en Educación para la Salud",
     "categoria": "Educación",
     "institucion": "unse-fhu",
@@ -20124,6 +20295,7 @@ const CAREERS = [
   },
   {
     "id": "profesorado-universitario-ccc-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Profesorado Universitario para el Nivel Secundario y Superior (CCC)",
     "categoria": "Educación",
     "institucion": "siglo21",
@@ -20212,6 +20384,7 @@ const CAREERS = [
   },
   {
     "id": "programador-universitario-en-informatica-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Programador Universitario en Informática",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fce",
@@ -20298,6 +20471,7 @@ const CAREERS = [
   },
   {
     "id": "psicopedagogia-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Psicopedagogía",
     "categoria": "Educación",
     "institucion": "unaf-hum",
@@ -20386,6 +20560,7 @@ const CAREERS = [
   },
   {
     "id": "psicopedagogia-terciaria",
+    "modalidadTipo": ["presencial"],
     "nombre": "Psicopedagogía (Formación terciaria)",
     "categoria": "Educación",
     "institucion": "iset",
@@ -20473,6 +20648,7 @@ const CAREERS = [
   },
   {
     "id": "servicio-penitenciario-provincial-del-chaco",
+    "modalidadTipo": ["presencial"],
     "nombre": "Servicio Penitenciario de la Provincia del Chaco",
     "categoria": "Derecho y Seguridad",
     "institucion": "spp-chaco",
@@ -20573,6 +20749,7 @@ const CAREERS = [
   },
   {
     "id": "servicio-penitenciario-federal",
+    "modalidadTipo": ["presencial"],
     "nombre": "Servicio Penitenciario Federal (SPF)",
     "categoria": "Derecho y Seguridad",
     "institucion": [
@@ -20676,6 +20853,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-gestion-tributaria-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Administración y Gestión Tributaria",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -20768,6 +20946,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-ciencias-sociales-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Ciencias Sociales",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fhu",
@@ -20852,6 +21031,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-direccion-equipos-de-ventas-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Dirección de Equipos de Ventas",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -20946,6 +21126,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-protocolo-eventos-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Dirección de Protocolo, Organización de Eventos y Relaciones Públicas",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -21042,6 +21223,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-diseno-de-imagen-sonido-y-multimedia-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Diseño de Imagen, Sonido y Multimedia",
     "categoria": "Tecnicaturas",
     "institucion": "unne-artes",
@@ -21129,6 +21311,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-gestion-contable-impositiva-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Gestión Contable e Impositiva",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -21216,6 +21399,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-gestion-empresas-familiares-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Gestión de Empresas Familiares",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -21305,6 +21489,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-gestion-de-la-administracion-central-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Gestión de la Administración Central",
     "categoria": "Tecnicaturas",
     "institucion": "unne-der",
@@ -21389,6 +21574,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-gestion-judicial-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Gestión Judicial",
     "categoria": "Tecnicaturas",
     "institucion": "unne-der",
@@ -21472,6 +21658,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-gestion-municipal-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Gestión Municipal",
     "categoria": "Tecnicaturas",
     "institucion": "unne-der",
@@ -21556,6 +21743,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-gestion-parlamentaria-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Gestión Parlamentaria",
     "categoria": "Tecnicaturas",
     "institucion": "unne-der",
@@ -21641,6 +21829,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-gestion-y-desarrollo-cultural-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Gestión y Desarrollo Cultural",
     "categoria": "Tecnicaturas",
     "institucion": "unne-artes",
@@ -21722,6 +21911,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-informatica-de-gestion-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Informática de Gestión",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-exa",
@@ -21813,6 +22003,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-escena-del-crimen-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Investigación de la Escena del Crimen",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -21903,6 +22094,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-negocios-agroecologicos-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Negocios Agroecológicos",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -21994,6 +22186,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-periodismo-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Periodismo",
     "categoria": "Tecnicaturas",
     "institucion": "unne-hum",
@@ -22081,6 +22274,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-protesis-dental-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Prótesis Dental",
     "categoria": "Tecnicaturas",
     "institucion": "unaf-salud",
@@ -22169,6 +22363,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-relaciones-laborales-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Relaciones Laborales",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -22262,6 +22457,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-responsabilidad-gestion-social-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura en Responsabilidad y Gestión Social",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -22353,6 +22549,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-turismo-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Turismo",
     "categoria": "Sustentabilidad y Turismo",
     "institucion": "unne-artes",
@@ -22441,6 +22638,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-administracion-de-empresas",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Administración de Empresas",
     "categoria": "Tecnicaturas",
     "institucion": [
@@ -22544,6 +22742,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-recursos-humanos",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Administración de Recursos Humanos",
     "categoria": "Tecnicaturas",
     "institucion": [
@@ -22643,6 +22842,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-administracion-publica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Administración Pública",
     "categoria": "Tecnicaturas",
     "institucion": "nuestra-senora-misericordia",
@@ -22733,6 +22933,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-organizacion-de-empresas",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Administración y Organización de Empresas",
     "categoria": "Tecnicaturas",
     "institucion": "don-orione",
@@ -22818,6 +23019,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-periodismo",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Comunicación Social con Especialización en Periodismo",
     "categoria": "Tecnicaturas",
     "institucion": "don-orione",
@@ -22912,6 +23114,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-desarrollo-de-software",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Desarrollo de Software",
     "categoria": "Tecnicaturas",
     "institucion": "ies-juan-mantovani",
@@ -22995,6 +23198,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-superior-en-educacion-intercultural-bilingue-con-mencion-en-lengua-quichua-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Educación Intercultural Bilingüe con mención en Lengua Quichua",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fhu",
@@ -23076,6 +23280,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-informatica",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Informática",
     "categoria": "Tecnicaturas",
     "institucion": "don-orione",
@@ -23175,6 +23380,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-produccion-agropecuaria",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Producción Agropecuaria",
     "categoria": "Tecnicaturas",
     "institucion": "ies-juan-mantovani",
@@ -23265,6 +23471,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-seguridad-vial-y-transporte-don-orione",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Seguridad Vial y Transporte",
     "categoria": "Tecnicaturas",
     "institucion": "don-orione",
@@ -23349,6 +23556,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-higiene-y-seguridad",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Seguridad, Higiene y del Medio Ambiente",
     "categoria": "Tecnicaturas",
     "institucion": "ies-juan-mantovani",
@@ -23440,6 +23648,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-en-soporte-de-infraestructura",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior en Soporte de la Infraestructura de la Información",
     "categoria": "Tecnicaturas",
     "institucion": "ies-juan-mantovani",
@@ -23530,6 +23739,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-perito-en-derecho",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Superior Perito en Derecho",
     "categoria": "Tecnicaturas",
     "institucion": "don-orione",
@@ -23616,6 +23826,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-electronica-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria Electrónica",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-exa",
@@ -23714,6 +23925,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-administracion-de-empresas-agropecuarias-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Administración de Empresas Agropecuarias",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-nat",
@@ -23803,6 +24015,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-propiedad-horizontal-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Administración de la Propiedad Horizontal y Conjuntos Inmobiliarios",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -23893,6 +24106,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-gestion-politicas-publicas-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Administración y Gestión de Políticas Públicas",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -23982,6 +24196,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-apicultura-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Apicultura",
     "categoria": "Tecnicaturas",
     "institucion": [
@@ -24082,6 +24297,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-comunicacion-social-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Comunicación Social",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-hum",
@@ -24168,6 +24384,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-construcciones-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Construcciones",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fce",
@@ -24253,6 +24470,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-diseno-animacion-digital-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Diseño y Animación Digital",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -24342,6 +24560,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-videojuegos-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -24437,6 +24656,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-educacion-para-la-salud-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Educación para la Salud",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fhu",
@@ -24518,6 +24738,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-energia-solar-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Energía Solar",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-exa",
@@ -24612,6 +24833,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-enologia-y-viticultura-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Enología y Viticultura",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-nat",
@@ -24704,6 +24926,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-estadistica-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Estadística",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-exa",
@@ -24797,6 +25020,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-estadistica-aplicada-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Estadística Aplicada y Análisis Avanzado",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -24889,6 +25113,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-gestion-administrativa-salud-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Gestión Administrativa de Servicios de Salud",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25070,6 +25295,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-gestion-de-instituciones-universitarias-del-area-de-la-salud-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Gestión de Instituciones Universitarias del Área de la Salud",
     "categoria": "Tecnicaturas",
     "institucion": "unne-odn",
@@ -25153,6 +25379,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-gestion-de-moda-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Gestión de Moda",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25247,6 +25474,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-recursos-turisticos-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Gestión de Recursos Turísticos",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25336,6 +25564,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-gestion-de-turismo-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Gestión de Turismo",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-econ",
@@ -25426,6 +25655,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-clima-laboral-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Gestión del Clima Laboral en la Organización",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25516,6 +25746,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-auditorias-ambientales-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Gestión y Auditorías Ambientales",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25606,6 +25837,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-hidrocarburos-geociencia-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Hidrocarburos y Geociencia",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25695,6 +25927,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-hidrologia-subterranea-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Hidrología Subterránea",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fce",
@@ -25886,6 +26119,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-higiene-seguridad-laboral-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Higiene y Seguridad Laboral",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -25976,6 +26210,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-laboratorio-de-analisis-clinicos-y-microbiologicos-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Laboratorio de Análisis Clínicos y Microbiológicos",
     "categoria": "Salud",
     "institucion": "unsa-salud",
@@ -26063,6 +26298,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-logistica-utnfrre",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Logística (UTN FRRE)",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frre",
@@ -26160,6 +26396,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-marketing-publicidad-digital-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Marketing y Publicidad Digital",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -26253,6 +26490,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-mecanizacion-agraria-unne",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Mecanización Agraria",
     "categoria": "Tecnicaturas",
     "institucion": "unne-agr",
@@ -26337,6 +26575,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-mecatronica-utnfrrq",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Mecatrónica",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frrq",
@@ -26428,6 +26667,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-mecatronica-utnfrre",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Mecatrónica (UTN FRRE)",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frre",
@@ -26524,6 +26764,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-operacion-y-mantenimiento-de-redes-electricas-utnfrre",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Operación y Mantenimiento de Redes Eléctricas (UTN FRRE)",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frre",
@@ -26618,6 +26859,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-organizacion-y-control-de-la-produccion-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Organización y Control de la Producción",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fce",
@@ -26704,6 +26946,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-perforaciones-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Perforaciones",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-nat",
@@ -26791,6 +27034,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-procesos-industriales-utnfrrq",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Procesos Industriales",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frrq",
@@ -26881,6 +27125,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-programacion-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Programación",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-exa",
@@ -27074,6 +27319,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-promocion-comunitaria-ninez-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Promoción Comunitaria en Niñez y Adolescencia",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -27166,6 +27412,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-recursos-forestales-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Recursos Forestales",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-nat",
@@ -27255,6 +27502,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-redes-telecomunicaciones-siglo21",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Redes Informáticas y Telecomunicaciones",
     "categoria": "Tecnicaturas",
     "institucion": "siglo21",
@@ -27344,6 +27592,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-resolucion-pacifica-de-conflictos-utnfrre",
+    "modalidadTipo": ["virtual"],
     "nombre": "Tecnicatura Universitaria en Resolución Pacífica de Conflictos (UTN FRRE)",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frre",
@@ -27434,6 +27683,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-seguridad-vial-utnfrre",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Seguridad Vial (UTN FRRE)",
     "categoria": "Tecnicaturas",
     "institucion": "utn-frre",
@@ -27530,6 +27780,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-sistemas-productivos-ganaderos-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Sistemas Productivos Ganaderos",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-nat",
@@ -27621,6 +27872,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-en-tecnologia-de-alimentos-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Tecnología de Alimentos",
     "categoria": "Tecnicaturas",
     "institucion": [
@@ -27724,6 +27976,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-industrial-electromecanica-unsa",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria Industrial Electromecánica",
     "categoria": "Tecnicaturas",
     "institucion": "unsa-ing",
@@ -27812,6 +28065,7 @@ const CAREERS = [
   },
   {
     "id": "tecnicatura-universitaria-vial-unse",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria Vial",
     "categoria": "Tecnicaturas",
     "institucion": "unse-fce",
@@ -27894,6 +28148,7 @@ const CAREERS = [
   },
   {
     "id": "tecnico-en-laboratorio-de-analisis-clinicos-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Técnico en Laboratorio de Análisis Clínicos",
     "categoria": "Tecnicaturas",
     "institucion": "unaf-salud",
@@ -27978,6 +28233,7 @@ const CAREERS = [
   },
   {
     "id": "trabajo-social",
+    "modalidadTipo": ["presencial"],
     "nombre": "Trabajo Social",
     "categoria": "Humanidades y Ciencias Sociales",
     "institucion": "iset",
@@ -28117,6 +28373,7 @@ const CAREERS = [
       "nota": "Valores estimados: en Formosa y el NEA tal vez sean menores. En el sector agro es habitual cobrar un básico más comisiones por ventas, así que el ingreso real puede variar mucho."
     },
     "id": "tecnicatura-en-agronegocios-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura en Agronegocios",
     "categoria": "Tecnicaturas",
     "institucion": "unaf-recnat",
@@ -28211,6 +28468,7 @@ const CAREERS = [
       "nota": "Valores estimados: tal vez cambien bastante en Formosa y según la empresa. Para el mercado general de desarrolladores, algunas guías de 2026 ubican a los juniors entre $1.200.000 y $2.000.000, y quienes trabajan para el exterior pueden cobrar más, en dólares."
     },
     "id": "tecnicatura-universitaria-en-analisis-y-diseno-de-software-unaf",
+    "modalidadTipo": ["presencial"],
     "nombre": "Tecnicatura Universitaria en Análisis y Diseño de Software",
     "categoria": "Tecnicaturas",
     "institucion": "unaf-econ",

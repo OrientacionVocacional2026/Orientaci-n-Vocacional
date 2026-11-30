@@ -86,6 +86,28 @@ button { font-family: var(--font-body); cursor: pointer; }
   border-radius: 6px;
 }
 
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 10px 18px;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  font-size: .9rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-lift);
+  transition: top .15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+
 /* ---------------------------------------------------------------------
    HEADER
    --------------------------------------------------------------------- */
@@ -2161,3 +2183,159 @@ html:not([data-theme="dark"]) .hero-cta-btn { background: #9A5314; }
 .inst-extra-filters .inst-select-wrap[hidden] { display: none; }
 .inst-extra-filters .institution-select { width: 100%; min-width: 0; }
 @media (max-width: 600px) { .inst-extra-filters .inst-select-wrap { flex: 1 1 100%; } }
+
+
+/* Paginación de la grilla de carreras */
+.careers-pagination {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.careers-pagination[hidden] { display: none; }
+.careers-pagination-info {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  color: var(--text-faint);
+}
+.careers-pagination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.load-more-btn {
+  border: none;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: .92rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 30%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.load-more-btn:hover { transform: translateY(-1px); }
+.load-more-all-btn {
+  border: 1.5px solid var(--card-border);
+  background: var(--card);
+  color: var(--text-muted);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 500;
+  transition: border-color .15s ease, color .15s ease;
+}
+.load-more-all-btn:hover { border-color: var(--accent); color: var(--text); }
+.load-more-all-btn[hidden] { display: none; }
+
+
+/* Íconos SVG uniformes */
+.ui-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.guide-step-icon .ui-ico { color: var(--accent); }
+.contact-callout-btn { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Hero con ilustración lateral */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+.hero-visual {
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+.hero-visual img {
+  width: min(320px, 100%);
+  height: auto;
+  filter: drop-shadow(0 16px 36px rgba(0,0,0,.18));
+  animation: fadeUp .8s ease .15s both;
+}
+@media (min-width: 980px) {
+  .hero-layout { grid-template-columns: minmax(0, 1.35fr) minmax(240px, 340px); }
+  .hero-visual { display: flex; }
+}
+
+/* Barra de recorrido sugerido */
+.journey-bar {
+  margin-top: 34px;
+  padding: 18px 20px;
+  border-radius: var(--radius-m);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+.journey-bar-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .7rem;
+  color: var(--text-faint);
+  margin: 0 0 12px;
+}
+.journey-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.journey-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.journey-step:hover {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transform: translateY(-1px);
+}
+.journey-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.journey-copy { display: flex; flex-direction: column; min-width: 0; }
+.journey-copy strong { font-size: .88rem; color: var(--text); line-height: 1.2; }
+.journey-copy small { font-size: .76rem; color: var(--text-muted); line-height: 1.3; margin-top: 2px; }
+@media (max-width: 860px) {
+  .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .journey-steps { grid-template-columns: 1fr; }
+}
+
+/* Ilustraciones de estados vacíos */
+.empty-illustration {
+  display: block;
+  margin: 0 auto 12px;
+  max-width: 140px;
+  height: auto;
+  opacity: .92;
+}
+.ov-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 4px;
+}

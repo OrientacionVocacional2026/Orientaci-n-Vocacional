@@ -55,12 +55,22 @@
     mostrarErrores(r.errores);
     if (!r.ok) { estado("Revisá los campos marcados: hay datos que faltan o no son válidos."); return; }
     const cuerpo = Core.armarReporte(v, { pagina: location.href.split("#")[0] });
-    if (accion === "mail") {
+    const asunto = "Corrección de datos: " + String(v.sobre || "").trim().slice(0, 80);
+    if (accion === "gmail") {
+      if (!EMAIL_OK) { estado("No hay una dirección de correo configurada en esta página. Usá «Copiar reporte» o «Descargar»."); return; }
+      const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL_OK) + "&su=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      estado("Abrimos Gmail en una pestaña nueva con el reporte ya cargado. Todavía NO se envió: revisalo y tocá Enviar en Gmail.");
+    } else if (accion === "github") {
+      const ghUrl = "https://github.com/orientacionvocacional2026/Orientaci-n-Vocacional/issues/new?title=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+      window.open(ghUrl, "_blank", "noopener,noreferrer");
+      estado("Abrimos GitHub Issues en una pestaña nueva con el reporte listo. Si tenés cuenta de GitHub, revisalo y creá el reporte.");
+    } else if (accion === "mail") {
       if (!EMAIL_OK) { estado("No hay una dirección de correo configurada en esta página. Usá «Copiar reporte» o «Descargar» y envialo por el medio que prefieras."); return; }
-      const url = Core.armarMailto(EMAIL_OK, "Corrección de datos — Orientación Vocacional", cuerpo);
+      const url = Core.armarMailto(EMAIL_OK, asunto, cuerpo);
       if (url.length > 1900) { estado("El reporte es muy largo para abrirlo en el correo. Usá «Copiar reporte» o «Descargar» y pegalo en tu mensaje."); return; }
       window.location.href = url;
-      estado("Intentamos abrir tu aplicación de correo con el mensaje listo. Todavía NO se envió nada: tenés que enviarlo vos desde tu correo. Si no se abrió, usá «Copiar reporte» o «Descargar» y enviálo a " + EMAIL_OK + ".");
+      estado("Intentamos abrir tu aplicación de correo con el mensaje listo. Todavía NO se envió nada: si no se abrió, probá con «Abrir en Gmail» o «Copiar reporte».");
     } else if (accion === "copiar") {
       const ok = () => estado("Reporte copiado al portapapeles. Todavía NO se envió: pegalo en un correo" + (EMAIL_OK ? " a " + EMAIL_OK : "") + " o en el medio que prefieras.");
       const fallo = () => estado("No se pudo copiar automáticamente. Usá «Descargar» o seleccioná el texto del formulario manualmente.");
@@ -79,7 +89,7 @@
     CAREERS.map(c => h("option", { value: c.nombre })).concat(Object.keys(INSTITUCIONES).map(id => h("option", { value: INSTITUCIONES[id].nombre }))));
 
   const form = h("form", { class: "ov-card", novalidate: true, "aria-describedby": "ovSuggestHint", onsubmit: e => e.preventDefault() }, [
-    h("p", { class: "ov-note", id: "ovSuggestHint", style: "margin-top:0", text: "Este formulario no envía nada por sí solo: prepara el mensaje para que lo mandes vos por correo. No te pedimos datos personales." })
+    h("p", { class: "ov-note", id: "ovSuggestHint", style: "margin-top:0", text: "Este formulario no envía nada por sí solo: prepara el mensaje para que lo mandes por Gmail web, tu app de correo, GitHub o copiando el texto. No te pedimos datos personales." })
   ].concat(campos.map(c => {
     const id = "ovS-" + c.id;
     const input = c.tipo === "textarea"
@@ -94,7 +104,9 @@
     ]);
   })).concat([
     h("div", { class: "ov-actions" }, [
-      EMAIL_OK ? h("button", { type: "button", class: "ov-btn ov-btn-primary", onclick: () => preparar("mail") }, "✉️ Preparar correo") : null,
+      EMAIL_OK ? h("button", { type: "button", class: "ov-btn ov-btn-primary", onclick: () => preparar("gmail") }, "🌐 Abrir en Gmail") : null,
+      EMAIL_OK ? h("button", { type: "button", class: "ov-btn", onclick: () => preparar("mail") }, "✉️ App de correo") : null,
+      h("button", { type: "button", class: "ov-btn", onclick: () => preparar("github") }, "Reportar en GitHub"),
       h("button", { type: "button", class: "ov-btn", onclick: () => preparar("copiar") }, "📋 Copiar reporte"),
       h("button", { type: "button", class: "ov-btn", onclick: () => preparar("descargar") }, "⬇️ Descargar")
     ]),

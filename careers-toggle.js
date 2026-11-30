@@ -37,6 +37,9 @@
   let collapsed = false;
 
   function visibleCount() {
+    if (grid.dataset && grid.dataset.totalFiltered !== undefined) {
+      return Number(grid.dataset.totalFiltered);
+    }
     return grid.children.length;
   }
 

@@ -54,6 +54,8 @@
 </head>
 <body>
 
+<a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
 <!-- ============ BOTÓN VOLVER ARRIBA ============ -->
 <button id="backToTop" class="back-to-top" aria-label="Volver arriba" title="Volver arriba">↑</button>
 
@@ -61,7 +63,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a href="#inicio" class="brand" aria-label="Orientación Vocacional, ir al inicio">
-      <span class="brand-mark" aria-hidden="true">🧭</span>
+      <span class="brand-mark" aria-hidden="true"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
       <span class="brand-text">
         <strong>Orientación</strong> <span>Vocacional</span>
       </span>
@@ -93,22 +95,59 @@
   </div>
 </header>
 
-<main>
+<main id="contenido-principal">
 
   <!-- ============ HERO ============ -->
   <section id="inicio" class="hero">
-    <div class="container hero-inner">
-      <p class="hero-eyebrow">Guía para estudiantes secundarios</p>
-      <h1 class="hero-title">¿Qué vas a estudiar<br> después del secundario?</h1>
-      <p class="hero-sub">Explorá <strong id="totalCarreras">283</strong> carreras universitarias y terciarias: qué hace cada profesional, cuánto se gana en Argentina, qué salidas laborales tiene y qué materias vas a cursar. Sin vueltas, con información real.</p>
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Guía para estudiantes secundarios</p>
+          <h1 class="hero-title">¿Qué vas a estudiar<br> después del secundario?</h1>
+          <p class="hero-sub">Explorá <strong id="totalCarreras">283</strong> carreras universitarias y terciarias: qué hace cada profesional, cuánto se gana en Argentina, qué salidas laborales tiene y qué materias vas a cursar. Sin vueltas, con información real.</p>
 
-      <div id="siteStats" class="site-stats"></div>
+          <div id="siteStats" class="site-stats"></div>
 
-      <div class="hero-cta-row hero-cta-three">
-        <a href="#test-vocacional" class="hero-cta-btn hero-cta-card"><span class="cta-ico" aria-hidden="true">🧭</span><span class="cta-text"><strong>Hacé el test vocacional</strong><small>4 minutos · descubrí tus intereses</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a href="#asistente" class="hero-cta-btn-secondary hero-cta-card"><span class="cta-ico" aria-hidden="true">✨</span><span class="cta-text"><strong>Encontrá tu carrera ideal</strong><small>Respondé y te sugerimos opciones</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
-        <a href="#carreras" class="hero-cta-btn-secondary hero-cta-card"><span class="cta-ico" aria-hidden="true">🔎</span><span class="cta-text"><strong>Explorá y compará carreras</strong><small>Filtrá y compará hasta 3 a la vez</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+          <div class="hero-cta-row hero-cta-three">
+            <a href="#test-vocacional" class="hero-cta-btn hero-cta-card"><span class="cta-ico" aria-hidden="true"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><span class="cta-text"><strong>Hacé el test vocacional</strong><small>4 minutos · descubrí tus intereses</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+            <a href="#asistente" class="hero-cta-btn-secondary hero-cta-card"><span class="cta-ico" aria-hidden="true"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span><span class="cta-text"><strong>Encontrá tu carrera ideal</strong><small>Respondé y te sugerimos opciones</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+            <a href="#carreras" class="hero-cta-btn-secondary hero-cta-card"><span class="cta-ico" aria-hidden="true"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><span class="cta-text"><strong>Explorá y compará carreras</strong><small>Filtrá y compará hasta 3 a la vez</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="img/hero-compass.svg" alt="" width="320" height="320" loading="eager">
+        </div>
       </div>
+
+      <nav class="journey-bar" aria-label="Recorrido sugerido">
+        <p class="journey-bar-label">Recorrido sugerido</p>
+        <ol class="journey-steps">
+          <li>
+            <a href="#test-vocacional" class="journey-step">
+              <span class="journey-num">1</span>
+              <span class="journey-copy"><strong>Descubrí tu perfil</strong><small>Test RIASEC o asistente</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="#carreras" class="journey-step">
+              <span class="journey-num">2</span>
+              <span class="journey-copy"><strong>Guardá favoritas</strong><small>Filtrá por área y ciudad</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="#carreras" class="journey-step">
+              <span class="journey-num">3</span>
+              <span class="journey-copy"><strong>Compará opciones</strong><small>Hasta 3 carreras a la vez</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="#mi-plan" class="journey-step">
+              <span class="journey-num">4</span>
+              <span class="journey-copy"><strong>Armá tu plan</strong><small>Instituciones, becas y pasos</small></span>
+            </a>
+          </li>
+        </ol>
+      </nav>
     </div>
   </section>
 
@@ -132,42 +171,42 @@
       <div class="guide-steps-grid">
         <article class="guide-step-card">
           <span class="guide-step-number">1</span>
-          <span class="guide-step-icon" aria-hidden="true">🔍</span>
+          <span class="guide-step-icon" aria-hidden="true"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
           <h3>Fijate qué te gusta hacer, no solo "qué conviene"</h3>
           <p>Pensá en qué actividades elegís hacer aunque nadie te obligue: armar cosas, ayudar a otros, resolver problemas, hablar en público, crear contenido, trabajar con números. Ahí suele estar la primera pista.</p>
         </article>
 
         <article class="guide-step-card">
           <span class="guide-step-number">2</span>
-          <span class="guide-step-icon" aria-hidden="true">📚</span>
+          <span class="guide-step-icon" aria-hidden="true"><svg class="ui-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
           <h3>Mirá tus materias, pero con ojo crítico</h3>
           <p>No te quedes solo con la nota. Fijate en cuáles disfrutás el proceso de aprender, aunque te cuesten un poco, y en cuáles simplemente las "aguantás" para aprobar.</p>
         </article>
 
         <article class="guide-step-card">
           <span class="guide-step-number">3</span>
-          <span class="guide-step-icon" aria-hidden="true">🗣️</span>
+          <span class="guide-step-icon" aria-hidden="true"><svg class="ui-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
           <h3>Hablá con gente que ya está en eso</h3>
           <p>Un estudiante avanzado o alguien que ya trabaja en esa profesión te va a contar cosas que ninguna página web te cuenta: cómo es un día típico, qué es lo que menos les gusta, qué no se esperaban.</p>
         </article>
 
         <article class="guide-step-card">
           <span class="guide-step-number">4</span>
-          <span class="guide-step-icon" aria-hidden="true">🧪</span>
+          <span class="guide-step-icon" aria-hidden="true"><svg class="ui-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg></span>
           <h3>Probá antes de decidir</h3>
           <p>Las universidades suelen tener charlas abiertas, jornadas de puertas abiertas y materias de prueba. Aprovechalas: es la forma más barata de "probarte" una carrera antes de anotarte.</p>
         </article>
 
         <article class="guide-step-card">
           <span class="guide-step-number">5</span>
-          <span class="guide-step-icon" aria-hidden="true">💰</span>
+          <span class="guide-step-icon" aria-hidden="true"><svg class="ui-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
           <h3>La salida laboral importa, pero no es lo único</h3>
           <p>Tené en cuenta el sueldo y la demanda, sí — para eso está esta página. Pero una carrera bien paga que no te interesa nada también tiene un costo: los años que la vas a cursar sin disfrutarla.</p>
         </article>
 
         <article class="guide-step-card">
           <span class="guide-step-number">6</span>
-          <span class="guide-step-icon" aria-hidden="true">🔁</span>
+          <span class="guide-step-icon" aria-hidden="true"><svg class="ui-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
           <h3>Elegir "mal" no es un fracaso</h3>
           <p>Cambiar de carrera en el primer o segundo año es mucho más común de lo que parece, y muchas materias básicas se reconocen entre carreras afines. No es empezar de cero.</p>
         </article>
@@ -180,7 +219,7 @@
     <div class="container">
       <p class="section-eyebrow">¿Todavía no sabés por dónde arrancar?</p>
       <h2>Hacé el test vocacional</h2>
-      <p class="guide-intro">18 preguntas rápidas para descubrir tu perfil (modelo RIASEC, el que usan las universidades) y ver qué carreras de esta guía son más afines a vos.</p>
+      <p class="guide-intro">24 preguntas rápidas para descubrir tu perfil (modelo RIASEC, el que usan las universidades) y ver qué carreras de esta guía son más afines a vos.</p>
       <div id="testVocacionalContent" class="vt-container"><!-- se completa dinámicamente con vocational-test.js --></div>
     </div>
   </section>
@@ -231,7 +270,7 @@
             <svg class="filters-toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <button id="surpriseBtn" class="surprise-btn" type="button">
-            <span aria-hidden="true">🎲</span>
+            <span aria-hidden="true"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg></span>
             <span>Sorprendeme con una carrera</span>
           </button>
         </div>
@@ -273,7 +312,14 @@
 
       <div id="careersListWrap">
         <div id="careersGrid" class="careers-grid"></div>
-        <p id="noResults" class="no-results" hidden>No encontramos carreras que coincidan con tu búsqueda. Probá con otra palabra.</p>
+        <div id="careersPagination" class="careers-pagination" hidden>
+          <p id="careersPaginationInfo" class="careers-pagination-info"></p>
+          <div class="careers-pagination-actions">
+            <button id="loadMoreCareersBtn" class="load-more-btn" type="button">Ver más carreras</button>
+            <button id="showAllCareersBtn" class="load-more-all-btn" type="button">Mostrar todas</button>
+          </div>
+        </div>
+        <div id="noResults" class="no-results" hidden><img src="img/empty-search.svg" alt="" class="empty-illustration" width="140" height="108" loading="lazy"><p>No encontramos carreras que coincidan con tu búsqueda. Probá con otra palabra o limpiá los filtros.</p></div>
       </div>
     </div>
   </section>
@@ -319,7 +365,7 @@
 
   <!-- ============ FICHA DE INSTITUCIÓN (overlay) ============ -->
   <div id="institucionDetailOverlay" class="detail-overlay" aria-hidden="true">
-    <div class="detail-panel">
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="institucionDetailTitle">
       <div class="detail-panel-inner">
         <button id="closeInstitucionDetail" class="detail-close" aria-label="Cerrar">✕ Volver</button>
         <div id="institucionDetailContent"><!-- se completa dinámicamente con JS --></div>
@@ -329,7 +375,7 @@
 
   <!-- ============ PANEL DE COMPARACIÓN DE INSTITUCIONES (overlay) ============ -->
   <div id="institucionesCompareOverlay" class="detail-overlay compare-overlay" aria-hidden="true">
-    <div class="detail-panel">
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-label="Comparador de instituciones">
       <div class="detail-panel-inner compare-panel-inner">
         <button id="closeInstitucionesCompare" class="detail-close" aria-label="Cerrar">✕ Volver</button>
         <div id="institucionesCompareContent"><!-- se completa dinámicamente con JS --></div>
@@ -423,7 +469,7 @@
         <p class="contact-callout-title">¿Tenés una duda, encontraste un error o un dato desactualizado?</p>
         <p class="contact-callout-text">Esta guía se actualiza de forma continua, pero con <span id="totalCarrerasContacto">283</span> carreras es normal que algo quede viejo. Y si tenés preguntas sobre alguna carrera, institución o cómo es la vida universitaria, también podés escribirnos: con gusto te respondemos.</p>
         <a class="contact-callout-btn" href="mailto:orientacionvocacionalchaco2026@gmail.com?subject=Consulta%20-%20Orientación%20Vocacional&body=Tu%20consulta%2C%20sugerencia%20o%20el%20error%20que%20encontraste%3A%0A">
-          ✉️ Escribinos a orientacionvocacionalchaco2026@gmail.com
+          <svg class="ui-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span>Escribinos a orientacionvocacionalchaco2026@gmail.com</span>
         </a>
 
         <div class="contact-callout-form">
@@ -466,7 +512,7 @@
 
 <!-- ============ PANEL DE COMPARACIÓN (overlay) ============ -->
 <div id="compareOverlay" class="detail-overlay compare-overlay" aria-hidden="true">
-  <div class="detail-panel">
+  <div class="detail-panel" role="dialog" aria-modal="true" aria-label="Comparador de carreras">
     <div class="detail-panel-inner compare-panel-inner">
       <button id="closeCompare" class="detail-close" aria-label="Cerrar">✕ Volver</button>
       <div id="compareContent"><!-- se completa dinámicamente con JS --></div>
@@ -478,7 +524,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <span class="brand-mark" aria-hidden="true">🧭</span>
+      <span class="brand-mark" aria-hidden="true"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
       <p>Orientación Vocacional — guía independiente para estudiantes secundarios. La información se actualiza de forma continua; ante cualquier duda, confirmá los datos oficiales en la universidad.</p>
     </div>
     <div class="footer-links">
@@ -494,7 +540,7 @@
   <p class="footer-copy">Proyecto educativo sin fines de lucro. Hecho con HTML, CSS y JavaScript puro.</p>
 
   <div class="credits-box">
-    <p class="credits-version">Versión 1.13.5</p>
+    <p class="credits-version">Versión 1.13.6</p>
     <p class="credits-text">Desarrollado por <strong>estudiantes</strong>, con asistencia de la IA.</p>
     <p class="credits-text">Información actualizada hasta octubre de 2026.</p>
     <p class="credits-text">Los sueldos de referencia de cada carrera están actualizados a septiembre de 2026. Son valores aproximados: en Argentina cambian seguido, así que conviene tomarlos como una guía y no como un dato exacto.</p>
@@ -502,22 +548,22 @@
   </div>
 </footer>
 
-<script src="careers-data.js"></script>
-<script src="pdfs-index.js"></script>
 <button id="backToTopBtn" class="back-to-top-btn" type="button" aria-label="Volver arriba">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
 </button>
 <div id="glosarioPopup" class="glosario-popup" role="tooltip" aria-hidden="true" aria-label="Definición del término"></div>
-<script src="script.js"></script>
-<script src="reveal.js"></script>
-<script src="vocational-test.js"></script>
-<script src="careers-toggle.js"></script>
-<script src="ov-core.js"></script>
-<script src="ov-ui.js"></script>
-<script src="assistant.js"></script>
-<script src="plan.js"></script>
-<script src="suggest.js"></script>
-<script src="header-nav.js"></script>
-<script src="sw-register.js"></script>
+
+<script src="careers-data.js" defer></script>
+<script src="ov-ui.js" defer></script>
+<script src="script.js" defer></script>
+<script src="reveal.js" defer></script>
+<script src="vocational-test.js" defer></script>
+<script src="careers-toggle.js" defer></script>
+<script src="ov-core.js" defer></script>
+<script src="assistant.js" defer></script>
+<script src="plan.js" defer></script>
+<script src="suggest.js" defer></script>
+<script src="header-nav.js" defer></script>
+<script src="sw-register.js" defer></script>
 </body>
 </html>

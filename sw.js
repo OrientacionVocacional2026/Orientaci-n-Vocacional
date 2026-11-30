@@ -14,7 +14,7 @@
    verifica).
    ===================================================================== */
 
-const CACHE_NAME = "ov-cache-6fd76b6eb6"; // lo mantiene tools/sw-version.js
+const CACHE_NAME = "ov-cache-940e9a526e"; // lo mantiene tools/sw-version.js
 
 // Archivos propios del sitio que se guardan apenas se instala el Service Worker.
 const PRECACHE_URLS = [
@@ -26,7 +26,6 @@ const PRECACHE_URLS = [
   "./vocational-test.js",
   "./careers-toggle.js",
   "./careers-data.js",
-  "./pdfs-index.js",
   "./ov-tools.css",
   "./ov-core.js",
   "./ov-ui.js",
@@ -40,7 +39,10 @@ const PRECACHE_URLS = [
   "./icons/icon-512.png",
   "./icons/icon-192-maskable.png",
   "./icons/icon-512-maskable.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./img/hero-compass.svg",
+  "./img/empty-search.svg",
+  "./img/empty-plan.svg"
 ];
 
 self.addEventListener("install", (event) => {

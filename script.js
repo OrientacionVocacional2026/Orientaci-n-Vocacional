@@ -6,6 +6,46 @@
 
   "use strict";
 
+  const { h, svg, clear, safeUrl } = window.OVUI;
+
+  function iconHeart(filled) {
+    return svg("svg", { width: 18, height: 18, viewBox: "0 0 24 24", fill: filled ? "currentColor" : "none", stroke: "currentColor", "stroke-width": 2 }, [
+      svg("path", { d: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z" })
+    ]);
+  }
+  function iconCheckBox() {
+    return svg("svg", { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "aria-hidden": "true" }, [
+      svg("path", { d: "M9 11l3 3L22 4" }),
+      svg("path", { d: "M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" })
+    ]);
+  }
+  function iconArrowRight(cls) {
+    return svg("svg", Object.assign({ width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2 }, cls ? { class: cls } : null), [
+      svg("line", { x1: 5, y1: 12, x2: 19, y2: 12 }),
+      svg("polyline", { points: "12 5 19 12 12 19" })
+    ]);
+  }
+  function iconDownload(size) {
+    const s = size || 18;
+    return svg("svg", { width: s, height: s, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2 }, [
+      svg("path", { d: "M12 3v12" }),
+      svg("polyline", { points: "7 10 12 15 17 10" }),
+      svg("path", { d: "M5 19h14" })
+    ]);
+  }
+  function iconSpeaker() {
+    return svg("svg", { width: 17, height: 17, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2 }, [
+      svg("path", { d: "M11 5 6 9H2v6h4l5 4V5z" }),
+      svg("path", { d: "M15.5 8.5a5 5 0 0 1 0 7" }),
+      svg("path", { d: "M18.5 5.5a9 9 0 0 1 0 13" })
+    ]);
+  }
+  function iconWhatsapp() {
+    return svg("svg", { width: 17, height: 17, viewBox: "0 0 24 24", fill: "currentColor" }, [
+      svg("path", { d: "M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.09-.46-4.35-1.26l-.31-.19-3.01.79.8-2.93-.2-.3A7.95 7.95 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.9c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z" })
+    ]);
+  }
+
   const grid = document.getElementById("careersGrid");
   const searchInput = document.getElementById("searchInput");
   const searchClearBtn = document.getElementById("searchClear");
@@ -54,12 +94,18 @@
     ).length;
     const pctReal = Math.round((conFuenteReal / CAREERS.length) * 100);
 
-    statsEl.innerHTML = `
-      <div class="stat-item"><span class="stat-number">${CAREERS.length}</span><span class="stat-label">Carreras</span></div>
-      <div class="stat-item"><span class="stat-number">${totalInstituciones}</span><span class="stat-label">Instituciones</span></div>
-      <div class="stat-item"><span class="stat-number">${totalCategorias}</span><span class="stat-label">Áreas de estudio</span></div>
-      <div class="stat-item"><span class="stat-number">${pctReal}%</span><span class="stat-label">Con sueldo de fuentes relevadas</span></div>
-    `;
+    clear(statsEl);
+    [
+      [String(CAREERS.length), "Carreras"],
+      [String(totalInstituciones), "Instituciones"],
+      [String(totalCategorias), "Áreas de estudio"],
+      [pctReal + "%", "Con sueldo de fuentes relevadas"]
+    ].forEach(([num, label]) => {
+      statsEl.appendChild(h("div", { class: "stat-item" }, [
+        h("span", { class: "stat-number" }, num),
+        h("span", { class: "stat-label" }, label)
+      ]));
+    });
   })();
 
   /* ---------------------- Tipo de título y modalidad (derivados) ---------------------- */
@@ -136,29 +182,31 @@
     return "🏛️";
   }
 
-  function buildIngresoBecasHTML(inst) {
+  function buildIngresoBecasNode(inst, isOpen) {
     const ib = inst.ingresoBecas;
+    const attrs = { class: "institucion-ingreso", open: !!isOpen };
     if (!ib) {
-      return `
-        <details class="institucion-ingreso">
-          <summary>Ingreso y becas</summary>
-          <p class="institucion-ingreso-empty">No encontramos información oficial verificable sobre el proceso de ingreso o becas propias de esta institución. Te recomendamos consultarlo directamente ${inst.web ? `en <a href="${inst.web}" target="_blank" rel="noopener">su sitio web</a>` : "por sus canales de contacto"}.</p>
-        </details>
-      `;
+      const webUrl = safeUrl(inst.web);
+      return h("details", attrs, [
+        h("summary", null, "Ingreso y becas"),
+        h("p", { class: "institucion-ingreso-empty" }, [
+          "No encontramos información oficial verificable sobre el proceso de ingreso o becas propias de esta institución. Te recomendamos consultarlo directamente ",
+          webUrl ? ["en ", h("a", { href: webUrl, target: "_blank", rel: "noopener noreferrer" }, "su sitio web")] : "por sus canales de contacto",
+          "."
+        ])
+      ]);
     }
-    const becasHTML = Array.isArray(ib.becas) && ib.becas.length
-      ? `<p class="institucion-ingreso-label">Becas propias</p><ul>${ib.becas.map(b => `<li>${b}</li>`).join("")}</ul>`
-      : `<p class="institucion-ingreso-label">Becas propias</p><p class="institucion-ingreso-empty">No encontramos becas propias documentadas para esta institución. Podés acceder igual a las becas nacionales y provinciales (más abajo en esta página).</p>`;
-    return `
-      <details class="institucion-ingreso">
-        <summary>Ingreso y becas</summary>
-        ${ib.arancel ? `<p class="institucion-ingreso-arancel">${ib.arancel}</p>` : ""}
-        <p class="institucion-ingreso-label">Cómo es el ingreso</p>
-        <p>${ib.ingreso}</p>
-        ${becasHTML}
-        <p class="institucion-ingreso-fuente">Fuente: ${ib.fuente}</p>
-      </details>
-    `;
+    const becasNodes = Array.isArray(ib.becas) && ib.becas.length
+      ? [h("p", { class: "institucion-ingreso-label" }, "Becas propias"), h("ul", null, ib.becas.map(b => h("li", null, b)))]
+      : [h("p", { class: "institucion-ingreso-label" }, "Becas propias"), h("p", { class: "institucion-ingreso-empty" }, "No encontramos becas propias documentadas para esta institución. Podés acceder igual a las becas nacionales y provinciales (más abajo en esta página).")];
+    return h("details", attrs, [
+      h("summary", null, "Ingreso y becas"),
+      ib.arancel ? h("p", { class: "institucion-ingreso-arancel" }, ib.arancel) : null,
+      h("p", { class: "institucion-ingreso-label" }, "Cómo es el ingreso"),
+      h("p", null, ib.ingreso),
+      becasNodes,
+      h("p", { class: "institucion-ingreso-fuente" }, "Fuente: " + ib.fuente)
+    ]);
   }
 
   const institucionesGrid = document.getElementById("institucionesGrid");
@@ -194,7 +242,7 @@
         .filter(i => activeInstProvince === "Todas" || provinciaDeInstitucion(i) === activeInstProvince)
         .map(ciudadDeInstitucion).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
       if (activeInstCiudad !== "Todas" && !ciudades.includes(activeInstCiudad)) activeInstCiudad = "Todas";
-      sel.innerHTML = "";
+      clear(sel);
       ["Todas"].concat(ciudades).forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
       sel.value = activeInstCiudad;
       const wrap = sel.closest(".inst-select-wrap");
@@ -277,12 +325,13 @@
     function renderInstCompareBar() {
       if (!institucionesCompareBar) return;
       const insts = instCompareList.map(id => ({ id, inst: INSTITUCIONES[id] })).filter(x => x.inst);
-      institucionesCompareBarList.innerHTML = insts.map(({ id, inst }) => `
-        <span class="inst-compare-bar-chip">
-          ${inst.nombre}
-          <button type="button" class="inst-compare-bar-remove" data-id="${id}" aria-label="Quitar ${inst.nombre} de la comparación">✕</button>
-        </span>
-      `).join("");
+      clear(institucionesCompareBarList);
+      insts.forEach(({ id, inst }) => {
+        institucionesCompareBarList.appendChild(h("span", { class: "inst-compare-bar-chip" }, [
+          inst.nombre + " ",
+          h("button", { type: "button", class: "inst-compare-bar-remove", "data-id": id, "aria-label": "Quitar " + inst.nombre + " de la comparación" }, "✕")
+        ]));
+      });
       institucionesCompareCount.textContent = `(${insts.length})`;
       institucionesCompareOpenBtn.disabled = insts.length < 2;
       const visible = insts.length > 0;
@@ -324,15 +373,15 @@
         topCategorias
       };
     }
-    function buildInstitucionesCompareHTML(ids) {
+    function buildInstitucionesCompareNodes(ids) {
       const insts = ids.map(id => ({ id, inst: INSTITUCIONES[id], stats: estadisticasDeInstitucion(id) })).filter(x => x.inst);
       const filas = [
         { label: "Tipo", get: x => x.inst.tipo },
-        { label: "Dirección", get: x => `📍 ${x.inst.direccion}` },
+        { label: "Dirección", get: x => "📍 " + x.inst.direccion },
         { label: "Modalidad", get: x => x.inst.modalidad },
-        { label: "Carreras en el sitio", get: x => `${x.stats.total}` },
-        { label: "Ya investigadas a fondo", get: x => `${x.stats.investigadas} de ${x.stats.total}` },
-        { label: "100% a distancia", get: x => `${x.stats.soloDistancia}` },
+        { label: "Carreras en el sitio", get: x => String(x.stats.total) },
+        { label: "Ya investigadas a fondo", get: x => x.stats.investigadas + " de " + x.stats.total },
+        { label: "100% a distancia", get: x => String(x.stats.soloDistancia) },
         { label: "Áreas más fuertes", get: x => x.stats.topCategorias.length ? x.stats.topCategorias.join(" · ") : "—" },
         { label: "Arancel", get: x => (x.inst.ingresoBecas && x.inst.ingresoBecas.arancel) || "No disponible" },
         { label: "Cómo se ingresa", get: x => (x.inst.ingresoBecas && x.inst.ingresoBecas.ingreso) || "No disponible" },
@@ -341,45 +390,41 @@
             if (!b) return "No disponible";
             return Array.isArray(b) ? b.join(" · ") : b;
           } },
-        { label: "Sitio web", get: x => x.inst.web ? `<a href="${x.inst.web}" target="_blank" rel="noopener">${x.inst.web} →</a>` : "No disponible" }
+        { label: "Sitio web", get: x => {
+            const u = safeUrl(x.inst.web);
+            return u ? h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, u + " →") : "No disponible";
+          } }
       ];
-      return `
-        <div class="detail-header">
-          <span class="detail-icon" aria-hidden="true">🏛️</span>
-          <div>
-            <span class="detail-category">Comparador de instituciones</span>
-            <h2 class="detail-title">${insts.map(x => x.inst.nombre).join(" vs. ")}</h2>
-          </div>
-        </div>
-        <div class="compare-table-wrap instituciones-compare-wrap">
-          <table class="compare-table instituciones-table">
-            <thead>
-              <tr>
-                <th>Institución</th>
-                ${insts.map(x => `<th>${x.inst.nombre}</th>`).join("")}
-              </tr>
-            </thead>
-            <tbody>
-              ${filas.map(fila => `
-                <tr>
-                  <td>${fila.label}</td>
-                  ${insts.map(x => `<td>${fila.get(x)}</td>`).join("")}
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-        <p class="compare-scroll-hint instituciones-scroll-hint">Deslizá hacia los costados para ver todas las columnas →</p>
-      `;
+      return [
+        h("div", { class: "detail-header" }, [
+          h("span", { class: "detail-icon", "aria-hidden": "true" }, "🏛️"),
+          h("div", null, [
+            h("span", { class: "detail-category" }, "Comparador de instituciones"),
+            h("h2", { class: "detail-title" }, insts.map(x => x.inst.nombre).join(" vs. "))
+          ])
+        ]),
+        h("div", { class: "compare-table-wrap instituciones-compare-wrap" }, [
+          h("table", { class: "compare-table instituciones-table" }, [
+            h("thead", null, [
+              h("tr", null, [h("th", null, "Institución")].concat(insts.map(x => h("th", null, x.inst.nombre))))
+            ]),
+            h("tbody", null, filas.map(fila =>
+              h("tr", null, [h("td", null, fila.label)].concat(insts.map(x => h("td", null, fila.get(x)))))
+            ))
+          ])
+        ]),
+        h("p", { class: "compare-scroll-hint instituciones-scroll-hint" }, "Deslizá hacia los costados para ver todas las columnas →")
+      ];
     }
     function renderInstitucionesCompareContent() {
       if (!institucionesCompareContent) return;
+      clear(institucionesCompareContent);
       const insts = instCompareList.filter(id => INSTITUCIONES[id]);
       if (insts.length < 2) {
-        institucionesCompareContent.innerHTML = `<p class="compare-empty">Elegí al menos 2 instituciones (con el botón "Comparar" de cada tarjeta) para verlas una al lado de la otra acá.</p>`;
+        institucionesCompareContent.appendChild(h("p", { class: "compare-empty" }, 'Elegí al menos 2 instituciones (con el botón "Comparar" de cada tarjeta) para verlas una al lado de la otra acá.'));
         return;
       }
-      institucionesCompareContent.innerHTML = buildInstitucionesCompareHTML(insts);
+      buildInstitucionesCompareNodes(insts).forEach(n => institucionesCompareContent.appendChild(n));
     }
     function openInstitucionesCompare() {
       renderInstitucionesCompareContent();
@@ -407,7 +452,7 @@
 
     function renderInstitucionesGrid() {
       if (!institucionesGrid) return;
-      institucionesGrid.innerHTML = "";
+      clear(institucionesGrid);
       const totalInst = Object.keys(INSTITUCIONES).length;
       const visibles = Object.entries(INSTITUCIONES)
         .filter(([, inst]) => activeInstProvince === "Todas" || provinciaDeInstitucion(inst) === activeInstProvince)
@@ -422,34 +467,33 @@
           : "";
       }
       if (!visibles.length) {
-        institucionesGrid.innerHTML = '<p class="no-results" style="grid-column:1/-1">No encontramos instituciones con esa búsqueda. Probá con otra palabra o cambiá la provincia.</p>';
+        institucionesGrid.appendChild(h("p", { class: "no-results", style: "grid-column:1/-1" }, "No encontramos instituciones con esa búsqueda. Probá con otra palabra o cambiá la provincia."));
         return;
       }
       visibles.forEach(([instId, inst]) => {
-          const cantCarreras = CAREERS.filter(c => institucionIds(c).includes(instId)).length;
-          const card = document.createElement("article");
-          card.className = "institucion-card";
-          card.innerHTML = `
-            <div class="institucion-card-top">
-              <span class="institucion-icon" aria-hidden="true">${institucionIcono(inst)}</span>
-              <span class="institucion-tipo">${inst.tipo}</span>
-            </div>
-            <h3>${inst.nombre}</h3>
-            <p>${truncateText(inst.descripcion, 130)}</p>
-            <p class="institucion-direccion">📍 ${inst.direccion}</p>
-            <p class="institucion-carreras-count">📚 ${cantCarreras} ${cantCarreras === 1 ? "carrera" : "carreras"}</p>
-            <div class="institucion-card-actions">
-              <button type="button" class="compare-view-btn institucion-detail-btn" data-id="${instId}">Ver ficha completa →</button>
-              ${inst.web ? `<a class="institucion-web" href="${inst.web}" target="_blank" rel="noopener">Sitio web →</a>` : ""}
-              <a class="institucion-web institucion-maps" href="${mapsUrlInst(inst)}" target="_blank" rel="noopener noreferrer" aria-label="Ver en Maps: ${escapeHtml(inst.nombre)} (se abre en una pestaña nueva)">📍 Ver en Maps</a>
-            </div>
-            <button type="button" class="institucion-compare-toggle" data-id="${instId}" aria-pressed="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              <span class="institucion-compare-label">Comparar</span>
-            </button>
-          `;
-          institucionesGrid.appendChild(card);
-        });
+        const cantCarreras = CAREERS.filter(c => institucionIds(c).includes(instId)).length;
+        const webUrl = safeUrl(inst.web);
+        const card = h("article", { class: "institucion-card" }, [
+          h("div", { class: "institucion-card-top" }, [
+            h("span", { class: "institucion-icon", "aria-hidden": "true" }, institucionIcono(inst)),
+            h("span", { class: "institucion-tipo" }, inst.tipo)
+          ]),
+          h("h3", null, inst.nombre),
+          h("p", null, truncateText(inst.descripcion, 130)),
+          h("p", { class: "institucion-direccion" }, "📍 " + inst.direccion),
+          h("p", { class: "institucion-carreras-count" }, "📚 " + cantCarreras + " " + (cantCarreras === 1 ? "carrera" : "carreras")),
+          h("div", { class: "institucion-card-actions" }, [
+            h("button", { type: "button", class: "compare-view-btn institucion-detail-btn", "data-id": instId }, "Ver ficha completa →"),
+            webUrl ? h("a", { class: "institucion-web", href: webUrl, target: "_blank", rel: "noopener noreferrer" }, "Sitio web →") : null,
+            h("a", { class: "institucion-web institucion-maps", href: mapsUrlInst(inst), target: "_blank", rel: "noopener noreferrer", "aria-label": "Ver en Maps: " + inst.nombre + " (se abre en una pestaña nueva)" }, "📍 Ver en Maps")
+          ]),
+          h("button", { type: "button", class: "institucion-compare-toggle", "data-id": instId, "aria-pressed": "false" }, [
+            iconCheckBox(),
+            h("span", { class: "institucion-compare-label" }, "Comparar")
+          ])
+        ]);
+        institucionesGrid.appendChild(card);
+      });
       attachInstitucionCompareButtons();
       attachInstitucionDetailButtons();
     }
@@ -468,7 +512,7 @@
       const selGestion = document.getElementById("instGestionSelect");
       if (!selCiudad || !selTipo || !selGestion) return;
       const llenar = (sel, primera, valores) => {
-        sel.innerHTML = "";
+        clear(sel);
         [primera].concat(valores).forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
       };
       const insts = Object.values(INSTITUCIONES);
@@ -538,23 +582,25 @@
   if (becasGrid && typeof BECAS_GENERALES !== "undefined") {
     // Cuándo se revisó por última vez esta lista (montos, requisitos, links).
     const BECAS_ACTUALIZADO_EN = "octubre de 2026";
-    becasGrid.innerHTML = BECAS_GENERALES.map((b, i) => `
-      <article class="beca-card">
-        <span class="beca-alcance">${b.alcance}</span>
-        <h3>${b.nombre}</h3>
-        <p>${b.descripcion}</p>
-        ${b.estado ? `<p class="beca-row beca-estado"><strong>Estado:</strong> ${escapeHtml(b.estado)}</p>` : ""}
-        <p class="beca-row"><strong>Organismo responsable:</strong> ${escapeHtml(b.organismo || "Consultar en el sitio oficial")}</p>
-        <p class="beca-row"><strong>Quiénes pueden postularse y requisitos:</strong> ${b.requisitos}</p>
-        <p class="beca-row"><strong>Monto:</strong> ${b.monto}</p>
-        <p class="beca-row"><strong>Cómo anotarte:</strong> ${b.comoAnotarse}</p>
-        <p class="beca-row"><strong>Fecha límite:</strong> ${b.fechaLimite ? escapeHtml(b.fechaLimite) : "no confirmada — cambia en cada convocatoria; consultala en el sitio oficial"}</p>
-        ${b.url && /^https?:\/\//.test(b.url) ? `<p class="beca-row"><strong>Enlace oficial:</strong> <a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}
-        <p class="beca-fuente">Fuente: ${b.fuente}</p>
-        <p class="detail-updated">Última verificación: ${escapeHtml(b.verificado || BECAS_ACTUALIZADO_EN)}</p>
-        <button type="button" class="compare-view-btn beca-share-btn" data-idx="${i}">📤 Compartir por WhatsApp</button>
-      </article>
-    `).join("");
+    clear(becasGrid);
+    BECAS_GENERALES.forEach((b, i) => {
+      const becaUrl = safeUrl(b.url);
+      becasGrid.appendChild(h("article", { class: "beca-card" }, [
+        h("span", { class: "beca-alcance" }, b.alcance),
+        h("h3", null, b.nombre),
+        h("p", null, b.descripcion),
+        b.estado ? h("p", { class: "beca-row beca-estado" }, [h("strong", null, "Estado:"), " " + b.estado]) : null,
+        h("p", { class: "beca-row" }, [h("strong", null, "Organismo responsable:"), " " + (b.organismo || "Consultar en el sitio oficial")]),
+        h("p", { class: "beca-row" }, [h("strong", null, "Quiénes pueden postularse y requisitos:"), " " + b.requisitos]),
+        h("p", { class: "beca-row" }, [h("strong", null, "Monto:"), " " + b.monto]),
+        h("p", { class: "beca-row" }, [h("strong", null, "Cómo anotarte:"), " " + b.comoAnotarse]),
+        h("p", { class: "beca-row" }, [h("strong", null, "Fecha límite:"), " " + (b.fechaLimite || "no confirmada — cambia en cada convocatoria; consultala en el sitio oficial")]),
+        becaUrl ? h("p", { class: "beca-row" }, [h("strong", null, "Enlace oficial:"), " ", h("a", { href: becaUrl, target: "_blank", rel: "noopener noreferrer" }, becaUrl.replace(/^https?:\/\//, ""))]) : null,
+        h("p", { class: "beca-fuente" }, "Fuente: " + b.fuente),
+        h("p", { class: "detail-updated" }, "Última verificación: " + (b.verificado || BECAS_ACTUALIZADO_EN)),
+        h("button", { type: "button", class: "compare-view-btn beca-share-btn", "data-idx": String(i) }, "📤 Compartir por WhatsApp")
+      ]));
+    });
     becasGrid.querySelectorAll(".beca-share-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const b = BECAS_GENERALES[Number(btn.dataset.idx)];
@@ -566,12 +612,13 @@
 
   const permanenciaCallout = document.getElementById("permanenciaCallout");
   if (permanenciaCallout && typeof DATOS_PERMANENCIA !== "undefined") {
-    permanenciaCallout.innerHTML = `
-      <p class="permanencia-title">Sobre el abandono en el primer año</p>
-      <p>${DATOS_PERMANENCIA.dato}</p>
-      <p>${DATOS_PERMANENCIA.contexto}</p>
-      <p class="permanencia-fuente">Fuente: ${DATOS_PERMANENCIA.fuente}</p>
-    `;
+    clear(permanenciaCallout);
+    [
+      h("p", { class: "permanencia-title" }, "Sobre el abandono en el primer año"),
+      h("p", null, DATOS_PERMANENCIA.dato),
+      h("p", null, DATOS_PERMANENCIA.contexto),
+      h("p", { class: "permanencia-fuente" }, "Fuente: " + DATOS_PERMANENCIA.fuente)
+    ].forEach(n => permanenciaCallout.appendChild(n));
   }
 
   /* ---------------------- Ficha completa de institución (overlay) ---------------------- */
@@ -701,70 +748,50 @@
       .filter(c => institucionIds(c).includes(instId))
       .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
-    const carrerasHTML = carrerasAqui.length ? `
-      <div class="detail-section">
-        <h3>📚 Carreras que se dictan acá (${carrerasAqui.length})</h3>
-        <div class="related-careers-grid">
-          ${carrerasAqui.map(c => `
-            <button type="button" class="related-career-card" data-id="${c.id}">
-              <span class="related-icon" aria-hidden="true">${c.icono || "🎓"}</span>
-              <span class="related-info">
-                <strong>${c.nombre}</strong>
-                <span class="related-meta">${c.categoria || ""}</span>
-              </span>
-              <svg class="related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          `).join("")}
-        </div>
-      </div>
-    ` : `
-      <div class="detail-section">
-        <h3>📚 Carreras que se dictan acá</h3>
-        <p class="empty-field" style="color:var(--text-faint)">Todavía no hay carreras cargadas para esta institución.</p>
-      </div>
-    `;
+    const carrerasSection = carrerasAqui.length
+      ? h("div", { class: "detail-section" }, [
+          h("h3", null, "📚 Carreras que se dictan acá (" + carrerasAqui.length + ")"),
+          h("div", { class: "related-careers-grid" }, carrerasAqui.map(c =>
+            h("button", { type: "button", class: "related-career-card", "data-id": c.id }, [
+              h("span", { class: "related-icon", "aria-hidden": "true" }, c.icono || "🎓"),
+              h("span", { class: "related-info" }, [
+                h("strong", null, c.nombre),
+                h("span", { class: "related-meta" }, c.categoria || "")
+              ]),
+              iconArrowRight("related-arrow")
+            ])
+          ))
+        ])
+      : h("div", { class: "detail-section" }, [
+          h("h3", null, "📚 Carreras que se dictan acá"),
+          h("p", { class: "empty-field", style: "color:var(--text-faint)" }, "Todavía no hay carreras cargadas para esta institución.")
+        ]);
 
-    const ingresoBecasHTML = buildIngresoBecasHTML(inst)
-      .replace('<details class="institucion-ingreso">', '<details class="institucion-ingreso" open>');
-
-    institucionDetailContent.innerHTML = `
-      <div class="detail-header">
-        <span class="detail-icon" aria-hidden="true">${institucionIcono(inst)}</span>
-        <div>
-          <span class="detail-category">${inst.tipo}</span>
-          <h2 class="detail-title" id="institucionDetailTitle">${inst.nombre}</h2>
-          <p style="margin:8px 0 0;font-size:.82rem;color:var(--text-faint);">📍 ${inst.direccion}</p>
-          ${inst.web ? `<p style="margin:6px 0 0;"><a class="institucion-web" href="${inst.web}" target="_blank" rel="noopener">Sitio web →</a></p>` : ""}
-        </div>
-      </div>
-
-      <div class="detail-quick-actions">
-        <button type="button" id="shareInstitucionWhatsappBtn" class="quick-action-btn whatsapp-quick-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.09-.46-4.35-1.26l-.31-.19-3.01.79.8-2.93-.2-.3A7.95 7.95 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.9c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
-          <span>Compartir por WhatsApp</span>
-        </button>
-      </div>
-
-      <div class="detail-section">
-        <h3>ℹ️ Sobre la institución</h3>
-        <p>${textOr(inst.descripcion)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>🧭 Modalidad</h3>
-        <p>${textOr(inst.modalidad)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>🎓 Ingreso y becas propias</h3>
-        ${ingresoBecasHTML}
-      </div>
-
-      ${carrerasHTML}
-
-      ${inst.fuente ? `<p class="salary-sources" style="margin-top:26px;">Fuente: ${inst.fuente}</p>` : ""}
-      <p class="detail-updated">Última actualización: ${INSTITUCIONES_ACTUALIZADO_EN}</p>
-    `;
+    const webUrl = safeUrl(inst.web);
+    clear(institucionDetailContent);
+    [
+      h("div", { class: "detail-header" }, [
+        h("span", { class: "detail-icon", "aria-hidden": "true" }, institucionIcono(inst)),
+        h("div", null, [
+          h("span", { class: "detail-category" }, inst.tipo),
+          h("h2", { class: "detail-title", id: "institucionDetailTitle" }, inst.nombre),
+          h("p", { style: "margin:8px 0 0;font-size:.82rem;color:var(--text-faint);" }, "📍 " + inst.direccion),
+          webUrl ? h("p", { style: "margin:6px 0 0;" }, [h("a", { class: "institucion-web", href: webUrl, target: "_blank", rel: "noopener noreferrer" }, "Sitio web →")]) : null
+        ])
+      ]),
+      h("div", { class: "detail-quick-actions" }, [
+        h("button", { type: "button", id: "shareInstitucionWhatsappBtn", class: "quick-action-btn whatsapp-quick-btn" }, [
+          iconWhatsapp(),
+          h("span", null, "Compartir por WhatsApp")
+        ])
+      ]),
+      h("div", { class: "detail-section" }, [h("h3", null, "ℹ️ Sobre la institución"), h("p", null, textOr(inst.descripcion))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🧭 Modalidad"), h("p", null, textOr(inst.modalidad))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🎓 Ingreso y becas propias"), buildIngresoBecasNode(inst, true)]),
+      carrerasSection,
+      inst.fuente ? h("p", { class: "salary-sources", style: "margin-top:26px;" }, "Fuente: " + inst.fuente) : null,
+      h("p", { class: "detail-updated" }, "Última actualización: " + INSTITUCIONES_ACTUALIZADO_EN)
+    ].filter(Boolean).forEach(n => institucionDetailContent.appendChild(n));
 
     const shareInstBtn = document.getElementById("shareInstitucionWhatsappBtn");
     if (shareInstBtn) {
@@ -895,7 +922,7 @@
         if (!mapa.has(k)) mapa.set(k, u);
       }));
       const items = Array.from(mapa.entries()).sort((a, b) => a[1].ciudad.localeCompare(b[1].ciudad, "es"));
-      cityFilter.innerHTML = "";
+      clear(cityFilter);
       const todas = document.createElement("option");
       todas.value = "todas";
       todas.textContent = activeProvince === "Todas" ? "Todas las ciudades" : "Todas las ciudades de la provincia";
@@ -1103,7 +1130,7 @@
 
   function hideSuggestions() {
     searchSuggestions.hidden = true;
-    searchSuggestions.innerHTML = "";
+    clear(searchSuggestions);
     searchInput.setAttribute("aria-expanded", "false");
   }
 
@@ -1116,14 +1143,22 @@
     }).join("");
   }
 
-  function highlightMatch(text, q) {
-    if (!q) return text;
+  function highlightMatchNodes(text, q) {
+    if (!q) return [text];
     const words = normalizeAccents(q).split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
-    let out = text;
-    words.forEach(w => {
-      out = out.replace(new RegExp("(" + accentInsensitivePattern(w) + ")", "ig"), "<mark>$1</mark>");
-    });
-    return out;
+    if (!words.length) return [text];
+    const re = new RegExp("(" + words.map(accentInsensitivePattern).join("|") + ")", "ig");
+    const parts = [];
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parts.push(text.slice(last, m.index));
+      parts.push(h("mark", null, m[0]));
+      last = m.index + m[0].length;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    if (last < text.length) parts.push(text.slice(last));
+    return parts.length ? parts : [text];
   }
 
   let suggestionIndex = -1;
@@ -1133,13 +1168,14 @@
     const matches = CAREERS.filter(c => matchesQuery(c, q)).slice(0, 7);
     if (matches.length === 0) { hideSuggestions(); return; }
 
-    searchSuggestions.innerHTML = matches.map((c, i) => `
-      <button type="button" class="search-suggestion-item" data-id="${c.id}" role="option" id="suggestion-${i}">
-        <span class="search-suggestion-icon" aria-hidden="true">${c.icono}</span>
-        <span class="search-suggestion-text">${highlightMatch(c.nombre, q)}</span>
-        <span class="search-suggestion-category">${c.categoria}</span>
-      </button>
-    `).join("");
+    clear(searchSuggestions);
+    matches.forEach((c, i) => {
+      searchSuggestions.appendChild(h("button", { type: "button", class: "search-suggestion-item", "data-id": c.id, role: "option", id: "suggestion-" + i }, [
+        h("span", { class: "search-suggestion-icon", "aria-hidden": "true" }, c.icono),
+        h("span", { class: "search-suggestion-text" }, highlightMatchNodes(c.nombre, q)),
+        h("span", { class: "search-suggestion-category" }, c.categoria)
+      ]));
+    });
     searchSuggestions.hidden = false;
     searchInput.setAttribute("aria-expanded", "true");
     suggestionIndex = -1;
@@ -1266,66 +1302,118 @@
     });
   }
 
-  function renderGrid() {
-    const list = ordenarCareers(filteredCareers());
-    grid.innerHTML = "";
-    resultsCount.textContent = list.length + (list.length === 1 ? " carrera" : " carreras");
-    noResults.hidden = list.length !== 0;
+  const CAREERS_PAGE_SIZE = 24;
+  const careersPagination = document.getElementById("careersPagination");
+  const careersPaginationInfo = document.getElementById("careersPaginationInfo");
+  const loadMoreCareersBtn = document.getElementById("loadMoreCareersBtn");
+  const showAllCareersBtn = document.getElementById("showAllCareersBtn");
+  let currentCareersList = [];
+  let renderedCareersCount = 0;
 
-    list.forEach((career, i) => {
-      const card = document.createElement("article");
-      card.className = "career-card";
-      card.style.animationDelay = Math.min(i * 30, 400) + "ms";
-      // Accesibilidad: la tarjeta ya no es un role="button" (contenía otros botones: favorito y comparar).
-      // El control principal es el botón del título, que se extiende sobre toda la tarjeta con CSS.
+  function createCareerCard(career, idxInBatch) {
+    const inCompare = isInCompare(career.id);
+    const isFav = isFavorite(career.id);
+    const insts = institucionNombres(career.institucion);
 
-      const inCompare = isInCompare(career.id);
-      const isFav = isFavorite(career.id);
+    // Accesibilidad: la tarjeta ya no es un role="button" (contenía otros botones: favorito y comparar).
+    // El control principal es el botón del título, que se extiende sobre toda la tarjeta con CSS.
+    const card = h("article", { class: "career-card", style: "animation-delay:" + Math.min(idxInBatch * 24, 300) + "ms" }, [
+      h("button", { type: "button", class: "card-fav-btn" + (isFav ? " active" : ""), "data-id": career.id, "aria-pressed": isFav ? "true" : "false", "aria-label": isFav ? "Quitar de favoritos" : "Agregar a favoritos" }, [
+        iconHeart(isFav)
+      ]),
+      h("div", { class: "card-top" }, [
+        h("span", { class: "card-icon", "aria-hidden": "true" }, career.icono),
+        h("span", { class: "card-category" }, career.categoria)
+      ]),
+      h("h3", { class: "card-title" }, [
+        h("button", { type: "button", class: "card-open-btn", "aria-label": "Ver información de " + career.nombre }, career.nombre)
+      ]),
+      h("p", { class: "card-desc" }, career.descripcionBreve),
+      h("div", { class: "card-meta" }, [
+        career.duracionAnios ? h("span", null, "⏱ " + career.duracionAnios + " años") : null,
+        !career.investigado ? h("span", { class: "badge-unverified" }, "En construcción") : null
+      ]),
+      insts.length ? h("div", { class: "card-meta" }, insts.map(n => h("span", { class: "badge-institucion" }, "🏛️ " + n))) : null,
+      h("div", { class: "card-actions" }, [
+        h("button", { type: "button", class: "compare-toggle-btn" + (inCompare ? " active" : ""), "data-id": career.id, "aria-pressed": inCompare ? "true" : "false" }, [
+          iconCheckBox(),
+          h("span", { class: "compare-toggle-label" }, inCompare ? "En comparación" : "Comparar")
+        ]),
+        h("span", { class: "card-cta" }, ["Ver información ", iconArrowRight()])
+      ])
+    ]);
 
-      card.innerHTML = `
-        <button type="button" class="card-fav-btn${isFav ? " active" : ""}" data-id="${career.id}" aria-pressed="${isFav ? "true" : "false"}" aria-label="${isFav ? "Quitar de favoritos" : "Agregar a favoritos"}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-        </button>
-        <div class="card-top">
-          <span class="card-icon" aria-hidden="true">${career.icono}</span>
-          <span class="card-category">${career.categoria}</span>
-        </div>
-        <h3 class="card-title"><button type="button" class="card-open-btn" aria-label="Ver información de ${career.nombre}">${career.nombre}</button></h3>
-        <p class="card-desc">${career.descripcionBreve}</p>
-        <div class="card-meta">
-          ${career.duracionAnios ? `<span>⏱ ${career.duracionAnios} años</span>` : ""}
-          ${!career.investigado ? `<span class="badge-unverified">En construcción</span>` : ""}
-        </div>
-        ${institucionNombres(career.institucion).length ? `<div class="card-meta">${institucionNombres(career.institucion).map(n => `<span class="badge-institucion">🏛️ ${n}</span>`).join("")}</div>` : ""}
-        <div class="card-actions">
-          <button type="button" class="compare-toggle-btn${inCompare ? " active" : ""}" data-id="${career.id}" aria-pressed="${inCompare ? "true" : "false"}">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span class="compare-toggle-label">${inCompare ? "En comparación" : "Comparar"}</span>
-          </button>
-          <span class="card-cta">Ver información
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </span>
-        </div>
-      `;
+    card.addEventListener("click", () => openDetail(career.id));
 
-      card.addEventListener("click", () => openDetail(career.id));
-
-      const compareBtn = card.querySelector(".compare-toggle-btn");
-      compareBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleCompare(career.id);
-      });
-      compareBtn.addEventListener("keypress", (e) => e.stopPropagation());
-
-      const favBtn = card.querySelector(".card-fav-btn");
-      favBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleFavorite(career.id);
-      });
-      favBtn.addEventListener("keypress", (e) => e.stopPropagation());
-
-      grid.appendChild(card);
+    const compareBtn = card.querySelector(".compare-toggle-btn");
+    compareBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCompare(career.id);
     });
+    compareBtn.addEventListener("keypress", (e) => e.stopPropagation());
+
+    const favBtn = card.querySelector(".card-fav-btn");
+    favBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFavorite(career.id);
+    });
+    favBtn.addEventListener("keypress", (e) => e.stopPropagation());
+
+    return card;
+  }
+
+  function updatePaginationUI() {
+    if (!careersPagination) return;
+    const total = currentCareersList.length;
+    const remaining = total - renderedCareersCount;
+    if (remaining <= 0) {
+      careersPagination.hidden = true;
+      return;
+    }
+    careersPagination.hidden = false;
+    if (careersPaginationInfo) {
+      careersPaginationInfo.textContent = "Mostrando " + renderedCareersCount + " de " + total + " carreras";
+    }
+    if (loadMoreCareersBtn) {
+      const nextStep = Math.min(CAREERS_PAGE_SIZE, remaining);
+      loadMoreCareersBtn.textContent = "Ver " + nextStep + " carreras más";
+    }
+    if (showAllCareersBtn) {
+      showAllCareersBtn.hidden = remaining <= CAREERS_PAGE_SIZE;
+    }
+  }
+
+  function appendCareersBatch(count) {
+    const end = Math.min(renderedCareersCount + count, currentCareersList.length);
+    const frag = document.createDocumentFragment();
+    for (let i = renderedCareersCount; i < end; i++) {
+      frag.appendChild(createCareerCard(currentCareersList[i], i - renderedCareersCount));
+    }
+    grid.appendChild(frag);
+    renderedCareersCount = end;
+    updatePaginationUI();
+  }
+
+  if (loadMoreCareersBtn) {
+    loadMoreCareersBtn.addEventListener("click", () => appendCareersBatch(CAREERS_PAGE_SIZE));
+  }
+  if (showAllCareersBtn) {
+    showAllCareersBtn.addEventListener("click", () => appendCareersBatch(currentCareersList.length - renderedCareersCount));
+  }
+
+  function renderGrid() {
+    currentCareersList = ordenarCareers(filteredCareers());
+    renderedCareersCount = 0;
+    clear(grid);
+    grid.dataset.totalFiltered = String(currentCareersList.length);
+    resultsCount.textContent = currentCareersList.length + (currentCareersList.length === 1 ? " carrera" : " carreras");
+    noResults.hidden = currentCareersList.length !== 0;
+
+    if (currentCareersList.length === 0) {
+      updatePaginationUI();
+      return;
+    }
+    appendCareersBatch(CAREERS_PAGE_SIZE);
   }
 
   /* ---------------------- Panel de detalle ---------------------- */
@@ -1341,143 +1429,35 @@
   }
 
   function renderList(items) {
-    if (!items || items.length === 0) return `<p class="empty-field">Información no disponible todavía.</p>`;
-    return `<ul class="plain-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+    if (!items || items.length === 0) return h("p", { class: "empty-field" }, "Información no disponible todavía.");
+    return h("ul", { class: "plain-list" }, items.map(i => h("li", null, i)));
   }
   function renderTags(items) {
-    if (!items || items.length === 0) return `<p class="empty-field">Información no disponible todavía.</p>`;
-    return `<ul class="tag-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+    if (!items || items.length === 0) return h("p", { class: "empty-field" }, "Información no disponible todavía.");
+    return h("ul", { class: "tag-list" }, items.map(i => h("li", null, i)));
   }
   function textOr(value) {
-    return value && value.trim() !== "" ? value : `<span class="empty-field" style="color:var(--text-faint)">Información no disponible todavía.</span>`;
-  }
-
-  function base64ToBlob(base64, mime) {
-    const byteChars = atob(base64);
-    const byteNumbers = new Array(byteChars.length);
-    for (let i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
-    return new Blob([new Uint8Array(byteNumbers)], { type: mime });
-  }
-
-  // Descarga confiable en cualquier dispositivo (incluidos celulares): si el PDF
-  // está embebido en pdfs-data.js, se arma un blob en memoria y se dispara la
-  // descarga desde ahí, sin depender de que el navegador pueda acceder a un
-  // archivo suelto en la carpeta /pdfs/ (eso es lo que fallaba en algunos
-  // celulares al abrir el sitio directamente desde el archivo).
-  // pdfs-data.js pesa varios MB: se carga recién la primera vez que alguien
-  // descarga un PDF (y queda en caché del navegador / service worker).
-  let pdfsDataPromise = null;
-  function loadPdfsData() {
-    if (window.PDFS_BASE64) return Promise.resolve();
-    if (!pdfsDataPromise) {
-      pdfsDataPromise = new Promise((resolve, reject) => {
-        const sc = document.createElement("script");
-        sc.src = "pdfs-data.js";
-        sc.onload = resolve;
-        sc.onerror = () => { pdfsDataPromise = null; reject(new Error("pdfs-data")); };
-        document.head.appendChild(sc);
-      });
-    }
-    return pdfsDataPromise;
-  }
-
-  window.downloadEmbeddedPdf = function (key, filename) {
-    showToast("Preparando descarga…");
-    loadPdfsData().then(() => doDownloadEmbeddedPdf(key, filename))
-      .catch(() => showToast("No se pudo descargar el PDF. Revisá tu conexión e intentá de nuevo."));
-  };
-
-  function doDownloadEmbeddedPdf(key, filename) {
-    try {
-      const base64 = window.PDFS_BASE64 && window.PDFS_BASE64[key];
-      if (!base64) { showToast("No se pudo descargar el PDF"); return; }
-      const blob = base64ToBlob(base64, "application/pdf");
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      // En algunos navegadores móviles el "download" no dispara automáticamente;
-      // como respaldo, si en 400ms no pasó nada, se abre el PDF en una pestaña
-      // nueva para que el usuario pueda guardarlo manualmente.
-      setTimeout(() => { try { window.open(url, "_blank"); } catch (e) {} }, 400);
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-    } catch (e) {
-      showToast("No se pudo descargar el PDF");
-    }
-  }
-
-  function triggerBlobDownload(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }
-
-  function smartDownloadPdf(key, filename) {
-    const isLocalFile = typeof location !== "undefined" && location.protocol === "file:";
-    if (isLocalFile) {
-      window.downloadEmbeddedPdf(key, filename);
-      return;
-    }
-    showToast("Preparando descarga…");
-    fetch("pdfs/" + key)
-      .then((res) => {
-        if (!res.ok) throw new Error("not-found");
-        return res.blob();
-      })
-      .then((blob) => {
-        if (!blob || blob.size < 100) throw new Error("empty");
-        triggerBlobDownload(blob, filename);
-      })
-      .catch(() => {
-        // Si la carpeta pdfs/ no está subida en el servidor (404), usa automáticamente el PDF embebido en pdfs-data.js
-        loadPdfsData()
-          .then(() => doDownloadEmbeddedPdf(key, filename))
-          .catch(() => showToast("No se pudo descargar el PDF. Revisá tu conexión e intentá de nuevo."));
-      });
-  }
-
-  if (detailContent) {
-    detailContent.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-pdf-key]");
-      if (!btn) return;
-      smartDownloadPdf(btn.dataset.pdfKey, btn.dataset.pdfFile || "plan-de-estudios.pdf");
-    });
+    return value && value.trim() !== "" ? value : h("span", { class: "empty-field", style: "color:var(--text-faint)" }, "Información no disponible todavía.");
   }
 
   function pdfButton(label, filename, careerId) {
     if (filename) {
-      const key = careerId + "/" + filename;
       const downloadName = careerId + "-" + filename;
-      const isEmbedded = Array.isArray(window.PDFS_KEYS) && window.PDFS_KEYS.includes(key);
-      if (isEmbedded) {
-        return `<button type="button" class="download-btn" data-pdf-key="${key}" data-pdf-file="${downloadName}">
-          <span>${label}</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>
-        </button>`;
-      }
-      return `<a class="download-btn" href="pdfs/${careerId}/${filename}" download="${downloadName}" target="_blank" rel="noopener">
-        <span>${label}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>
-      </a>`;
+      return h("a", { class: "download-btn", href: "pdfs/" + careerId + "/" + filename, download: downloadName, target: "_blank", rel: "noopener noreferrer" }, [
+        h("span", null, label),
+        iconDownload(18)
+      ]);
     }
     if (label === "Plan de estudios") {
-      return `<span class="download-btn disabled">
-        <span>${label}</span>
-        <small>No disponible · Buscalo por tu cuenta en la institución</small>
-      </span>`;
+      return h("span", { class: "download-btn disabled" }, [
+        h("span", null, label),
+        h("small", null, "No disponible · Buscalo por tu cuenta en la institución")
+      ]);
     }
-    return `<span class="download-btn disabled">
-      <span>${label}</span>
-      <small>Próximamente disponible</small>
-    </span>`;
+    return h("span", { class: "download-btn disabled" }, [
+      h("span", null, label),
+      h("small", null, "Próximamente disponible")
+    ]);
   }
 
   function openDetail(id) {
@@ -1485,196 +1465,110 @@
     if (!c) return;
 
     const salaryHasData = c.salario && (c.salario.junior || c.salario.semiSenior || c.salario.senior);
-
+    const insts = institucionNombres(c.institucion);
     const related = relatedCareers(c, 3);
-    const relatedHTML = related.length ? `
-      <div class="detail-section">
-        <h3>🔎 Carreras relacionadas</h3>
-        <div class="related-careers-grid">
-          ${related.map(rc => `
-            <button type="button" class="related-career-card" data-id="${rc.id}">
-              <span class="related-icon" aria-hidden="true">${rc.icono}</span>
-              <span class="related-info">
-                <strong>${rc.nombre}</strong>
-                <span class="related-meta">${rc.categoria}</span>
-              </span>
-              <svg class="related-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-          `).join("")}
-        </div>
-      </div>
-    ` : "";
+    const relatedSection = related.length
+      ? h("div", { class: "detail-section" }, [
+          h("h3", null, "🔎 Carreras relacionadas"),
+          h("div", { class: "related-careers-grid" }, related.map(rc =>
+            h("button", { type: "button", class: "related-career-card", "data-id": rc.id }, [
+              h("span", { class: "related-icon", "aria-hidden": "true" }, rc.icono),
+              h("span", { class: "related-info" }, [
+                h("strong", null, rc.nombre),
+                h("span", { class: "related-meta" }, rc.categoria)
+              ]),
+              iconArrowRight("related-arrow")
+            ])
+          ))
+        ])
+      : null;
 
-    detailContent.innerHTML = `
-      <div class="detail-header">
-        <span class="detail-icon" aria-hidden="true">${c.icono}</span>
-        <div>
-          <span class="detail-category">${c.categoria}</span>
-          <h2 class="detail-title" id="detailTitle">${c.nombre}</h2>
-          ${institucionNombres(c.institucion).length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">${institucionNombres(c.institucion).map(n => `<span class="badge-institucion">🏛️ ${n}</span>`).join("")}</div>` : ""}
-          ${c.modalidadInstituciones ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--text-faint);">🧭 ${c.modalidadInstituciones}</p>` : ""}
-          ${c.duracionInstituciones ? `<p style="margin:4px 0 0;font-size:.82rem;color:var(--text-faint);">⏳ ${c.duracionInstituciones}</p>` : ""}
-          ${ubicacionesDe(c).length ? `<p style="margin:4px 0 0;font-size:.82rem;color:var(--text-faint);">📍 Dónde se cursa: ${ubicacionTextoCompleto(c)}</p>` : ""}
-        </div>
-      </div>
+    const salaryCard = (lvl, amt, usd) => h("div", { class: "salary-card" }, [
+      h("div", { class: "lvl" }, lvl),
+      h("div", { class: "amt" }, amt || "—"),
+      usd ? h("div", { class: "amt-usd" }, usd + " /mes") : null
+    ]);
 
-      <div class="detail-quick-actions">
-        <button type="button" id="speakBtn" class="quick-action-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-          <span id="speakBtnLabel">Escuchar esta ficha</span>
-        </button>
-        <button type="button" id="downloadPdfBtn" class="quick-action-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>
-          <span id="downloadPdfBtnLabel">Descargar ficha en PDF</span>
-        </button>
-        <button type="button" id="shareWhatsappBtn" class="quick-action-btn whatsapp-quick-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.09-.46-4.35-1.26l-.31-.19-3.01.79.8-2.93-.2-.3A7.95 7.95 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.9c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.4-.54-.41-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
-          <span>Compartir por WhatsApp</span>
-        </button>
-      </div>
+    const salarySectionChildren = salaryHasData
+      ? [
+          buildSalaryChartNode(c),
+          h("div", { class: "salary-grid" }, [
+            salaryCard("Junior", c.salario.junior, c.salario.juniorUSD),
+            salaryCard("Semi senior", c.salario.semiSenior, c.salario.semiSeniorUSD),
+            salaryCard("Senior", c.salario.senior, c.salario.seniorUSD)
+          ]),
+          h("p", { class: "salary-note" }, "Valores aproximados en " + (c.salario.moneda || "ARS") + ". Referencia: " + (c.salario.fechaReferencia || "no especificada") + ". Equivalente en dólares calculado a ~$1.500 ARS = US$1 (referencia julio 2026; varía día a día). " + (c.salario.nota || "")),
+          h("p", { class: "salary-sources" }, "Fuentes: " + (c.salario.fuentes && c.salario.fuentes.length ? c.salario.fuentes.join(" · ") : "no especificadas"))
+        ]
+      : [h("p", { class: "empty-field", style: "color:var(--text-faint)" }, "No pudo verificarse un rango salarial confiable para esta carrera todavía.")];
 
-      ${!c.investigado ? `
-        <div class="detail-unverified-banner">
-          <strong>Ficha en construcción.</strong> Todavía no se investigó esta carrera a fondo con fuentes verificadas de Argentina.
-          ${c.faltaInvestigar && c.faltaInvestigar.length ? `<br><br><strong>Falta confirmar:</strong> ${c.faltaInvestigar.join(" · ")}` : ""}
-        </div>
-      ` : ""}
-
-      ${esSoloADistancia(c) ? `
-        <div class="detail-distance-banner">
-          <strong>💻 Se cursa 100% a distancia.</strong> No hace falta trasladarse: esta carrera no tiene clases presenciales.
-        </div>
-      ` : ""}
-
-      <div class="detail-stats">
-        <div class="stat-box"><div class="stat-label">Duración</div><div class="stat-value">${c.duracionAnios ? c.duracionAnios + " años" : duracionFaltante(c)}</div></div>
-        <div class="stat-box"><div class="stat-label">Carga horaria</div><div class="stat-value">${c.cargaHoraria || "No disponible"}</div></div>
-        <div class="stat-box"><div class="stat-label">Dificultad</div><div class="stat-value">${c.dificultad || "No disponible"}</div></div>
-      </div>
-
-      ${buildTimelineHTML(c)}
-
-      <div class="detail-section">
-        <h3>🎯 ¿Qué hace este profesional?</h3>
-        <p>${textOr(c.queHace)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>🧩 ¿Qué problemas resuelve?</h3>
-        <p>${textOr(c.problemasQueResuelve)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>🙋 Perfil recomendado</h3>
-        <p>${textOr(c.perfilRecomendado)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>🛠️ Habilidades necesarias</h3>
-        ${renderTags(c.habilidades)}
-      </div>
-
-      <div class="detail-section">
-        <h3>📚 Materias principales</h3>
-        ${renderTags(c.materiasPrincipales)}
-      </div>
-
-      <div class="detail-section">
-        <h3>🔬 Áreas de especialización</h3>
-        ${renderTags(c.especializaciones)}
-      </div>
-
-      <div class="detail-section">
-        <h3>💼 Salidas laborales</h3>
-        ${renderList(c.salidasLaborales)}
-      </div>
-
-      <div class="detail-section">
-        <h3>🏢 Empresas en Argentina</h3>
-        ${renderTags(c.empresasArgentinas)}
-      </div>
-
-      <div class="detail-section">
-        <h3>🏛️ Organismos públicos</h3>
-        ${renderTags(c.organismosPublicos)}
-      </div>
-
-      <div class="detail-section">
-        <h3>🧭 Modalidades de trabajo</h3>
-        <div class="detail-stats">
-          <div class="stat-box"><div class="stat-label">Independiente</div><div class="stat-value" style="font-size:.85rem;font-weight:400;">${textOr(c.trabajoIndependiente)}</div></div>
-          <div class="stat-box"><div class="stat-label">Remoto</div><div class="stat-value" style="font-size:.85rem;font-weight:400;">${textOr(c.trabajoRemoto)}</div></div>
-          <div class="stat-box"><div class="stat-label">Para el exterior</div><div class="stat-value" style="font-size:.85rem;font-weight:400;">${textOr(c.trabajoExterior)}</div></div>
-        </div>
-      </div>
-
-      <div class="detail-section">
-        <h3>📊 Demanda laboral actual en Argentina</h3>
-        <p>${textOr(c.demandaActual)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>📈 Proyección laboral</h3>
-        <p>${textOr(c.proyeccion)}</p>
-      </div>
-
-      <div class="detail-section">
-        <h3>💰 Salarios de referencia en Argentina</h3>
-        ${salaryHasData ? `
-          ${buildSalaryChartHTML(c)}
-          <div class="salary-grid">
-            <div class="salary-card">
-              <div class="lvl">Junior</div>
-              <div class="amt">${c.salario.junior || "—"}</div>
-              ${c.salario.juniorUSD ? `<div class="amt-usd">${c.salario.juniorUSD} /mes</div>` : ""}
-            </div>
-            <div class="salary-card">
-              <div class="lvl">Semi senior</div>
-              <div class="amt">${c.salario.semiSenior || "—"}</div>
-              ${c.salario.semiSeniorUSD ? `<div class="amt-usd">${c.salario.semiSeniorUSD} /mes</div>` : ""}
-            </div>
-            <div class="salary-card">
-              <div class="lvl">Senior</div>
-              <div class="amt">${c.salario.senior || "—"}</div>
-              ${c.salario.seniorUSD ? `<div class="amt-usd">${c.salario.seniorUSD} /mes</div>` : ""}
-            </div>
-          </div>
-          <p class="salary-note">Valores aproximados en ${c.salario.moneda || "ARS"}. Referencia: ${c.salario.fechaReferencia || "no especificada"}. Equivalente en dólares calculado a ~$1.500 ARS = US$1 (referencia julio 2026; varía día a día). ${c.salario.nota ? c.salario.nota : ""}</p>
-          <p class="salary-sources">Fuentes: ${c.salario.fuentes && c.salario.fuentes.length ? c.salario.fuentes.join(" · ") : "no especificadas"}</p>
-        ` : `<p class="empty-field" style="color:var(--text-faint)">No pudo verificarse un rango salarial confiable para esta carrera todavía.</p>`}
-      </div>
-
-      <div class="detail-section">
-        <h3>🧰 Tecnologías y herramientas utilizadas</h3>
-        ${renderTags(c.herramientas)}
-      </div>
-
-      <div class="detail-section">
-        <h3>✅ Ventajas</h3>
-        ${renderList(c.ventajas)}
-      </div>
-
-      <div class="detail-section">
-        <h3>⚠️ Desafíos</h3>
-        ${renderList(c.desafios)}
-      </div>
-
-      <div class="detail-section">
-        <h3>✨ Datos interesantes</h3>
-        ${renderList(c.datosInteresantes)}
-      </div>
-
-      ${relatedHTML}
-
-      <div class="detail-section">
-        <h3>📥 Material descargable</h3>
-        <div class="downloads-grid">
-          ${pdfButton("Plan de estudios", c.pdfs.plan, c.id)}
-          ${pdfButton("Programa", c.pdfs.programa, c.id)}
-          ${pdfButton("Información adicional", c.pdfs.info, c.id)}
-        </div>
-      </div>
-    `;
+    clear(detailContent);
+    [
+      h("div", { class: "detail-header" }, [
+        h("span", { class: "detail-icon", "aria-hidden": "true" }, c.icono),
+        h("div", null, [
+          h("span", { class: "detail-category" }, c.categoria),
+          h("h2", { class: "detail-title", id: "detailTitle" }, c.nombre),
+          insts.length ? h("div", { style: "margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;" }, insts.map(n => h("span", { class: "badge-institucion" }, "🏛️ " + n))) : null,
+          c.modalidadInstituciones ? h("p", { style: "margin:8px 0 0;font-size:.82rem;color:var(--text-faint);" }, "🧭 " + c.modalidadInstituciones) : null,
+          c.duracionInstituciones ? h("p", { style: "margin:4px 0 0;font-size:.82rem;color:var(--text-faint);" }, "⏳ " + c.duracionInstituciones) : null,
+          ubicacionesDe(c).length ? h("p", { style: "margin:4px 0 0;font-size:.82rem;color:var(--text-faint);" }, "📍 Dónde se cursa: " + ubicacionTextoCompleto(c)) : null
+        ])
+      ]),
+      h("div", { class: "detail-quick-actions" }, [
+        h("button", { type: "button", id: "speakBtn", class: "quick-action-btn" }, [iconSpeaker(), h("span", { id: "speakBtnLabel" }, "Escuchar esta ficha")]),
+        h("button", { type: "button", id: "downloadPdfBtn", class: "quick-action-btn" }, [iconDownload(17), h("span", { id: "downloadPdfBtnLabel" }, "Descargar ficha en PDF")]),
+        h("button", { type: "button", id: "shareWhatsappBtn", class: "quick-action-btn whatsapp-quick-btn" }, [iconWhatsapp(), h("span", null, "Compartir por WhatsApp")])
+      ]),
+      !c.investigado ? h("div", { class: "detail-unverified-banner" }, [
+        h("strong", null, "Ficha en construcción."),
+        " Todavía no se investigó esta carrera a fondo con fuentes verificadas de Argentina.",
+        c.faltaInvestigar && c.faltaInvestigar.length ? [h("br"), h("br"), h("strong", null, "Falta confirmar:"), " " + c.faltaInvestigar.join(" · ")] : null
+      ]) : null,
+      esSoloADistancia(c) ? h("div", { class: "detail-distance-banner" }, [
+        h("strong", null, "💻 Se cursa 100% a distancia."),
+        " No hace falta trasladarse: esta carrera no tiene clases presenciales."
+      ]) : null,
+      h("div", { class: "detail-stats" }, [
+        h("div", { class: "stat-box" }, [h("div", { class: "stat-label" }, "Duración"), h("div", { class: "stat-value" }, c.duracionAnios ? c.duracionAnios + " años" : duracionFaltante(c))]),
+        h("div", { class: "stat-box" }, [h("div", { class: "stat-label" }, "Carga horaria"), h("div", { class: "stat-value" }, c.cargaHoraria || "No disponible")]),
+        h("div", { class: "stat-box" }, [h("div", { class: "stat-label" }, "Dificultad"), h("div", { class: "stat-value" }, c.dificultad || "No disponible")])
+      ]),
+      buildTimelineNode(c),
+      h("div", { class: "detail-section" }, [h("h3", null, "🎯 ¿Qué hace este profesional?"), h("p", null, textOr(c.queHace))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🧩 ¿Qué problemas resuelve?"), h("p", null, textOr(c.problemasQueResuelve))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🙋 Perfil recomendado"), h("p", null, textOr(c.perfilRecomendado))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🛠️ Habilidades necesarias"), renderTags(c.habilidades)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "📚 Materias principales"), renderTags(c.materiasPrincipales)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🔬 Áreas de especialización"), renderTags(c.especializaciones)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "💼 Salidas laborales"), renderList(c.salidasLaborales)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🏢 Empresas en Argentina"), renderTags(c.empresasArgentinas)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "🏛️ Organismos públicos"), renderTags(c.organismosPublicos)]),
+      h("div", { class: "detail-section" }, [
+        h("h3", null, "🧭 Modalidades de trabajo"),
+        h("div", { class: "detail-stats" }, [
+          h("div", { class: "stat-box" }, [h("div", { class: "stat-label" }, "Independiente"), h("div", { class: "stat-value", style: "font-size:.85rem;font-weight:400;" }, textOr(c.trabajoIndependiente))]),
+          h("div", { class: "stat-box" }, [h("div", { class: "stat-label" }, "Remoto"), h("div", { class: "stat-value", style: "font-size:.85rem;font-weight:400;" }, textOr(c.trabajoRemoto))]),
+          h("div", { class: "stat-box" }, [h("div", { class: "stat-label" }, "Para el exterior"), h("div", { class: "stat-value", style: "font-size:.85rem;font-weight:400;" }, textOr(c.trabajoExterior))])
+        ])
+      ]),
+      h("div", { class: "detail-section" }, [h("h3", null, "📊 Demanda laboral actual en Argentina"), h("p", null, textOr(c.demandaActual))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "📈 Proyección laboral"), h("p", null, textOr(c.proyeccion))]),
+      h("div", { class: "detail-section" }, [h("h3", null, "💰 Salarios de referencia en Argentina")].concat(salarySectionChildren)),
+      h("div", { class: "detail-section" }, [h("h3", null, "🧰 Tecnologías y herramientas utilizadas"), renderTags(c.herramientas)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "✅ Ventajas"), renderList(c.ventajas)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "⚠️ Desafíos"), renderList(c.desafios)]),
+      h("div", { class: "detail-section" }, [h("h3", null, "✨ Datos interesantes"), renderList(c.datosInteresantes)]),
+      relatedSection,
+      h("div", { class: "detail-section" }, [
+        h("h3", null, "📥 Material descargable"),
+        h("div", { class: "downloads-grid" }, [
+          pdfButton("Plan de estudios", c.pdfs.plan, c.id),
+          pdfButton("Programa", c.pdfs.programa, c.id),
+          pdfButton("Información adicional", c.pdfs.info, c.id)
+        ])
+      ])
+    ].filter(Boolean).forEach(n => detailContent.appendChild(n));
 
     stopSpeech();
     const speakBtn = document.getElementById("speakBtn");
@@ -2334,13 +2228,14 @@
 
   function renderCompareBar() {
     const careers = compareList.map(id => CAREERS.find(c => c.id === id)).filter(Boolean);
-    compareBarList.innerHTML = careers.map(c => `
-      <div class="compare-chip" data-id="${c.id}">
-        <span class="compare-chip-icon" aria-hidden="true">${c.icono}</span>
-        <span class="compare-chip-name">${c.nombre}</span>
-        <button type="button" class="compare-chip-remove" data-id="${c.id}" aria-label="Quitar ${c.nombre} de la comparación">✕</button>
-      </div>
-    `).join("");
+    clear(compareBarList);
+    careers.forEach(c => {
+      compareBarList.appendChild(h("div", { class: "compare-chip", "data-id": c.id }, [
+        h("span", { class: "compare-chip-icon", "aria-hidden": "true" }, c.icono),
+        h("span", { class: "compare-chip-name" }, c.nombre),
+        h("button", { type: "button", class: "compare-chip-remove", "data-id": c.id, "aria-label": "Quitar " + c.nombre + " de la comparación" }, "✕")
+      ]));
+    });
     compareBarCount.textContent = `(${careers.length})`;
     compareBarOpenBtn.disabled = careers.length < 2;
     const visible = careers.length > 0;
@@ -2387,39 +2282,34 @@
     return nums.reduce((a, b) => a + b, 0) / nums.length;
   }
 
-  function buildSalaryChartHTML(c) {
+  function buildSalaryChartNode(c) {
     const niveles = [
       { label: "Junior", valor: parseAvgARS(c.salario.junior), usd: c.salario.juniorUSD },
       { label: "Semi senior", valor: parseAvgARS(c.salario.semiSenior), usd: c.salario.semiSeniorUSD },
       { label: "Senior", valor: parseAvgARS(c.salario.senior), usd: c.salario.seniorUSD }
     ];
     const valoresValidos = niveles.map(n => n.valor).filter(v => v !== null);
-    if (valoresValidos.length === 0) return "";
+    if (valoresValidos.length === 0) return null;
     const max = Math.max(...valoresValidos);
 
-    return `
-      <div class="salary-chart" role="img" aria-label="Gráfico de barras comparando el sueldo aproximado junior, semi senior y senior">
-        ${niveles.map(n => {
-          if (n.valor === null) return "";
-          const pct = Math.max(10, Math.round((n.valor / max) * 100));
-          return `
-            <div class="salary-bar-row">
-              <span class="salary-bar-label">${n.label}</span>
-              <div class="salary-bar-track">
-                <div class="salary-bar-fill" style="width:${pct}%">
-                  <span class="salary-bar-value">${n.usd || ""}</span>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      </div>
-    `;
+    return h("div", { class: "salary-chart", role: "img", "aria-label": "Gráfico de barras comparando el sueldo aproximado junior, semi senior y senior" },
+      niveles.filter(n => n.valor !== null).map(n => {
+        const pct = Math.max(10, Math.round((n.valor / max) * 100));
+        return h("div", { class: "salary-bar-row" }, [
+          h("span", { class: "salary-bar-label" }, n.label),
+          h("div", { class: "salary-bar-track" }, [
+            h("div", { class: "salary-bar-fill", style: "width:" + pct + "%" }, [
+              h("span", { class: "salary-bar-value" }, n.usd || "")
+            ])
+          ])
+        ]);
+      })
+    );
   }
 
   /* ---------------------- Línea de tiempo visual por carrera ---------------------- */
-  function buildTimelineHTML(c) {
-    if (!c.duracionAnios) return "";
+  function buildTimelineNode(c) {
+    if (!c.duracionAnios) return null;
     const steps = Math.max(1, Math.round(c.duracionAnios));
     const items = [];
     for (let i = 1; i <= steps; i++) {
@@ -2438,26 +2328,22 @@
       items.push({ year: i, texto });
     }
 
-    return `
-      <div class="detail-section">
-        <h3>🗓️ Recorrido orientativo de la carrera</h3>
-        <div class="career-timeline">
-          ${items.map((it, idx) => `
-            <div class="timeline-step">
-              <div class="timeline-dot-col">
-                <span class="timeline-dot">${it.year}</span>
-                ${idx < items.length - 1 ? `<span class="timeline-line"></span>` : ""}
-              </div>
-              <div class="timeline-content">
-                <span class="timeline-year-label">Año ${it.year}</span>
-                <p>${it.texto}</p>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-        <p class="timeline-disclaimer">Estructura orientativa según la duración informada; el detalle exacto por año puede variar según la institución — consultá el plan de estudios oficial para precisión.</p>
-      </div>
-    `;
+    return h("div", { class: "detail-section" }, [
+      h("h3", null, "🗓️ Recorrido orientativo de la carrera"),
+      h("div", { class: "career-timeline" }, items.map((it, idx) =>
+        h("div", { class: "timeline-step" }, [
+          h("div", { class: "timeline-dot-col" }, [
+            h("span", { class: "timeline-dot" }, String(it.year)),
+            idx < items.length - 1 ? h("span", { class: "timeline-line" }) : null
+          ]),
+          h("div", { class: "timeline-content" }, [
+            h("span", { class: "timeline-year-label" }, "Año " + it.year),
+            h("p", null, it.texto)
+          ])
+        ])
+      )),
+      h("p", { class: "timeline-disclaimer" }, "Estructura orientativa según la duración informada; el detalle exacto por año puede variar según la institución — consultá el plan de estudios oficial para precisión.")
+    ]);
   }
 
   function modalidadTexto(c) {
@@ -2519,8 +2405,11 @@
     if (!text || !text.trim()) return "No disponible";
     const found = DIFFICULTY_LEVELS.find(l => l.re.test(text.trim()));
     if (!found) return truncateText(text, 90);
-    const dots = Array.from({ length: 5 }, (_, i) => `<span class="diff-dot${i < found.n ? " filled" : ""}"></span>`).join("");
-    return `<div class="diff-meter" title="${escapeHtml(text)}"><span class="diff-dots">${dots}</span><span class="diff-label">${found.label}</span></div>`;
+    const dots = Array.from({ length: 5 }, (_, i) => h("span", { class: "diff-dot" + (i < found.n ? " filled" : "") }));
+    return h("div", { class: "diff-meter", title: text }, [
+      h("span", { class: "diff-dots" }, dots),
+      h("span", { class: "diff-label" }, found.label)
+    ]);
   }
 
   // Lee el resultado guardado del test vocacional (vocational-test.js), si
@@ -2556,7 +2445,7 @@
 
   const COMPARE_RADAR_COLORS = ["var(--accent)", "var(--link)", "var(--success)"];
 
-  function buildCompareRadarSVG(careers, scores) {
+  function buildCompareRadarNode(careers, scores) {
     const size = 280;
     const center = size / 2;
     const maxRadius = center - 46;
@@ -2566,75 +2455,82 @@
       const a = angleFor(i);
       return { x: center + Math.cos(a) * maxRadius * fraction, y: center + Math.sin(a) * maxRadius * fraction };
     }
-    const rings = [0.25, 0.5, 0.75, 1].map(frac => {
-      const pts = order.map((_, i) => pointAt(i, frac));
-      return `<polygon points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="none" stroke="var(--card-border)" stroke-width="1"/>`;
-    }).join("");
+    const ptsStr = pts => pts.map(p => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+    const rings = [0.25, 0.5, 0.75, 1].map(frac =>
+      svg("polygon", { points: ptsStr(order.map((_, i) => pointAt(i, frac))), fill: "none", stroke: "var(--card-border)", "stroke-width": 1 })
+    );
     const spokes = order.map((_, i) => {
       const p = pointAt(i, 1);
-      return `<line x1="${center}" y1="${center}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="var(--card-border)" stroke-width="1"/>`;
-    }).join("");
+      return svg("line", { x1: center, y1: center, x2: p.x.toFixed(1), y2: p.y.toFixed(1), stroke: "var(--card-border)", "stroke-width": 1 });
+    });
 
-    let polygons = "";
+    const polygons = [];
     const legendItems = [];
     careers.forEach((c, idx) => {
       const profile = window.CATEGORY_RIASEC && window.CATEGORY_RIASEC[c.categoria];
       const color = COMPARE_RADAR_COLORS[idx % COMPARE_RADAR_COLORS.length];
       if (profile) {
         const pts = order.map((d, i) => pointAt(i, Math.max(0.04, (profile[d] || 0) / 3)));
-        polygons += `<polygon points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="2"/>`;
+        polygons.push(svg("polygon", { points: ptsStr(pts), fill: color, "fill-opacity": "0.16", stroke: color, "stroke-width": 2 }));
       }
       const match = scores ? riasecMatchPercent(c.categoria, scores) : null;
-      legendItems.push(`<span class="compare-radar-legend-item"><i class="compare-radar-dot" style="background:${profile ? color : "transparent"};border-color:${color}"></i>${escapeHtml(c.nombre)}${match !== null ? ` · <strong>${match}% afín a vos</strong>` : ""}</span>`);
+      legendItems.push(h("span", { class: "compare-radar-legend-item" }, [
+        h("i", { class: "compare-radar-dot", style: "background:" + (profile ? color : "transparent") + ";border-color:" + color }),
+        c.nombre,
+        match !== null ? [" · ", h("strong", null, match + "% afín a vos")] : null
+      ]));
     });
 
-    let studentPolygon = "";
+    let studentPolygon = null;
     if (scores) {
       const pts = order.map((d, i) => pointAt(i, Math.max(0.04, (scores[d] || 0) / 9)));
-      studentPolygon = `<polygon points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="none" stroke="var(--text)" stroke-width="2" stroke-dasharray="4 3"/>`;
-      legendItems.unshift(`<span class="compare-radar-legend-item"><i class="compare-radar-dot compare-radar-dot--student"></i>Vos (tu test)</span>`);
+      studentPolygon = svg("polygon", { points: ptsStr(pts), fill: "none", stroke: "var(--text)", "stroke-width": 2, "stroke-dasharray": "4 3" });
+      legendItems.unshift(h("span", { class: "compare-radar-legend-item" }, [
+        h("i", { class: "compare-radar-dot compare-radar-dot--student" }),
+        "Vos (tu test)"
+      ]));
     }
 
     const labels = order.map((d, i) => {
       const p = pointAt(i, 1.24);
-      return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" class="compare-radar-label">${d}</text>`;
-    }).join("");
+      return svg("text", { x: p.x.toFixed(1), y: p.y.toFixed(1), "text-anchor": "middle", "dominant-baseline": "middle", class: "compare-radar-label" }, d);
+    });
 
-    return `
-      <div class="compare-radar-block">
-        <svg class="compare-radar-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Gráfico comparando el perfil RIASEC de las carreras seleccionadas${scores ? ", superpuesto con tu perfil del test vocacional" : ""}">
-          ${rings}${spokes}${polygons}${studentPolygon}${labels}
-        </svg>
-        <div class="compare-radar-legend">${legendItems.join("")}</div>
-      </div>
-    `;
+    return h("div", { class: "compare-radar-block" }, [
+      svg("svg", { class: "compare-radar-svg", viewBox: "0 0 " + size + " " + size, role: "img", "aria-label": "Gráfico comparando el perfil RIASEC de las carreras seleccionadas" + (scores ? ", superpuesto con tu perfil del test vocacional" : "") }, [
+        rings, spokes, polygons, studentPolygon, labels
+      ]),
+      h("div", { class: "compare-radar-legend" }, legendItems)
+    ]);
   }
 
   // Fila de tabla con barras horizontales comparables entre columnas (en vez
   // de solo texto), con una insignia en la mejor de cada fila cuando tiene
   // sentido resaltarla (más corta, mejor sueldo, etc).
-  function buildCompareBarRow(label, careers, getValue, formatValue, opts) {
+  function buildCompareBarRowNode(label, careers, getValue, formatValue, opts) {
     opts = opts || {};
     const values = careers.map(getValue);
     const validValues = values.filter(v => typeof v === "number" && !isNaN(v));
-    if (validValues.length === 0) return "";
+    if (validValues.length === 0) return null;
     const max = Math.max(...validValues);
     const bestValue = opts.bestIsMin ? Math.min(...validValues) : max;
     const tie = validValues.filter(v => v === bestValue).length === validValues.length;
     const cells = careers.map((c, idx) => {
       const v = values[idx];
-      if (typeof v !== "number" || isNaN(v)) return `<td>No disponible</td>`;
+      if (typeof v !== "number" || isNaN(v)) return h("td", null, "No disponible");
       const pct = max > 0 ? Math.max(8, Math.round((v / max) * 100)) : 8;
       const isBest = !tie && v === bestValue;
-      return `
-        <td>
-          <div class="compare-bar-cell">
-            <div class="compare-bar-track"><div class="compare-bar-fill" style="width:${pct}%"></div></div>
-            <span class="compare-bar-value">${formatValue(v, c)}${isBest ? ` <span class="compare-bar-badge">${opts.badgeText || "★"}</span>` : ""}</span>
-          </div>
-        </td>`;
-    }).join("");
-    return `<tr><td class="compare-row-label">${label}</td>${cells}</tr>`;
+      return h("td", null, [
+        h("div", { class: "compare-bar-cell" }, [
+          h("div", { class: "compare-bar-track" }, [h("div", { class: "compare-bar-fill", style: "width:" + pct + "%" })]),
+          h("span", { class: "compare-bar-value" }, [
+            formatValue(v, c),
+            isBest ? [" ", h("span", { class: "compare-bar-badge" }, opts.badgeText || "★")] : null
+          ])
+        ])
+      ]);
+    });
+    return h("tr", null, [h("td", { class: "compare-row-label" }, label)].concat(cells));
   }
 
   // Resumen de ingreso/costo por institución, a partir de INSTITUCIONES[id].ingresoBecas.
@@ -2648,20 +2544,26 @@
       const nombre = inst ? (inst.nombre.match(/\(([^)]+)\)/) || [, inst.nombre])[1] : id;
       return ids.length > 1 ? nombre + ": " + (txt ? truncateText(txt, limite) : "sin dato cargado") : (txt ? truncateText(txt, limite) : "Sin dato cargado: consultalo en la institución");
     });
-    return escapeHtml(partes.join(" · "));
+    return partes.join(" · ");
   }
-  function compareLinksHtml(c) {
-    const links = institucionIds(c).map(id => INSTITUCIONES[id]).filter(i => i && i.web && /^https?:\/\//.test(i.web));
+  function compareLinksNode(c) {
+    const links = institucionIds(c).map(id => INSTITUCIONES[id]).filter(i => i && safeUrl(i.web));
     if (!links.length) return "Información no disponible";
-    return links.map(i => `<a href="${escapeHtml(i.web)}" target="_blank" rel="noopener noreferrer">${escapeHtml(i.nombre.length > 38 ? (i.nombre.match(/\(([^)]+)\)/) || [, i.nombre])[1] : i.nombre)}</a>`).join("<br>");
+    const out = [];
+    links.forEach((i, idx) => {
+      if (idx > 0) out.push(h("br"));
+      const label = i.nombre.length > 38 ? (i.nombre.match(/\(([^)]+)\)/) || [, i.nombre])[1] : i.nombre;
+      out.push(h("a", { href: safeUrl(i.web), target: "_blank", rel: "noopener noreferrer" }, label));
+    });
+    return out;
   }
 
   const COMPARE_ROWS = [
     { label: "Requisitos de ingreso", get: c => compareInstText(c, "ingreso", 150) },
     { label: "Costo (arancel)", get: c => compareInstText(c, "arancel", 110) },
-    { label: "Ventajas a considerar", get: c => escapeHtml(compactListText(c.ventajas, 3)) },
-    { label: "Dificultades a considerar", get: c => escapeHtml(compactListText(c.desafios, 3)) },
-    { label: "Sitio oficial", get: compareLinksHtml },
+    { label: "Ventajas a considerar", get: c => compactListText(c.ventajas, 3) },
+    { label: "Dificultades a considerar", get: c => compactListText(c.desafios, 3) },
+    { label: "Sitio oficial", get: compareLinksNode },
     { label: "Institución", get: c => institucionNombres(c.institucion).join(" · ") || "No disponible" },
     { label: "Modalidad", get: modalidadTexto },
     { label: "Dónde se cursa", get: c => ubicacionTextoCompleto(c) || "No disponible" },
@@ -2675,54 +2577,49 @@
     { label: "Demanda actual", get: c => truncateText(c.demandaActual, 120) }
   ];
 
-  function buildCompareHTML(careers) {
+  function buildCompareNodes(careers) {
     const savedScores = getSavedVocTestScores();
 
-    const theadCols = careers.map(c => `
-      <th>
-        <div class="compare-col-head">
-          <div class="compare-col-head-top">
-            <span class="compare-col-icon" aria-hidden="true">${c.icono}</span>
-            <button type="button" class="compare-remove-btn" data-id="${c.id}" aria-label="Quitar ${escapeHtml(c.nombre)} de la comparación">✕</button>
-          </div>
-          <strong>${c.nombre}</strong>
-          <span class="compare-col-category">${c.categoria}</span>
-        </div>
-      </th>
-    `).join("");
+    const theadCols = careers.map(c => h("th", null, [
+      h("div", { class: "compare-col-head" }, [
+        h("div", { class: "compare-col-head-top" }, [
+          h("span", { class: "compare-col-icon", "aria-hidden": "true" }, c.icono),
+          h("button", { type: "button", class: "compare-remove-btn", "data-id": c.id, "aria-label": "Quitar " + c.nombre + " de la comparación" }, "✕")
+        ]),
+        h("strong", null, c.nombre),
+        h("span", { class: "compare-col-category" }, c.categoria)
+      ])
+    ]));
 
     const rowsByLabel = {};
     COMPARE_ROWS.forEach(row => {
-      rowsByLabel[row.label] = `
-        <tr>
-          <td class="compare-row-label">${row.label}</td>
-          ${careers.map(c => `<td>${row.get(c)}</td>`).join("")}
-        </tr>
-      `;
+      rowsByLabel[row.label] = h("tr", null, [
+        h("td", { class: "compare-row-label" }, row.label)
+      ].concat(careers.map(c => h("td", null, row.get(c)))));
     });
 
-    const durationRow = buildCompareBarRow(
+    const durationRow = buildCompareBarRowNode(
       "Duración", careers,
       c => parseYearsFromDuration(c),
-      (v) => `${Number.isInteger(v) ? v : v.toFixed(1)} años`,
+      (v) => (Number.isInteger(v) ? v : v.toFixed(1)) + " años",
       { bestIsMin: true, badgeText: "Más corta" }
     );
-    const salaryJuniorRow = buildCompareBarRow(
+    const salaryJuniorRow = buildCompareBarRowNode(
       "Sueldo junior", careers,
       c => parseAvgARS(c.salario && c.salario.junior),
-      (v, c) => `${c.salario.junior}${c.salario.juniorUSD ? " (" + c.salario.juniorUSD + ")" : ""}`,
+      (v, c) => c.salario.junior + (c.salario.juniorUSD ? " (" + c.salario.juniorUSD + ")" : ""),
       { bestIsMin: false, badgeText: "Más alto" }
     );
-    const salarySemiRow = buildCompareBarRow(
+    const salarySemiRow = buildCompareBarRowNode(
       "Sueldo semi senior", careers,
       c => parseAvgARS(c.salario && c.salario.semiSenior),
-      (v, c) => `${c.salario.semiSenior}${c.salario.semiSeniorUSD ? " (" + c.salario.semiSeniorUSD + ")" : ""}`,
+      (v, c) => c.salario.semiSenior + (c.salario.semiSeniorUSD ? " (" + c.salario.semiSeniorUSD + ")" : ""),
       { bestIsMin: false, badgeText: "Más alto" }
     );
-    const salarySeniorRow = buildCompareBarRow(
+    const salarySeniorRow = buildCompareBarRowNode(
       "Sueldo senior", careers,
       c => parseAvgARS(c.salario && c.salario.senior),
-      (v, c) => `${c.salario.senior}${c.salario.seniorUSD ? " (" + c.salario.seniorUSD + ")" : ""}`,
+      (v, c) => c.salario.senior + (c.salario.seniorUSD ? " (" + c.salario.seniorUSD + ")" : ""),
       { bestIsMin: false, badgeText: "Más alto" }
     );
 
@@ -2746,14 +2643,13 @@
       rowsByLabel["Ventajas a considerar"],
       rowsByLabel["Dificultades a considerar"],
       rowsByLabel["Sitio oficial"]
-    ].filter(Boolean).join("");
+    ].filter(Boolean);
 
-    const footerRow = `
-      <tr class="compare-footer-row">
-        <td class="compare-row-label"></td>
-        ${careers.map(c => `<td><button type="button" class="compare-view-btn" data-id="${c.id}">Ver ficha completa →</button></td>`).join("")}
-      </tr>
-    `;
+    const footerRow = h("tr", { class: "compare-footer-row" }, [
+      h("td", { class: "compare-row-label" })
+    ].concat(careers.map(c => h("td", null, [
+      h("button", { type: "button", class: "compare-view-btn", "data-id": c.id }, "Ver ficha completa →")
+    ]))));
 
     // "Lo esencial de un vistazo": 2-3 datos concretos antes de la tabla,
     // para el que no quiere leer fila por fila.
@@ -2761,70 +2657,69 @@
     const durationCandidates = careers.map(c => ({ c, v: parseYearsFromDuration(c) })).filter(x => typeof x.v === "number");
     if (durationCandidates.length > 1) {
       const shortest = durationCandidates.reduce((a, b) => (b.v < a.v ? b : a));
-      highlights.push(`<span class="compare-highlight">⏱️ La más corta: <strong>${escapeHtml(shortest.c.nombre)}</strong> (${shortest.v} años)</span>`);
+      highlights.push(h("span", { class: "compare-highlight" }, ["⏱️ La más corta: ", h("strong", null, shortest.c.nombre), " (" + shortest.v + " años)"]));
     }
     const juniorCandidates = careers.map(c => ({ c, v: parseAvgARS(c.salario && c.salario.junior) })).filter(x => typeof x.v === "number" && !isNaN(x.v));
     if (juniorCandidates.length > 1) {
       const best = juniorCandidates.reduce((a, b) => (b.v > a.v ? b : a));
-      highlights.push(`<span class="compare-highlight">💰 Mejor sueldo inicial: <strong>${escapeHtml(best.c.nombre)}</strong></span>`);
+      highlights.push(h("span", { class: "compare-highlight" }, ["💰 Mejor sueldo inicial: ", h("strong", null, best.c.nombre)]));
     }
     if (savedScores) {
       const matchCandidates = careers.map(c => ({ c, v: riasecMatchPercent(c.categoria, savedScores) })).filter(x => x.v !== null);
       if (matchCandidates.length > 1) {
         const best = matchCandidates.reduce((a, b) => (b.v > a.v ? b : a));
-        highlights.push(`<span class="compare-highlight">🎯 Más afín a tu perfil: <strong>${escapeHtml(best.c.nombre)}</strong> (${best.v}%)</span>`);
+        highlights.push(h("span", { class: "compare-highlight" }, ["🎯 Más afín a tu perfil: ", h("strong", null, best.c.nombre), " (" + best.v + "%)"]));
       }
     }
 
-    const testHint = !savedScores ? `
-      <div class="compare-test-hint">
-        <span>💡 Hacé el test vocacional para ver qué tan afín es cada carrera a tu perfil.</span>
-        <button type="button" class="compare-test-hint-btn" id="compareTestHintBtn">Hacer el test →</button>
-      </div>
-    ` : "";
+    const testHint = !savedScores
+      ? h("div", { class: "compare-test-hint" }, [
+          h("span", null, "💡 Hacé el test vocacional para ver qué tan afín es cada carrera a tu perfil."),
+          h("button", { type: "button", class: "compare-test-hint-btn", id: "compareTestHintBtn" }, "Hacer el test →")
+        ])
+      : null;
 
-    return `
-      <div class="compare-header">
-        <p class="compare-eyebrow">Comparador de carreras</p>
-        <h2>Comparando ${careers.length} carreras</h2>
-        <p class="compare-scroll-hint">Deslizá hacia los costados para ver todas las columnas →</p>
-      </div>
+    const fechasRef = careers.map(c => (c.salario && c.salario.fechaReferencia) ? c.salario.fechaReferencia.split(" (")[0] : null).filter((v, i, a) => v && a.indexOf(v) === i).join(" / ") || "no informada";
 
-      ${buildCompareRadarSVG(careers, savedScores)}
-      ${testHint}
-      ${highlights.length ? `<div class="compare-highlights">${highlights.join("")}</div>` : ""}
-
-      <label class="compare-diff-toggle"><input type="checkbox" id="compareOnlyDiff"> Mostrar solo las filas que difieren</label>
-      <div class="compare-table-wrap">
-        <table class="compare-table" id="compareTable">
-          <thead><tr><th class="compare-row-label"></th>${theadCols}</tr></thead>
-          <tbody>${rows}${footerRow}</tbody>
-        </table>
-      </div>
-      <p class="compare-note">Los sueldos son valores de referencia aproximados (ARS brutos por mes) y cambian seguido; fecha de referencia: ${escapeHtml(careers.map(c => (c.salario && c.salario.fechaReferencia) ? c.salario.fechaReferencia.split(" (")[0] : null).filter((v, i, a) => v && a.indexOf(v) === i).join(" / ") || "no informada")}. Los datos de ingreso y costo provienen de la ficha de cada institución: confirmalos siempre en su sitio oficial. Esta comparación no indica cuál carrera es mejor: depende de tus prioridades.</p>
-      <div class="compare-actions-bottom">
-        <button type="button" class="compare-clear-all-btn" id="compareClearAllBtn">Vaciar comparación</button>
-      </div>
-    `;
+    return [
+      h("div", { class: "compare-header" }, [
+        h("p", { class: "compare-eyebrow" }, "Comparador de carreras"),
+        h("h2", null, "Comparando " + careers.length + " carreras"),
+        h("p", { class: "compare-scroll-hint" }, "Deslizá hacia los costados para ver todas las columnas →")
+      ]),
+      buildCompareRadarNode(careers, savedScores),
+      testHint,
+      highlights.length ? h("div", { class: "compare-highlights" }, highlights) : null,
+      h("label", { class: "compare-diff-toggle" }, [h("input", { type: "checkbox", id: "compareOnlyDiff" }), " Mostrar solo las filas que difieren"]),
+      h("div", { class: "compare-table-wrap" }, [
+        h("table", { class: "compare-table", id: "compareTable" }, [
+          h("thead", null, [h("tr", null, [h("th", { class: "compare-row-label" })].concat(theadCols))]),
+          h("tbody", null, rows.concat([footerRow]))
+        ])
+      ]),
+      h("p", { class: "compare-note" }, "Los sueldos son valores de referencia aproximados (ARS brutos por mes) y cambian seguido; fecha de referencia: " + fechasRef + ". Los datos de ingreso y costo provienen de la ficha de cada institución: confirmalos siempre en su sitio oficial. Esta comparación no indica cuál carrera es mejor: depende de tus prioridades."),
+      h("div", { class: "compare-actions-bottom" }, [
+        h("button", { type: "button", class: "compare-clear-all-btn", id: "compareClearAllBtn" }, "Vaciar comparación")
+      ])
+    ].filter(Boolean);
   }
 
   function renderCompareContent() {
     const careers = compareList.map(id => CAREERS.find(c => c.id === id)).filter(Boolean);
+    clear(compareContent);
 
     if (careers.length < 2) {
-      compareContent.innerHTML = `
-        <div class="compare-empty">
-          <span class="compare-empty-icon" aria-hidden="true">⚖️</span>
-          <h2>Elegí al menos 2 carreras para comparar</h2>
-          <p>Volvé al listado y tocá el botón <strong>"Comparar"</strong> en las carreras que te interesan (hasta ${MAX_COMPARE} a la vez).</p>
-          <button type="button" class="compare-empty-back-btn" id="compareEmptyBack">Ver carreras</button>
-        </div>
-      `;
+      compareContent.appendChild(h("div", { class: "compare-empty" }, [
+        h("img", { src: "img/empty-plan.svg", alt: "", class: "empty-illustration", width: 130, height: 100, loading: "lazy" }),
+        h("h2", null, "Elegí al menos 2 carreras para comparar"),
+        h("p", null, ["Volvé al listado y tocá el botón ", h("strong", null, '"Comparar"'), " en las carreras que te interesan (hasta " + MAX_COMPARE + " a la vez)."]),
+        h("button", { type: "button", class: "compare-empty-back-btn", id: "compareEmptyBack" }, "Ver carreras")
+      ]));
       document.getElementById("compareEmptyBack").addEventListener("click", closeCompare);
       return;
     }
 
-    compareContent.innerHTML = buildCompareHTML(careers);
+    buildCompareNodes(careers).forEach(n => compareContent.appendChild(n));
 
     // Marca qué filas son iguales entre todas las carreras y cuáles difieren.
     const cmpTable = document.getElementById("compareTable");
@@ -2835,7 +2730,10 @@
         else if (cells.length > 1) {
           tr.classList.add("compare-diff");
           const lab = tr.querySelector(".compare-row-label");
-          if (lab && !lab.querySelector(".compare-diff-badge")) lab.insertAdjacentHTML("beforeend", ' <span class="compare-diff-badge">difiere</span>');
+          if (lab && !lab.querySelector(".compare-diff-badge")) {
+            lab.appendChild(document.createTextNode(" "));
+            lab.appendChild(h("span", { class: "compare-diff-badge" }, "difiere"));
+          }
         }
       });
       const onlyDiff = document.getElementById("compareOnlyDiff");

@@ -1,4 +1,4 @@
-# Orientación Vocacional 2026 (v1.13.5)
+# Orientación Vocacional 2026 (v1.13.6)
 
 Guía para estudiantes secundarios del Chaco y provincias cercanas: catálogo de carreras, test vocacional RIASEC, asistente para elegir carrera, comparador, plan para empezar a estudiar, instituciones y becas.
 Es HTML, CSS y JavaScript puro, sin framework ni paso de compilación. Se publica en GitHub Pages en el subdirectorio `/Orientaci-n-Vocacional/`.
@@ -21,7 +21,7 @@ Es HTML, CSS y JavaScript puro, sin framework ni paso de compilación. Se public
 | `ov-tools.css` | Estilos de lo anterior, mejoras del comparador e impresión del plan. |
 | `style.css`, `reveal.js`, `careers-toggle.js` | Estilos y comportamiento originales. |
 | `sw.js`, `manifest.json`, `icons/` | PWA. |
-| `pdfs/`, `pdfs-index.js`, `pdfs-data.js`, `pdf-assets.js` | Planes de estudio en PDF (los dos últimos se cargan solo al descargar). |
+| `pdfs/`, `pdf-assets.js` | Planes de estudio en PDF (`pdfs/`) y recursos de tipografía/logo para exportar fichas con jsPDF (`pdf-assets.js`, carga diferida). |
 | `tools/` | `sync-seo.js` (SEO ↔ datos) y `sw-version.js` (versión de caché). |
 | `tests/` | `unit.test.js` (Node) y `e2e/smoke.py` (navegador real, Playwright). |
 
@@ -84,7 +84,7 @@ Reglas importantes:
 - Máximo 5 resultados y 3 por área. Con pocas respuestas, sin coincidencias o coincidencias bajas se avisa en vez de inventar.
 - Es orientación para explorar, no un diagnóstico psicológico.
 
-**Limitación conocida de los datos:** 268 de 283 carreras no tienen `modalidadTipo`; `script.js` asume "presencial" para ellas salvo que sean de Siglo 21. El asistente no usa esa suposición, así que filtrar por modalidad solo funciona con las carreras que tienen el dato.
+**Cobertura de modalidad:** 273 de 283 carreras tienen `modalidadTipo` explícito (derivado de sus fichas e instituciones); las 10 restantes corresponden a ofertas de instituciones con modalidad mixta donde aún falta confirmar la modalidad puntual de esa carrera.
 
 ## Comparador
 

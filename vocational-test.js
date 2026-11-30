@@ -716,67 +716,158 @@
     return y + lineHeight;
   }
 
-  function buildResultImageBlob({ codeLetters, codeLabel, topCategories, recommended }) {
+  function fillRoundedRect(ctx, x, y, w, h, r) {
+    if (typeof ctx.roundRect === "function") {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fill();
+      return;
+    }
+    const rad = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawCanvasRadar(ctx, cx, cy, radius, scores) {
+    if (!scores) return;
+    const order = ["R", "I", "A", "S", "E", "C"];
+    const angleFor = i => (Math.PI * 2 * i) / order.length - Math.PI / 2;
+    const pt = (i, frac) => ({
+      x: cx + Math.cos(angleFor(i)) * radius * frac,
+      y: cy + Math.sin(angleFor(i)) * radius * frac
+    });
+
+    // Anillos y radios
+    [0.33, 0.66, 1].forEach(frac => {
+      ctx.beginPath();
+      order.forEach((_, i) => {
+        const p = pt(i, frac);
+        if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = "rgba(160,168,186,0.22)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+    order.forEach((_, i) => {
+      const p = pt(i, 1);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = "rgba(160,168,186,0.18)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+
+    // Polígono del perfil
+    ctx.beginPath();
+    order.forEach((d, i) => {
+      const frac = Math.max(0.12, (scores[d] || 0) / MAX_SCORE_PER_DIM);
+      const p = pt(i, frac);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(227,167,91,0.26)";
+    ctx.fill();
+    ctx.strokeStyle = "#E3A75B";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Etiquetas
+    ctx.font = "700 28px sans-serif";
+    ctx.fillStyle = "#EAEDF4";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    order.forEach((d, i) => {
+      const p = pt(i, 1.24);
+      ctx.fillText(d, p.x, p.y);
+    });
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function buildResultImageBlob({ codeLetters, codeLabel, scores, topCategories, recommended, format }) {
     return new Promise((resolve, reject) => {
       try {
-        const W = 1080, H = 1350;
+        const isStory = format === "story";
+        const W = 1080, H = isStory ? 1920 : 1350;
         const canvas = document.createElement("canvas");
         canvas.width = W; canvas.height = H;
         const ctx = canvas.getContext("2d");
 
-        // Fondo con degradé + un círculo suave de acento, estilo "brújula".
+        // Fondo con degradé + brillos suaves estilo "brújula".
         const grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, "#0E1420");
         grad.addColorStop(1, "#161E2E");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
         ctx.beginPath();
-        ctx.arc(W - 60, 60, 260, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(227,167,91,0.10)";
+        ctx.arc(W - 60, 120, 290, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(227,167,91,0.11)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(100, H - 180, 260, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(124,147,255,0.09)";
         ctx.fill();
 
         ctx.textBaseline = "alphabetic";
+        const topOffset = isStory ? 90 : 0;
 
-        // Logo-brújula + nombre del sitio
-        ctx.font = "56px sans-serif";
-        ctx.fillStyle = "#E3A75B";
-        ctx.fillText("🧭", 70, 130);
-        ctx.font = "600 34px sans-serif";
+        // Encabezado
+        ctx.textAlign = "left";
+        ctx.font = "600 32px sans-serif";
         ctx.fillStyle = "#A0A8BA";
-        ctx.fillText("ORIENTACIÓN VOCACIONAL", 170, 118);
+        ctx.fillText("ORIENTACIÓN VOCACIONAL · CHACO", 90, 118 + topOffset);
 
         // Eyebrow
         ctx.font = "600 32px sans-serif";
         ctx.fillStyle = "#E3A75B";
         ctx.textAlign = "center";
-        ctx.fillText("MI PERFIL VOCACIONAL", W / 2, 260);
+        ctx.fillText("MI PERFIL VOCACIONAL", W / 2, 235 + topOffset);
 
         // Código grande (RIASEC)
-        ctx.font = "800 220px sans-serif";
+        ctx.font = "800 210px sans-serif";
         ctx.fillStyle = "#EAEDF4";
-        ctx.fillText(codeLetters, W / 2, 460);
+        ctx.fillText(codeLetters, W / 2, 425 + topOffset);
 
-        // Descripción del código, ajustada a varias líneas
-        ctx.font = "40px sans-serif";
+        // Descripción del código
+        ctx.font = "38px sans-serif";
         ctx.fillStyle = "#A0A8BA";
-        wrapCanvasText(ctx, codeLabel, W / 2, 540, W - 200, 50, 2);
+        wrapCanvasText(ctx, codeLabel, W / 2, 500 + topOffset, W - 180, 48, 2);
+
+        let yCursor = 610 + topOffset;
+
+        // En formato historia (9:16), sumamos el gráfico radar RIASEC
+        if (isStory && scores) {
+          drawCanvasRadar(ctx, W / 2, yCursor + 175, 145, scores);
+          yCursor += 395;
+        }
 
         // Divisor
         ctx.strokeStyle = "#262F42";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(90, 660);
-        ctx.lineTo(W - 90, 660);
+        ctx.moveTo(90, yCursor);
+        ctx.lineTo(W - 90, yCursor);
         ctx.stroke();
 
         // Barras de las áreas más afines (hasta 3)
         ctx.textAlign = "left";
         ctx.font = "600 34px sans-serif";
         ctx.fillStyle = "#EAEDF4";
-        ctx.fillText("Tus áreas más afines", 90, 730);
+        ctx.fillText("Tus áreas más afines", 90, yCursor + 66);
 
         const maxScore = (topCategories[0] && topCategories[0].score) || 1;
-        let barY = 770;
+        let barY = yCursor + 114;
         topCategories.slice(0, 3).forEach((e) => {
           ctx.font = "32px sans-serif";
           ctx.fillStyle = "#EAEDF4";
@@ -784,39 +875,38 @@
           const trackY = barY + 16;
           const trackW = W - 180;
           ctx.fillStyle = "#1D2440";
-          ctx.beginPath();
-          ctx.roundRect(90, trackY, trackW, 22, 11);
-          ctx.fill();
+          fillRoundedRect(ctx, 90, trackY, trackW, 22, 11);
           const pct = Math.max(0.08, e.score / maxScore);
           ctx.fillStyle = "#E3A75B";
-          ctx.beginPath();
-          ctx.roundRect(90, trackY, trackW * pct, 22, 11);
-          ctx.fill();
-          barY += 90;
+          fillRoundedRect(ctx, 90, trackY, trackW * pct, 22, 11);
+          barY += 88;
         });
 
         // Carreras recomendadas (hasta 3)
-        let careerY = barY + 20;
+        let careerY = barY + 26;
         ctx.font = "600 34px sans-serif";
         ctx.fillStyle = "#EAEDF4";
         ctx.fillText("Carreras que podrían interesarte", 90, careerY);
-        careerY += 56;
+        careerY += 54;
         recommended.slice(0, 3).forEach((c) => {
-          ctx.font = "36px sans-serif";
+          ctx.font = "34px sans-serif";
           ctx.fillStyle = "#E3A75B";
           ctx.fillText("✦", 90, careerY);
           ctx.fillStyle = "#EAEDF4";
-          ctx.font = "32px sans-serif";
+          ctx.font = "31px sans-serif";
           careerY = wrapCanvasTextLeft(ctx, c.nombre, 130, careerY, W - 220, 42, 2);
           careerY += 14;
         });
 
         // Pie: URL del sitio
         ctx.textAlign = "center";
+        ctx.font = "500 26px sans-serif";
+        ctx.fillStyle = "#A0A8BA";
+        ctx.fillText("Hacé el test gratis en:", W / 2, H - 108);
         ctx.font = "600 30px sans-serif";
         ctx.fillStyle = "#7C93FF";
         const url = location.host + location.pathname.replace(/\/index\.html$/, "");
-        ctx.fillText(url, W / 2, H - 60);
+        ctx.fillText(url, W / 2, H - 62);
 
         canvas.toBlob((blob) => {
           if (blob) resolve(blob); else reject(new Error("No se pudo crear la imagen"));
@@ -918,7 +1008,8 @@
           <button type="button" class="vt-secondary-btn" id="vtCompareBtn">⚖️ Comparar mis carreras recomendadas</button>
           <button type="button" class="vt-secondary-btn" id="vtDownloadPdfBtn"><span id="vtDownloadPdfLabel">📄 Descargar en PDF</span></button>
           <button type="button" class="vt-secondary-btn" id="vtShareBtn">📤 Compartir mi resultado</button>
-          <button type="button" class="vt-secondary-btn" id="vtShareImageBtn"><span id="vtShareImageLabel">🖼️ Compartir como imagen</span></button>
+          <button type="button" class="vt-secondary-btn" id="vtShareStoryBtn"><span id="vtShareStoryLabel">📱 Tarjeta para historias (9:16)</span></button>
+          <button type="button" class="vt-secondary-btn" id="vtShareImageBtn"><span id="vtShareImageLabel">🖼️ Tarjeta para compartir (4:5)</span></button>
           <button type="button" class="vt-secondary-btn" id="vtRetakeBtn">↻ Volver a hacer el test</button>
         </div>
       </div>
@@ -955,35 +1046,39 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
 
-    document.getElementById("vtShareImageBtn").addEventListener("click", () => {
-      const labelEl = document.getElementById("vtShareImageLabel");
+    function handleShareImage(labelId, format, filename) {
+      const labelEl = document.getElementById(labelId);
       const original = labelEl.textContent;
       labelEl.textContent = "Preparando imagen…";
-      buildResultImageBlob({ codeLetters, codeLabel, topCategories, recommended })
+      buildResultImageBlob({ codeLetters, codeLabel, scores, topCategories, recommended, format })
         .then(async (blob) => {
           const url = location.origin + location.pathname + "#test-vocacional";
-          const file = new File([blob], "mi-perfil-vocacional.png", { type: "image/png" });
+          const file = new File([blob], filename, { type: "image/png" });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
               title: "Mi perfil vocacional",
               text: `Mi perfil es ${codeLabel} (${codeLetters}). Hacé vos también el test 👉 ${url}`,
-            }).catch(() => {}); // el usuario puede cancelar el share sheet, no es un error
+            }).catch(() => {});
           } else {
+            const objUrl = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "mi-perfil-vocacional.png";
+            a.href = objUrl;
+            a.download = filename;
             document.body.appendChild(a);
             a.click();
             a.remove();
-            if (typeof window.showToast === "function") window.showToast("Se descargó la imagen. Ya la podés compartir donde quieras.");
+            setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+            if (typeof window.showToast === "function") window.showToast("Se descargó la imagen. Ya la podés compartir en historias o WhatsApp.");
           }
         })
         .catch(() => {
           if (typeof window.showToast === "function") window.showToast("No se pudo generar la imagen.");
         })
         .finally(() => { labelEl.textContent = original; });
-    });
+    }
+    document.getElementById("vtShareStoryBtn").addEventListener("click", () => handleShareImage("vtShareStoryLabel", "story", "mi-perfil-vocacional-historia.png"));
+    document.getElementById("vtShareImageBtn").addEventListener("click", () => handleShareImage("vtShareImageLabel", "feed", "mi-perfil-vocacional.png"));
 
     document.getElementById("vtDownloadPdfBtn").addEventListener("click", () => {
       const labelEl = document.getElementById("vtDownloadPdfLabel");
