@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" role="img" aria-label="Ilustración de brújula vocacional">
+  <defs>
+    <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E3A75B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E3A75B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C93FF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7C93FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="needleNorth" x1="180" y1="74" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E3A75B"/>
+      <stop offset="100%" stop-color="#C9782F"/>
+    </linearGradient>
+    <linearGradient id="needleSouth" x1="180" y1="180" x2="180" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C93FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#2F4CD1" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="155" cy="150" r="135" fill="url(#glowAmber)"/>
+  <circle cx="220" cy="215" r="120" fill="url(#glowBlue)"/>
+
+  <!-- Anillos orbitales -->
+  <circle cx="180" cy="180" r="144" stroke="#8A8F9C" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 6"/>
+  <circle cx="180" cy="180" r="112" stroke="#C9782F" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="180" cy="180" r="82" stroke="#8A8F9C" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Marcas cardinales -->
+  <g stroke="#C9782F" stroke-width="2" stroke-linecap="round" opacity="0.85">
+    <line x1="180" y1="54" x2="180" y2="68"/>
+    <line x1="180" y1="292" x2="180" y2="306"/>
+    <line x1="54" y1="180" x2="68" y2="180"/>
+    <line x1="292" y1="180" x2="306" y2="180"/>
+  </g>
+  <g stroke="#8A8F9C" stroke-width="1.4" stroke-linecap="round" opacity="0.45">
+    <line x1="91" y1="91" x2="100" y2="100"/>
+    <line x1="269" y1="91" x2="260" y2="100"/>
+    <line x1="91" y1="269" x2="100" y2="260"/>
+    <line x1="269" y1="269" x2="260" y2="260"/>
+  </g>
+
+  <!-- Nodos de áreas de estudio en la órbita -->
+  <g>
+    <circle cx="180" cy="36" r="6" fill="#E3A75B"/>
+    <circle cx="304" cy="108" r="5" fill="#7C93FF"/>
+    <circle cx="304" cy="252" r="4.5" fill="#58C88A"/>
+    <circle cx="180" cy="324" r="4" fill="#7C93FF" opacity="0.7"/>
+    <circle cx="56" cy="252" r="5" fill="#E3A75B" opacity="0.85"/>
+    <circle cx="56" cy="108" r="4.5" fill="#58C88A" opacity="0.85"/>
+  </g>
+
+  <!-- Estrella de 4 puntas secundaria -->
+  <path d="M180 112 L193 167 L248 180 L193 193 L180 248 L167 193 L112 180 L167 167 Z" fill="#7C93FF" fill-opacity="0.14" stroke="#7C93FF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- Aguja principal de la brújula -->
+  <g transform="rotate(28 180 180)">
+    <polygon points="180,74 196,180 180,170 164,180" fill="url(#needleNorth)"/>
+    <polygon points="180,286 196,180 180,190 164,180" fill="url(#needleSouth)"/>
+    <circle cx="180" cy="180" r="10" fill="#0E1420" stroke="#E3A75B" stroke-width="3"/>
+    <circle cx="180" cy="180" r="3.5" fill="#E3A75B"/>
+  </g>
+
+  <!-- Etiquetas cardinales sutiles -->
+  <g fill="#8A8F9C" font-family="system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle" opacity="0.75">
+    <text x="180" y="23">N</text>
+    <text x="332" y="184">E</text>
+    <text x="180" y="348">S</text>
+    <text x="28" y="184">O</text>
+  </g>
+</svg>
