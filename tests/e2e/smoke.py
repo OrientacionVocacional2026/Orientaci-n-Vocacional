@@ -46,9 +46,13 @@ def run():
         pg.goto(BASE); pg.wait_for_timeout(1200)
 
         # --- catálogo y coherencia
-        n = pg.locator(".career-card").count()
-        check("catálogo muestra todas las carreras", n == pg.evaluate("CAREERS.length"), n)
-        check("hero muestra la misma cantidad", pg.inner_text("#totalCarreras") == str(n))
+        total = pg.evaluate("CAREERS.length")
+        n_total = int(pg.get_attribute("#careersGrid", "data-total-filtered") or "0")
+        n_vis = pg.locator(".career-card").count()
+        check("catálogo carga primera página y registra todas las carreras", n_total == total and n_vis == min(24, total), (n_vis, n_total, total))
+        pg.click("#showAllCareersBtn"); pg.wait_for_timeout(300)
+        check("«Mostrar todas» despliega todas las carreras", pg.locator(".career-card").count() == total, pg.locator(".career-card").count())
+        check("hero muestra la misma cantidad", pg.inner_text("#totalCarreras") == str(total))
         check("JSON-LD coincide con el catálogo", pg.evaluate("""() => {
             const l=[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent)).find(d=>d.numberOfItems);
             return l.numberOfItems===CAREERS.length && l.itemListElement.length===CAREERS.length }"""))
@@ -93,7 +97,7 @@ def run():
         pg.fill("#searchInput", "enfermeria"); pg.wait_for_timeout(300)
         check("filtros + búsqueda siguen combinándose", pg.locator(".career-card").count() <= comb)
         pg.click("#clearFilters"); pg.wait_for_timeout(300)
-        check("«Limpiar filtros» restablece todo", pg.locator(".career-card").count() == pg.evaluate("CAREERS.length") and pg.input_value("#searchInput") == "")
+        check("«Limpiar filtros» restablece todo", int(pg.get_attribute("#careersGrid", "data-total-filtered") or "0") == pg.evaluate("CAREERS.length") and pg.locator(".career-card").count() == min(24, pg.evaluate("CAREERS.length")) and pg.input_value("#searchInput") == "")
 
         # --- asistente: flujo completo
         pg.click("#ovAssistant >> text=Empezar")
@@ -303,7 +307,7 @@ def run():
         for must in ["ov-core.js", "assistant.js", "plan.js", "suggest.js", "ov-tools.css", "index.html"]:
             check(f"PWA precachea {must}", any(f.endswith("/" + must) for f in files), files)
         ctx2.set_offline(True); pg2.reload(); pg2.wait_for_timeout(1500)
-        check("funciona sin conexión (catálogo y asistente)", pg2.locator(".career-card").count() > 100 and pg2.locator("#ovAssistant .ov-card").count() == 1)
+        check("funciona sin conexión (catálogo y asistente)", int(pg2.get_attribute("#careersGrid", "data-total-filtered") or "0") > 100 and pg2.locator(".career-card").count() >= 24 and pg2.locator("#ovAssistant .ov-card").count() == 1)
 
         check("sin errores de consola/JS", not errs, errs[:5])
         check("sin recursos locales rotos (404)", not [x for x in bad if "localhost" in x], bad[:5])
