@@ -294,6 +294,12 @@ html.festive .journey-bar {
 
 /* Árbol grande en el lugar de la brújula */
 html.festive .hero-compass-svg { display: none; }
+html.festive .hero-visual { display: flex; }
+@media (max-width: 979px) {
+  html.festive .hero-layout { gap: 16px; }
+  html.festive .hero-cta-row { margin-bottom: 12px; }
+  html.festive .hero-visual .fx-tree { width: min(215px, 60vw); margin: 0 auto; }
+}
 .fx-tree { width: min(330px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 18px 34px rgba(0,0,0,.25)); animation: fadeUp .8s ease .15s both; }
 .fx-tree .fx-tree-body { transform-origin: 160px 380px; animation: fxSway 6s ease-in-out infinite; }
 @keyframes fxSway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
@@ -762,7 +768,7 @@ html.festive.reading-mode .brand-mark::after {
     --accent: #B3122B;
   }
   .fx-snow, .fx-garland, .fx-stars, .fx-forest, .fx-footer-trees, .fx-faq-banner,
-  .fx-badge, .fx-toggle, .fx-tree, .fx-footer-msg { display: none !important; }
+  .fx-badge, .fx-toggle, .fx-tree, html.festive .hero-visual, .fx-footer-msg { display: none !important; }
   html.festive body,
   html.festive[data-theme="dark"] body { background: #FFFFFF !important; color: #111111; }
   html.festive :is(.hero, .vocational-test-section, .university-section, .faq-section, .site-footer, .detail-overlay) {

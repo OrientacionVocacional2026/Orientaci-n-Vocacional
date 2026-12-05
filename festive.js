@@ -335,7 +335,7 @@
       // Punto de origen en coordenadas del viewBox (320x400); por defecto la estrella (160, 46)
       var ox = 160, oy = 46;
       var rect = svg.getBoundingClientRect();
-      if (ev && ev.clientX && rect.width > 0 && rect.height > 0) {
+      if (ev && typeof ev.clientX === "number" && (ev.clientX || ev.clientY) && rect.width > 0 && rect.height > 0) {
         ox = ((ev.clientX - rect.left) / rect.width) * 320;
         oy = ((ev.clientY - rect.top) / rect.height) * 400;
       }
