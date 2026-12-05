@@ -1,0 +1,789 @@
+/* =====================================================================
+   festive.css — Tema navideño (8 de diciembre → 6 de enero)
+   ---------------------------------------------------------------------
+   Todo está bajo html.festive: si festive.js no agrega la clase, el sitio
+   se ve exactamente igual que siempre.
+   Animaciones optimizadas en GPU (transform / opacity) para que anden
+   fluidas tanto en computadoras como en celulares de gama económica.
+   ===================================================================== */
+
+/* ---------- Paleta y tapiz festivo de toda la página ---------- */
+html.festive {
+  --fx-red: #C8102E;
+  --fx-red-soft: #FADCE0;
+  --fx-green: #11603A;
+  --fx-green-soft: #D5EEDF;
+  --fx-gold: #E2B33C;
+  --fx-gold-soft: #FBEFCB;
+  --bg: #E8F3EC;
+  --bg-elevated: #F2F9F4;
+  --card: #FFFEFA;
+  --card-border: #CDE0D3;
+  --text: #18261E;
+  --text-muted: #43574B;
+  --text-faint: #6D8075;
+  --accent: #B3122B;
+  --accent-soft: #FADCE0;
+  --accent-contrast: #FFFFFF;
+  --link: #11603A;
+  --link-soft: #D8EFE1;
+  --fx-wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2311603A' stroke-opacity='.16' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M38 24v32M22 40h32M27 29l22 22M49 29L27 51M38 28l-4 4M38 28l4 4M38 52l-4-4M38 52l4-4M26 40l4-4M26 40l4 4M50 40l-4-4M50 40l-4 4'/%3E%3Cpath d='M174 148v28M160 162h28M164 152l20 20M184 152l-20 20'/%3E%3C/g%3E%3Cpath d='M158 26l-12 18h7l-10 15h30l-10-15h7z' fill='%2311603A' fill-opacity='.13'/%3E%3Crect x='156' y='59' width='4' height='6' rx='1' fill='%236B4226' fill-opacity='.2'/%3E%3Ccircle cx='158' cy='23' r='2.6' fill='%23D99B16' fill-opacity='.45'/%3E%3Cpath d='M106 94l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23D99B16' fill-opacity='.26'/%3E%3Cpath d='M196 84l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23C8102E' fill-opacity='.18'/%3E%3Cg%3E%3Cpath d='M44 170c-8-8-18-4-14 4 4 6 11 3 14-4zM46 170c8-8 18-4 14 4-4 6-11 3-14-4z' fill='%2311603A' fill-opacity='.16'/%3E%3Ccircle cx='45' cy='171' r='3' fill='%23C8102E' fill-opacity='.34'/%3E%3Ccircle cx='41' cy='175' r='2.6' fill='%23C8102E' fill-opacity='.3'/%3E%3Ccircle cx='49' cy='175' r='2.6' fill='%23C8102E' fill-opacity='.3'/%3E%3C/g%3E%3Ccircle cx='88' cy='38' r='2' fill='%23D99B16' fill-opacity='.28'/%3E%3Ccircle cx='24' cy='112' r='2' fill='%2311603A' fill-opacity='.18'/%3E%3Ccircle cx='122' cy='188' r='2.2' fill='%23D99B16' fill-opacity='.28'/%3E%3C/svg%3E");
+  --fx-card-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2311603A' stroke-opacity='.09' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 78v20M80 88h20M83 81l14 14M97 81l-14 14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html.festive[data-theme="dark"] {
+  --fx-red-soft: #3D151B;
+  --fx-green-soft: #123323;
+  --fx-gold-soft: #3B3012;
+  --bg: #071912;
+  --bg-elevated: #0C231A;
+  --card: #102A1F;
+  --card-border: #214837;
+  --text: #ECF5EF;
+  --text-muted: #A6C0B1;
+  --text-faint: #6E8B7B;
+  --accent: #F45B64;
+  --accent-soft: #3D181C;
+  --accent-contrast: #1A0507;
+  --link: #74E0A1;
+  --link-soft: #133423;
+  --fx-wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.13' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M38 24v32M22 40h32M27 29l22 22M49 29L27 51M38 28l-4 4M38 28l4 4M38 52l-4-4M38 52l4-4M26 40l4-4M26 40l4 4M50 40l-4-4M50 40l-4 4'/%3E%3Cpath d='M174 148v28M160 162h28M164 152l20 20M184 152l-20 20'/%3E%3C/g%3E%3Cpath d='M158 26l-12 18h7l-10 15h30l-10-15h7z' fill='%2358D68D' fill-opacity='.12'/%3E%3Ccircle cx='158' cy='23' r='2.6' fill='%23FFD447' fill-opacity='.5'/%3E%3Cpath d='M106 94l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23FFD447' fill-opacity='.26'/%3E%3Cpath d='M196 84l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23FF6B78' fill-opacity='.24'/%3E%3Cg%3E%3Cpath d='M44 170c-8-8-18-4-14 4 4 6 11 3 14-4zM46 170c8-8 18-4 14 4-4 6-11 3-14-4z' fill='%2358D68D' fill-opacity='.16'/%3E%3Ccircle cx='45' cy='171' r='3' fill='%23FF5C6C' fill-opacity='.4'/%3E%3Ccircle cx='41' cy='175' r='2.6' fill='%23FF5C6C' fill-opacity='.34'/%3E%3Ccircle cx='49' cy='175' r='2.6' fill='%23FF5C6C' fill-opacity='.34'/%3E%3C/g%3E%3Ccircle cx='88' cy='38' r='2' fill='%23FFD447' fill-opacity='.32'/%3E%3Ccircle cx='24' cy='112' r='2' fill='%23FFFFFF' fill-opacity='.18'/%3E%3Ccircle cx='122' cy='188' r='2.2' fill='%23FFD447' fill-opacity='.3'/%3E%3C/svg%3E");
+  --fx-card-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 78v20M80 88h20M83 81l14 14M97 81l-14 14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Fondo festivo continuo en toda la página */
+html.festive body {
+  background-color: var(--bg);
+  background-image:
+    var(--fx-wallpaper),
+    radial-gradient(920px 520px at 8% 8%, rgba(200, 16, 46, .14), transparent 62%),
+    radial-gradient(900px 520px at 94% 14%, rgba(17, 96, 58, .17), transparent 62%),
+    radial-gradient(860px 500px at 50% 52%, rgba(226, 179, 60, .14), transparent 65%),
+    radial-gradient(920px 520px at 90% 90%, rgba(200, 16, 46, .12), transparent 62%),
+    linear-gradient(180deg, #E2F1E8 0%, #F6EFE2 48%, #E3F1E8 100%);
+  background-size: 220px 220px, auto, auto, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+html.festive[data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image:
+    var(--fx-wallpaper),
+    radial-gradient(950px 520px at 10% 8%, rgba(215, 35, 60, .20), transparent 62%),
+    radial-gradient(900px 520px at 92% 16%, rgba(26, 148, 86, .22), transparent 62%),
+    radial-gradient(860px 500px at 50% 54%, rgba(235, 185, 55, .13), transparent 65%),
+    radial-gradient(900px 520px at 88% 92%, rgba(215, 35, 60, .16), transparent 62%),
+    linear-gradient(180deg, #05130E 0%, #0B2218 50%, #061710 100%);
+  background-size: 220px 220px, auto, auto, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-attachment: fixed;
+}
+
+/* En celulares / pantallas táctiles usamos scroll normal para evitar repintados al deslizar */
+@media (max-width: 900px), (hover: none) {
+  html.festive body,
+  html.festive[data-theme="dark"] body {
+    background-attachment: scroll;
+  }
+}
+
+/* Las secciones intermedias dejan ver el tapiz festivo */
+html.festive .vocational-test-section,
+html.festive .university-section {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fx-red) 7%, transparent) 0%,
+    color-mix(in srgb, var(--fx-gold) 7%, transparent) 50%,
+    color-mix(in srgb, var(--fx-green) 8%, transparent) 100%
+  );
+  border-top: 2px dashed color-mix(in srgb, var(--fx-gold) 55%, var(--card-border));
+  border-bottom: 2px dashed color-mix(in srgb, var(--fx-gold) 55%, var(--card-border));
+}
+html.festive .ov-section {
+  border-top: 1px solid color-mix(in srgb, var(--fx-gold) 45%, var(--card-border));
+}
+
+/* ---------- Header + guirnalda de luces ---------- */
+html.festive .site-header {
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  box-shadow: 0 2px 0 var(--fx-gold), 0 6px 18px -12px rgba(0,0,0,.35);
+}
+html.festive .brand-mark { position: relative; background: var(--fx-green-soft); color: var(--fx-green); }
+html.festive[data-theme="dark"] .brand-mark { color: #8BE0AE; }
+html.festive .brand-text span { color: var(--fx-red); }
+html.festive[data-theme="dark"] .brand-text span { color: #FF8A91; }
+
+/* Gorrito de Papá Noel sobre el logo */
+html.festive .brand-mark::after {
+  content: "";
+  position: absolute;
+  top: -13px; right: -9px;
+  width: 26px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M3 17 C6 6 14 1 21 4 L18 9 C14 8 11 11 10 17Z' fill='%23C8102E'/%3E%3Crect x='1' y='15' width='14' height='5' rx='2.5' fill='%23fff'/%3E%3Ccircle cx='21.5' cy='5' r='3.2' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(18deg);
+  transform-origin: bottom left;
+  animation: fxHatWiggle 4s ease-in-out infinite;
+}
+@keyframes fxHatWiggle {
+  0%, 80%, 100% { transform: rotate(18deg); }
+  86% { transform: rotate(8deg); }
+  92% { transform: rotate(24deg); }
+}
+
+.fx-garland {
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  height: 34px;
+  pointer-events: none;
+  overflow: visible;
+}
+.fx-garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fx-garland path { fill: none; stroke: #2B3A2F; stroke-width: 1.6; }
+html[data-theme="dark"] .fx-garland path { stroke: #5B6E60; }
+
+/* Bombillas 100% aceleradas por GPU (solo animan opacity + transform) */
+.fx-bulb {
+  position: absolute;
+  width: 9px; height: 14px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  transform: rotate(var(--r, 0deg));
+  transform-origin: top center;
+  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--c) 78%, transparent);
+  will-change: opacity, transform;
+  animation: fxTwinkle var(--dur, 1.6s) ease-in-out var(--d, 0s) infinite alternate;
+}
+.fx-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px; left: 1.5px;
+  width: 6px; height: 5px;
+  border-radius: 1px;
+  background: #4A554C;
+}
+@keyframes fxTwinkle {
+  0%   { opacity: .32; transform: rotate(var(--r, 0deg)) scale(.9); }
+  100% { opacity: 1;   transform: rotate(var(--r, 0deg)) scale(1.06); }
+}
+
+/* Botón para encender/apagar el modo festivo */
+.fx-toggle { font-size: 1.1rem; line-height: 1; cursor: pointer; }
+html.festive .fx-toggle { background: var(--fx-green-soft); border-color: var(--fx-green); }
+html:not(.festive) .fx-toggle { filter: grayscale(1); opacity: .7; }
+
+/* ---------- Nieve cayendo en toda la pantalla ---------- */
+.fx-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 120;
+}
+html.reading-mode .fx-snow { display: none; }
+
+/* ---------- Hero ---------- */
+html.festive .hero {
+  background:
+    radial-gradient(800px 380px at 85% 40%, color-mix(in srgb, var(--fx-gold) 22%, transparent), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--fx-green) 16%, transparent) 0%, transparent 45%, color-mix(in srgb, var(--fx-red) 14%, transparent) 100%);
+  padding-bottom: 120px;
+}
+html.festive[data-theme="dark"] .hero {
+  background:
+    radial-gradient(800px 380px at 85% 40%, rgba(226,179,60,.18), transparent 70%),
+    linear-gradient(180deg, rgba(5, 19, 14, .78) 0%, rgba(11, 34, 24, .55) 60%, transparent 100%);
+}
+html.festive .hero::before {
+  background:
+    radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--fx-red) 22%, transparent), transparent 60%),
+    radial-gradient(circle at 75% 15%, color-mix(in srgb, var(--fx-green) 26%, transparent), transparent 55%);
+}
+.fx-stars { position: absolute; inset: 0; pointer-events: none; }
+.fx-star {
+  position: absolute;
+  width: var(--s, 3px); height: var(--s, 3px);
+  border-radius: 50%;
+  background: var(--fx-gold);
+  box-shadow: 0 0 6px var(--fx-gold);
+  animation: fxStar var(--dur, 3s) ease-in-out var(--d, 0s) infinite;
+}
+@keyframes fxStar { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+
+.fx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .86rem;
+  color: #fff;
+  background: linear-gradient(90deg, var(--fx-red), #E0364B 50%, var(--fx-red));
+  background-size: 200% 100%;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--fx-red) 70%, transparent);
+  animation: fadeUp .6s ease both, fxShine 4s linear infinite;
+  position: relative;
+}
+@keyframes fxShine { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+
+html.festive .hero-eyebrow { color: var(--fx-green); }
+html.festive[data-theme="dark"] .hero-eyebrow { color: #7FDCA3; }
+html.festive .hero-title .fx-word {
+  background: linear-gradient(90deg, var(--fx-red), var(--fx-gold), var(--fx-green), var(--fx-red));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  animation: fxShine 8s linear infinite;
+}
+
+/* Botones del hero y primarios */
+html.festive .hero-cta-btn,
+html.festive:not([data-theme="dark"]) .hero-cta-btn {
+  background: linear-gradient(135deg, var(--fx-red), #8E0C21);
+  color: #fff;
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--fx-red) 80%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+html.festive .hero-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  will-change: transform;
+  animation: fxSweep 3.5s ease-in-out infinite;
+}
+@keyframes fxSweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+html.festive .hero-cta-btn-secondary {
+  border-color: color-mix(in srgb, var(--fx-green) 45%, var(--card-border));
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+}
+html.festive .hero-cta-btn-secondary:hover { border-color: var(--fx-gold); }
+html.festive:not([data-theme="dark"]) .chip.active,
+html.festive:not([data-theme="dark"]) .vt-start-btn,
+html.festive:not([data-theme="dark"]) .ov-btn-primary {
+  background: var(--fx-red);
+  border-color: var(--fx-red);
+  color: #fff;
+}
+html.festive:not([data-theme="dark"]) .surprise-btn,
+html.festive:not([data-theme="dark"]) .contact-callout-btn {
+  background: var(--fx-green);
+  border-color: var(--fx-green);
+  color: #fff;
+}
+html.festive:not([data-theme="dark"]) .ov-btn-primary:hover {
+  background: #960D23;
+  border-color: #960D23;
+  color: #fff;
+}
+html.festive:not([data-theme="dark"]) .institucion-tipo,
+html.festive:not([data-theme="dark"]) .credits-version { color: var(--fx-green); }
+html.festive:not([data-theme="dark"]) .section-eyebrow { color: var(--fx-red); }
+html.festive .journey-bar {
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fx-gold) 45%, var(--card-border));
+}
+
+/* Árbol grande en el lugar de la brújula */
+html.festive .hero-compass-svg { display: none; }
+.fx-tree { width: min(330px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 18px 34px rgba(0,0,0,.25)); animation: fadeUp .8s ease .15s both; }
+.fx-tree .fx-tree-body { transform-origin: 160px 380px; animation: fxSway 6s ease-in-out infinite; }
+@keyframes fxSway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+.fx-tree .fx-top-star { transform-origin: 160px 46px; animation: fxStarPulse 2.4s ease-in-out infinite; }
+.fx-tree .fx-top-glow { transform-origin: 160px 46px; animation: fxGlow 2.4s ease-in-out infinite; }
+@keyframes fxStarPulse { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.12) rotate(8deg); } }
+@keyframes fxGlow { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: .85; transform: scale(1.2); } }
+.fx-tree .fx-orn { animation: fxOrn var(--dur, 1.8s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes fxOrn { from { opacity: .38; } to { opacity: 1; } }
+.fx-tree .fx-tinsel { stroke-dasharray: 6 7; animation: fxTinsel 2.2s linear infinite; }
+@keyframes fxTinsel { to { stroke-dashoffset: -26; } }
+.fx-tree .fx-gift { transform-box: fill-box; transform-origin: center bottom; animation: fxHop 3.2s ease-in-out var(--d, 0s) infinite; }
+@keyframes fxHop { 0%, 82%, 100% { transform: translateY(0); } 88% { transform: translateY(-7px); } 94% { transform: translateY(0); } }
+
+.fx-tree { cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; user-select: none; }
+.fx-tree.fx-burst .fx-top-star { animation: fxStarSpin .75s cubic-bezier(.22,.61,.36,1); }
+.fx-tree.fx-burst .fx-gift { animation: fxGiftJump .6s ease; }
+@keyframes fxStarSpin {
+  0%   { transform: scale(1) rotate(0deg); }
+  45%  { transform: scale(1.38) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+@keyframes fxGiftJump {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-12px) scale(1.05); }
+}
+.fx-tree[data-lights="gold"] .fx-orn { fill: #FFD447 !important; }
+.fx-tree[data-lights="party"] .fx-orn { animation-duration: .42s !important; }
+.fx-spark {
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: fxSparkFly .8s cubic-bezier(.16,.84,.44,1) forwards;
+}
+@keyframes fxSparkFly {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.15); }
+}
+
+/* Bosquecito al pie del hero */
+.fx-forest {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 110px;
+  pointer-events: none;
+}
+.fx-forest svg { width: 100%; height: 100%; display: block; }
+.fx-forest .fx-ft { animation: fxSway 7s ease-in-out var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center bottom; }
+.fx-forest .fx-fl { animation: fxOrn var(--dur, 1.6s) ease-in-out var(--d, 0s) infinite alternate; }
+
+/* ---------- Tarjetas secundarias generales ---------- */
+html.festive :is(.guide-step-card, .ov-card, .vt-intro, .vt-quiz, .ov-plan-block, .related-career-card) {
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  border-color: color-mix(in srgb, var(--fx-gold) 35%, var(--card-border));
+}
+
+/* =====================================================================
+   DISEÑO FESTIVO UNIFICADO: CARRERAS + UNIVERSIDADES + BECAS
+   (Franja bastón de caramelo en GPU + moño de regalo + copos + íconos)
+   ===================================================================== */
+html.festive :is(.career-card, .institucion-card, .beca-card) {
+  position: relative;
+  overflow: hidden;
+  padding-top: 32px;
+  background:
+    var(--fx-card-snow),
+    linear-gradient(165deg, color-mix(in srgb, var(--fx-green) 8%, var(--card)) 0%, var(--card) 48%, color-mix(in srgb, var(--fx-red) 7%, var(--card)) 100%);
+  border-color: color-mix(in srgb, var(--fx-gold) 38%, var(--card-border));
+}
+html.festive[data-theme="dark"] :is(.career-card, .institucion-card, .beca-card) {
+  background:
+    var(--fx-card-snow),
+    linear-gradient(165deg, #133023 0%, var(--card) 50%, #241619 100%);
+}
+
+/* Franja de bastón de caramelo animada por GPU (transform: translate3d, 0 repintado) */
+html.festive :is(.career-card, .institucion-card, .beca-card)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -56.57px;
+  width: calc(100% + 56.57px);
+  height: 7px;
+  background: repeating-linear-gradient(-45deg, var(--fx-red) 0 10px, #fff 10px 20px, var(--fx-green) 20px 30px, #fff 30px 40px);
+  will-change: transform;
+  animation: fxCandy 2.8s linear infinite;
+  opacity: .92;
+  pointer-events: none;
+}
+@keyframes fxCandy {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(56.57px, 0, 0); }
+}
+
+/* Moño de regalo centrado arriba en Carreras, Universidades y Becas */
+html.festive :is(.career-card, .institucion-card, .beca-card)::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 50%;
+  margin-right: -17px;
+  width: 34px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M17 9 C10 -2 1 2 4 8 C6 12 13 11 17 9Z' fill='%23C8102E'/%3E%3Cpath d='M17 9 C24 -2 33 2 30 8 C28 12 21 11 17 9Z' fill='%23C8102E'/%3E%3Cpath d='M17 9 L11 21 L14 21 L17 14 L20 21 L23 21Z' fill='%23A30D25'/%3E%3Ccircle cx='17' cy='9' r='3.2' fill='%23E2B33C'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform-origin: center top;
+  pointer-events: none;
+}
+html.festive :is(.career-card, .institucion-card, .beca-card):hover::after {
+  animation: fxBow .7s ease;
+}
+@keyframes fxBow {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-12deg); }
+  60% { transform: rotate(9deg); }
+}
+html.festive :is(.career-card, .institucion-card, .beca-card):hover {
+  border-color: var(--fx-gold);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fx-gold) 55%, transparent), 0 14px 34px -10px color-mix(in srgb, var(--fx-gold) 45%, transparent), var(--shadow-lift);
+}
+
+/* Íconos alternados (rojo, verde y dorado) en Carreras y Universidades */
+html.festive .career-card .card-icon,
+html.festive .institucion-card .institucion-icon {
+  background: var(--fx-red-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-red) 25%, transparent);
+  transition: transform .3s ease;
+}
+html.festive .career-card:nth-child(3n+2) .card-icon,
+html.festive .institucion-card:nth-child(3n+2) .institucion-icon {
+  background: var(--fx-green-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-green) 25%, transparent);
+}
+html.festive .career-card:nth-child(3n) .card-icon,
+html.festive .institucion-card:nth-child(3n) .institucion-icon {
+  background: var(--fx-gold-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-gold) 38%, transparent);
+}
+html.festive .career-card:hover .card-icon,
+html.festive .institucion-card:hover .institucion-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Etiquetas de alcance alternadas en Becas */
+html.festive .beca-card .beca-alcance {
+  background: var(--fx-red-soft);
+  color: var(--fx-red);
+  border: 1px solid color-mix(in srgb, var(--fx-red) 28%, transparent);
+  font-weight: 600;
+}
+html.festive[data-theme="dark"] .beca-card .beca-alcance { color: #FF8E97; }
+html.festive .beca-card:nth-child(3n+2) .beca-alcance {
+  background: var(--fx-green-soft);
+  color: var(--fx-green);
+  border-color: color-mix(in srgb, var(--fx-green) 28%, transparent);
+}
+html.festive[data-theme="dark"] .beca-card:nth-child(3n+2) .beca-alcance { color: #8BE0AE; }
+html.festive .beca-card:nth-child(3n) .beca-alcance {
+  background: var(--fx-gold-soft);
+  color: #8A6200;
+  border-color: color-mix(in srgb, var(--fx-gold) 45%, transparent);
+}
+html.festive[data-theme="dark"] .beca-card:nth-child(3n) .beca-alcance { color: #FFE082; }
+
+/* Bloque de permanencia debajo de las becas */
+html.festive .permanencia-callout {
+  position: relative;
+  overflow: hidden;
+  background:
+    var(--fx-card-snow),
+    linear-gradient(135deg, color-mix(in srgb, var(--fx-gold) 18%, var(--card)) 0%, color-mix(in srgb, var(--fx-green) 10%, var(--card)) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--fx-gold) 55%, var(--card-border));
+  box-shadow: var(--shadow);
+}
+
+html.festive .card-category { border-color: color-mix(in srgb, var(--fx-green) 30%, var(--card-border)); }
+html.festive .card-fav-btn.active { background: var(--fx-red); border-color: var(--fx-red); }
+
+/* ---------- Ficha completa (carreras, instituciones y comparadores) ---------- */
+html.festive .detail-overlay {
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image:
+    var(--fx-wallpaper),
+    linear-gradient(180deg, color-mix(in srgb, var(--fx-green) 14%, var(--bg)) 0, var(--bg) 380px);
+  background-size: 220px 220px, auto;
+}
+html.festive[data-theme="dark"] .detail-overlay {
+  background-color: var(--bg);
+  background-image:
+    var(--fx-wallpaper),
+    linear-gradient(180deg, #0E2B1F 0, var(--bg) 380px);
+  background-size: 220px 220px, auto;
+}
+html.festive .detail-overlay::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  left: -56.57px;
+  display: block;
+  width: calc(100% + 56.57px);
+  height: 6px;
+  z-index: 5;
+  background: repeating-linear-gradient(-45deg, var(--fx-red) 0 10px, #fff 10px 20px, var(--fx-green) 20px 30px, #fff 30px 40px);
+  will-change: transform;
+  animation: fxCandy 2.8s linear infinite;
+}
+html.festive .detail-icon { background: var(--fx-red-soft); box-shadow: 0 0 0 3px var(--fx-gold-soft); }
+html.festive .stat-box { border-top: 3px solid var(--fx-green); }
+html.festive .stat-box:nth-child(2n) { border-top-color: var(--fx-red); }
+html.festive .stat-box:nth-child(3n) { border-top-color: var(--fx-gold); }
+
+/* =====================================================================
+   DISEÑO PROPIO PARA PREGUNTAS FRECUENTES (#faq)
+   Estilo "Esferas colgantes + Cinta dorada/pino + Buzón postal navideño"
+   ===================================================================== */
+html.festive .faq-section {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--fx-gold) 10%, transparent) 0%,
+    color-mix(in srgb, var(--fx-green) 9%, transparent) 55%,
+    color-mix(in srgb, var(--fx-red) 8%, transparent) 100%
+  );
+  border-top: 2px dashed color-mix(in srgb, var(--fx-gold) 60%, var(--card-border));
+}
+
+/* Guirnalda de esferas colgantes en el encabezado de Preguntas Frecuentes */
+.fx-faq-banner {
+  max-width: 780px;
+  margin: 14px 0 -4px;
+  pointer-events: none;
+}
+.fx-faq-banner svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.fx-faq-bauble {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: fxBaubleSwing var(--dur, 4.2s) ease-in-out var(--d, 0s) infinite;
+}
+@keyframes fxBaubleSwing {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50%      { transform: rotate(3.5deg); }
+}
+
+html.festive .faq-list {
+  gap: 12px;
+}
+
+html.festive .faq-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 4px 20px 4px 18px;
+  background:
+    radial-gradient(220px 120px at 100% 0%, color-mix(in srgb, var(--fx-gold) 14%, transparent), transparent 70%),
+    color-mix(in srgb, var(--card) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fx-gold) 42%, var(--card-border));
+  border-left: 5px solid var(--fx-green);
+  box-shadow: 0 4px 14px -6px rgba(17, 60, 38, .12);
+}
+html.festive .faq-item:nth-child(3n+2) { border-left-color: var(--fx-red); }
+html.festive .faq-item:nth-child(3n)   { border-left-color: var(--fx-gold); }
+
+html.festive .faq-item:hover {
+  transform: translateX(4px);
+  border-color: var(--fx-gold);
+  border-left-width: 5px;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--fx-gold) 50%, transparent);
+}
+
+html.festive .faq-item summary {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 15px 0;
+}
+
+/* Medallón navideño a la izquierda de cada pregunta */
+html.festive .faq-item summary::before {
+  content: "🎄";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .95rem;
+  flex-shrink: 0;
+  background: var(--fx-green-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-green) 30%, transparent);
+  transition: transform .25s ease;
+}
+html.festive .faq-item:nth-child(3n+2) summary::before {
+  content: "🎁";
+  background: var(--fx-red-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-red) 30%, transparent);
+}
+html.festive .faq-item:nth-child(3n) summary::before {
+  content: "⭐";
+  background: var(--fx-gold-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-gold) 45%, transparent);
+}
+html.festive .faq-item:hover summary::before {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+/* Botón estrella dorada a la derecha que gira al abrir */
+html.festive .faq-item summary::after {
+  content: "✦";
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: .95rem;
+  background: var(--fx-gold-soft);
+  color: #9E6E00;
+  border: 1px solid color-mix(in srgb, var(--fx-gold) 55%, transparent);
+  transition: transform .3s ease, background .25s ease, color .25s ease;
+}
+html.festive[data-theme="dark"] .faq-item summary::after {
+  color: #FFD966;
+}
+html.festive .faq-item[open] {
+  background:
+    var(--fx-card-snow),
+    linear-gradient(155deg, color-mix(in srgb, var(--fx-gold) 12%, var(--card)) 0%, var(--card) 55%, color-mix(in srgb, var(--fx-green) 10%, var(--card)) 100%);
+  border-color: var(--fx-gold);
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--fx-gold) 45%, transparent);
+}
+html.festive .faq-item[open] summary::after {
+  transform: rotate(135deg);
+  background: var(--fx-red);
+  border-color: var(--fx-red);
+  color: #fff;
+}
+html.festive .faq-item[open] p {
+  padding-top: 12px;
+  margin-left: 44px;
+  border-top: 1px dashed color-mix(in srgb, var(--fx-gold) 55%, var(--card-border));
+}
+@media (max-width: 600px) {
+  html.festive .faq-item[open] p { margin-left: 0; }
+}
+
+/* Buzón de consultas (#contacto) con marco tipo carta postal navideña */
+html.festive .contact-callout {
+  border: 4px solid transparent;
+  border-radius: var(--radius-m);
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    repeating-linear-gradient(
+      -45deg,
+      var(--fx-red) 0 14px,
+      #FFFFFF 14px 24px,
+      var(--fx-green) 24px 38px,
+      var(--fx-gold) 38px 48px
+    ) border-box;
+  box-shadow: var(--shadow);
+}
+html.festive[data-theme="dark"] .contact-callout {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    repeating-linear-gradient(
+      -45deg,
+      #D62839 0 14px,
+      #1A3A2B 14px 24px,
+      #1F8A54 24px 38px,
+      #E2B33C 38px 48px
+    ) border-box;
+}
+html.festive .contact-callout-btn {
+  background: linear-gradient(135deg, var(--fx-green), #0B4429);
+  color: #fff;
+}
+
+/* ---------- Detalles en el resto de la página ---------- */
+html.festive .section-eyebrow { color: var(--fx-red); }
+html.festive[data-theme="dark"] .section-eyebrow { color: #FF8A91; }
+html.festive .section-eyebrow::before { content: "✦ "; color: var(--fx-gold); }
+html.festive .main-nav a.is-active,
+html.festive .main-nav a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--fx-red); }
+html.festive .back-to-top { background: var(--fx-red); color: #fff; border-color: var(--fx-red); }
+
+/* ---------- Footer ---------- */
+html.festive .site-footer {
+  position: relative;
+  border-top: none;
+  padding-top: 110px;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--fx-green) 10%, var(--bg)) 100%);
+}
+.fx-footer-trees { position: absolute; left: 0; right: 0; top: 0; height: 80px; pointer-events: none; }
+.fx-footer-trees svg { width: 100%; height: 100%; display: block; }
+.fx-footer-msg {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 22px;
+  color: var(--fx-red);
+}
+html[data-theme="dark"] .fx-footer-msg { color: #FF8A91; }
+
+/* Mantener vivas las animaciones festivas aunque Windows tenga desactivados
+   los efectos de ventanas (prefers-reduced-motion). Quien quiera pausarlas
+   puede usar el botón 🎄 del encabezado o el modo lectura simple (Aa). */
+@media (prefers-reduced-motion: reduce) {
+  html.festive:not(.reading-mode) .fx-bulb { animation-duration: var(--dur, 1.6s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-star { animation-duration: var(--dur, 3s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-badge { animation-duration: .6s, 4s !important; animation-iteration-count: 1, infinite !important; }
+  html.festive:not(.reading-mode) .hero-title .fx-word { animation-duration: 8s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .hero-cta-btn::after { animation-duration: 3.5s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .brand-mark::after { animation-duration: 4s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree .fx-tree-body { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree .fx-top-star,
+  html.festive:not(.reading-mode) .fx-tree .fx-top-glow { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree .fx-orn { animation-duration: var(--dur, 1.8s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree .fx-tinsel { animation-duration: 2.2s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree .fx-gift { animation-duration: 3.2s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-forest .fx-ft { animation-duration: 7s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-forest .fx-fl { animation-duration: var(--dur, 1.6s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-faq-bauble { animation-duration: var(--dur, 4.2s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) :is(.career-card, .institucion-card, .beca-card)::before,
+  html.festive:not(.reading-mode) .detail-overlay::before { animation-duration: 2.8s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree.fx-burst .fx-top-star { animation-duration: .75s !important; animation-iteration-count: 1 !important; }
+  html.festive:not(.reading-mode) .fx-tree.fx-burst .fx-gift { animation-duration: .6s !important; animation-iteration-count: 1 !important; }
+  html.festive:not(.reading-mode) .fx-spark { animation-duration: .8s !important; animation-iteration-count: 1 !important; }
+}
+
+/* Modo lectura simple (Aa): pausa todas las animaciones festivas */
+html.festive.reading-mode .fx-bulb,
+html.festive.reading-mode .fx-star,
+html.festive.reading-mode .fx-tree *,
+html.festive.reading-mode .fx-forest *,
+html.festive.reading-mode .fx-faq-bauble,
+html.festive.reading-mode :is(.career-card, .institucion-card, .beca-card)::before,
+html.festive.reading-mode .detail-overlay::before,
+html.festive.reading-mode .fx-badge,
+html.festive.reading-mode .hero-cta-btn::after,
+html.festive.reading-mode .brand-mark::after {
+  animation: none !important;
+}
+
+@media (max-width: 1080px) {
+  .fx-garland { height: 26px; }
+}
+@media (max-width: 640px) {
+  html.festive .hero { padding-bottom: 90px; }
+  .fx-forest { height: 80px; }
+}
+
+/* ---------- Impresión / PDF: sin decoración navideña, texto oscuro sobre blanco ---------- */
+@media print {
+  html.festive,
+  html.festive[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --bg-elevated: #FFFFFF;
+    --card: #FFFFFF;
+    --card-border: #BBBBBB;
+    --text: #111111;
+    --text-muted: #333333;
+    --text-faint: #555555;
+    --link: #11603A;
+    --accent: #B3122B;
+  }
+  .fx-snow, .fx-garland, .fx-stars, .fx-forest, .fx-footer-trees, .fx-faq-banner,
+  .fx-badge, .fx-toggle, .fx-tree, .fx-footer-msg { display: none !important; }
+  html.festive body,
+  html.festive[data-theme="dark"] body { background: #FFFFFF !important; color: #111111; }
+  html.festive :is(.hero, .vocational-test-section, .university-section, .faq-section, .site-footer, .detail-overlay) {
+    background: none !important;
+  }
+  html.festive .hero::before { display: none !important; }
+  html.festive .hero { padding-bottom: 40px; }
+  html.festive .hero-title .fx-word {
+    background: none !important;
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor;
+  }
+  html.festive :is(.career-card, .institucion-card, .beca-card)::before,
+  html.festive :is(.career-card, .institucion-card, .beca-card)::after,
+  html.festive .detail-overlay::before,
+  html.festive .brand-mark::after,
+  html.festive .faq-item summary::before { content: none !important; display: none !important; }
+  html.festive :is(.career-card, .institucion-card, .beca-card, .faq-item, .permanencia-callout, .contact-callout) {
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: 1px solid #BBBBBB !important;
+  }
+  html.festive :is(.career-card, .institucion-card, .beca-card) { padding-top: 22px; }
+}

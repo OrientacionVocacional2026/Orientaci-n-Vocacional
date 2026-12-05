@@ -1,4 +1,4 @@
-# Orientación Vocacional 2026 (v1.13.6)
+# Orientación Vocacional 2026 (v1.13.7)
 
 Guía para estudiantes secundarios del Chaco y provincias cercanas: catálogo de carreras, test vocacional RIASEC, asistente para elegir carrera, comparador, plan para empezar a estudiar, instituciones y becas.
 Es HTML, CSS y JavaScript puro, sin framework ni paso de compilación. Se publica en GitHub Pages en el subdirectorio `/Orientaci-n-Vocacional/`.
@@ -20,6 +20,7 @@ Es HTML, CSS y JavaScript puro, sin framework ni paso de compilación. Se public
 | `suggest.js` | "¿Encontraste un dato incorrecto?". |
 | `ov-tools.css` | Estilos de lo anterior, mejoras del comparador e impresión del plan. |
 | `style.css`, `reveal.js`, `careers-toggle.js` | Estilos y comportamiento originales. |
+| `festive.css`, `festive.js` | Tema navideño automático (8 dic – 6 ene), con vista previa por `?festivo=1` y `?fecha=AAAA-MM-DD`. |
 | `sw.js`, `manifest.json`, `icons/` | PWA. |
 | `pdfs/`, `pdf-assets.js` | Planes de estudio en PDF (`pdfs/`) y recursos de tipografía/logo para exportar fichas con jsPDF (`pdf-assets.js`, carga diferida). |
 | `tools/` | `sync-seo.js` (SEO ↔ datos) y `sw-version.js` (versión de caché). |
