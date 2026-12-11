@@ -14,7 +14,7 @@
    verifica).
    ===================================================================== */
 
-const CACHE_NAME = "ov-cache-8901644ef6"; // lo mantiene tools/sw-version.js
+const CACHE_NAME = "ov-cache-1a9293244e"; // lo mantiene tools/sw-version.js
 
 // Archivos propios del sitio que se guardan apenas se instala el Service Worker.
 const PRECACHE_URLS = [

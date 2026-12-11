@@ -152,7 +152,9 @@ html[data-theme="dark"] .fx-garland path { stroke: #5B6E60; }
   background: var(--c);
   transform: rotate(var(--r, 0deg));
   transform-origin: top center;
-  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--c) 78%, transparent);
+  box-shadow:
+    0 0 10px 3px color-mix(in srgb, var(--c) 82%, transparent),
+    0 2px 18px 2px color-mix(in srgb, var(--c) 38%, transparent);
   will-change: opacity, transform;
   animation: fxTwinkle var(--dur, 1.6s) ease-in-out var(--d, 0s) infinite alternate;
 }
@@ -165,14 +167,42 @@ html[data-theme="dark"] .fx-garland path { stroke: #5B6E60; }
   background: #4A554C;
 }
 @keyframes fxTwinkle {
-  0%   { opacity: .32; transform: rotate(var(--r, 0deg)) scale(.9); }
-  100% { opacity: 1;   transform: rotate(var(--r, 0deg)) scale(1.06); }
+  0%   { opacity: .34; transform: rotate(var(--r, 0deg)) scale(.9); }
+  100% { opacity: 1;   transform: rotate(var(--r, 0deg)) scale(1.08); }
+}
+@keyframes fxWave {
+  0%, 100% { opacity: .28; transform: rotate(var(--r, 0deg)) scale(.88); }
+  50%      { opacity: 1;   transform: rotate(var(--r, 0deg)) scale(1.16); }
+}
+html.festive[data-fx-lights="gold"] .fx-bulb {
+  background: #FFE07D;
+  box-shadow: 0 0 11px 3px rgba(255, 212, 71, 0.8), 0 2px 20px 3px rgba(255, 212, 71, 0.36);
+}
+html.festive[data-fx-lights="party"] .fx-bulb {
+  animation: fxWave .9s ease-in-out var(--wave, 0s) infinite;
 }
 
-/* Botón para encender/apagar el modo festivo */
-.fx-toggle { font-size: 1.1rem; line-height: 1; cursor: pointer; }
+/* Botones festivos en el header (🎄 y 🔔 audio ambiental) */
+.fx-toggle,
+.fx-audio-toggle { font-size: 1.05rem; line-height: 1; cursor: pointer; }
 html.festive .fx-toggle { background: var(--fx-green-soft); border-color: var(--fx-green); }
 html:not(.festive) .fx-toggle { filter: grayscale(1); opacity: .7; }
+html.festive .fx-audio-toggle { background: color-mix(in srgb, var(--card) 92%, transparent); opacity: .82; }
+html.festive .fx-audio-toggle.is-playing {
+  opacity: 1;
+  background: var(--fx-gold-soft);
+  border-color: var(--fx-gold);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fx-gold) 35%, transparent);
+  animation: fxBellPulse 2.2s ease-in-out infinite;
+}
+@keyframes fxBellPulse {
+  0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--fx-gold) 35%, transparent); }
+  50%      { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fx-gold) 22%, transparent); }
+}
+@media (max-width: 460px) {
+  html.festive .header-actions { gap: 5px; }
+  html.festive .header-actions .icon-btn { width: 34px; height: 34px; }
+}
 
 /* ---------- Nieve cayendo en toda la pantalla ---------- */
 .fx-snow {
@@ -202,7 +232,7 @@ html.festive .hero::before {
     radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--fx-red) 22%, transparent), transparent 60%),
     radial-gradient(circle at 75% 15%, color-mix(in srgb, var(--fx-green) 26%, transparent), transparent 55%);
 }
-.fx-stars { position: absolute; inset: 0; pointer-events: none; }
+.fx-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .fx-star {
   position: absolute;
   width: var(--s, 3px); height: var(--s, 3px);
@@ -211,7 +241,45 @@ html.festive .hero::before {
   box-shadow: 0 0 6px var(--fx-gold);
   animation: fxStar var(--dur, 3s) ease-in-out var(--d, 0s) infinite;
 }
+.fx-star-cross {
+  width: calc(var(--s, 4px) * 2.1);
+  height: calc(var(--s, 4px) * 2.1);
+  border-radius: 0;
+  background: #FFE999;
+  box-shadow: 0 0 10px rgba(255, 212, 71, 0.8);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
 @keyframes fxStar { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+
+/* Estrellas fugaces ocasionales */
+.fx-shooting-star {
+  position: absolute;
+  width: 90px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 226, 130, 0) 0%, rgba(255, 232, 150, 0.92) 85%, #FFFFFF 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 212, 71, 0.85));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fxShootingStar var(--dur, 10s) ease-out var(--delay, 2s) infinite;
+}
+.fx-shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFF9D6;
+  box-shadow: 0 0 10px 2px rgba(255, 218, 102, 0.9);
+}
+@keyframes fxShootingStar {
+  0%, 76% { opacity: 0; transform: translate3d(-40px, -22px, 0) rotate(22deg) scaleX(.5); }
+  80%     { opacity: 1; }
+  88%     { opacity: 0; transform: translate3d(260px, 108px, 0) rotate(22deg) scaleX(1.1); }
+  100%    { opacity: 0; transform: translate3d(260px, 108px, 0) rotate(22deg) scaleX(1.1); }
+}
 
 .fx-badge {
   display: inline-flex;
@@ -288,19 +356,36 @@ html.festive:not([data-theme="dark"]) .institucion-tipo,
 html.festive:not([data-theme="dark"]) .credits-version { color: var(--fx-green); }
 html.festive:not([data-theme="dark"]) .section-eyebrow { color: var(--fx-red); }
 html.festive .journey-bar {
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  border: 1px solid color-mix(in srgb, var(--fx-gold) 45%, var(--card-border));
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 14px),
+    color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--fx-gold) 52%, var(--card-border));
+  box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--fx-gold) 40%, transparent);
+}
+html.festive[data-theme="dark"] .journey-bar {
+  background:
+    linear-gradient(180deg, rgba(220, 245, 255, 0.08) 0%, transparent 14px),
+    color-mix(in srgb, var(--card) 92%, transparent);
 }
 
 /* Árbol grande en el lugar de la brújula */
 html.festive .hero-compass-svg { display: none; }
-html.festive .hero-visual { display: flex; }
+html.festive .hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
 @media (max-width: 979px) {
   html.festive .hero-layout { gap: 16px; }
   html.festive .hero-cta-row { margin-bottom: 12px; }
   html.festive .hero-visual .fx-tree { width: min(215px, 60vw); margin: 0 auto; }
 }
-.fx-tree { width: min(330px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 18px 34px rgba(0,0,0,.25)); animation: fadeUp .8s ease .15s both; }
+.fx-tree { width: min(330px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 18px 34px rgba(0,0,0,.25)); animation: fadeUp .8s ease .15s both; transition: filter .25s ease, transform .25s ease; }
+.fx-tree:hover { filter: drop-shadow(0 20px 38px rgba(226, 179, 60, 0.28)); transform: translateY(-2px); }
+.fx-tree:focus-visible { outline: 3px solid var(--fx-gold); outline-offset: 6px; border-radius: 16px; }
+.fx-tree .fx-tree-aura { animation: fxGlow 4.4s ease-in-out infinite; transform-origin: 160px 235px; }
 .fx-tree .fx-tree-body { transform-origin: 160px 380px; animation: fxSway 6s ease-in-out infinite; }
 @keyframes fxSway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
 .fx-tree .fx-top-star { transform-origin: 160px 46px; animation: fxStarPulse 2.4s ease-in-out infinite; }
@@ -315,6 +400,19 @@ html.festive .hero-visual { display: flex; }
 @keyframes fxHop { 0%, 82%, 100% { transform: translateY(0); } 88% { transform: translateY(-7px); } 94% { transform: translateY(0); } }
 
 .fx-tree { cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; user-select: none; }
+.fx-tree-hint {
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fx-gold) 45%, var(--card-border));
+  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, .25);
+  pointer-events: none;
+}
+.fx-tree-hint-mode { color: var(--fx-red); }
+html[data-theme="dark"] .fx-tree-hint-mode { color: var(--fx-gold); }
 .fx-tree.fx-burst .fx-top-star { animation: fxStarSpin .75s cubic-bezier(.22,.61,.36,1); }
 .fx-tree.fx-burst .fx-gift { animation: fxGiftJump .6s ease; }
 @keyframes fxStarSpin {
@@ -330,12 +428,14 @@ html.festive .hero-visual { display: flex; }
 .fx-tree[data-lights="party"] .fx-orn { animation-duration: .42s !important; }
 .fx-spark {
   pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
   will-change: transform, opacity;
-  animation: fxSparkFly .8s cubic-bezier(.16,.84,.44,1) forwards;
+  animation: fxSparkFly .85s cubic-bezier(.16,.84,.44,1) forwards;
 }
 @keyframes fxSparkFly {
-  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.15); }
+  0%   { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.18) rotate(var(--rot, 90deg)); }
 }
 
 /* Bosquecito al pie del hero */
@@ -349,10 +449,23 @@ html.festive .hero-visual { display: flex; }
 .fx-forest .fx-ft { animation: fxSway 7s ease-in-out var(--d, 0s) infinite; transform-box: fill-box; transform-origin: center bottom; }
 .fx-forest .fx-fl { animation: fxOrn var(--dur, 1.6s) ease-in-out var(--d, 0s) infinite alternate; }
 
-/* ---------- Tarjetas secundarias generales ---------- */
+/* ---------- Tarjetas secundarias generales + escarcha/nieve acumulada ---------- */
 html.festive :is(.guide-step-card, .ov-card, .vt-intro, .vt-quiz, .ov-plan-block, .related-career-card) {
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  border-color: color-mix(in srgb, var(--fx-gold) 35%, var(--card-border));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 16px),
+    color-mix(in srgb, var(--card) 94%, transparent);
+  border-color: color-mix(in srgb, var(--fx-gold) 40%, var(--card-border));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+html.festive[data-theme="dark"] :is(.guide-step-card, .ov-card, .vt-intro, .vt-quiz, .ov-plan-block, .related-career-card) {
+  background:
+    linear-gradient(180deg, rgba(220, 245, 255, 0.08) 0%, transparent 16px),
+    color-mix(in srgb, var(--card) 94%, transparent);
+  box-shadow: inset 0 1px 0 rgba(220, 245, 255, 0.14);
+}
+html.festive :is(.guide-step-card, .ov-card, .related-career-card):hover {
+  border-color: var(--fx-gold);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 10px 26px -12px color-mix(in srgb, var(--fx-gold) 45%, transparent);
 }
 
 /* =====================================================================
@@ -529,7 +642,7 @@ html.festive .faq-section {
 .fx-faq-banner {
   max-width: 780px;
   margin: 14px 0 -4px;
-  pointer-events: none;
+  pointer-events: auto;
 }
 .fx-faq-banner svg {
   width: 100%;
@@ -539,9 +652,13 @@ html.festive .faq-section {
   overflow: visible;
 }
 .fx-faq-bauble {
+  cursor: pointer;
   transform-box: fill-box;
   transform-origin: center top;
   animation: fxBaubleSwing var(--dur, 4.2s) ease-in-out var(--d, 0s) infinite;
+}
+.fx-faq-bauble:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 212, 71, 0.75));
 }
 @keyframes fxBaubleSwing {
   0%, 100% { transform: rotate(-3.5deg); }
@@ -710,14 +827,18 @@ html[data-theme="dark"] .fx-footer-msg { color: #FF8A91; }
    puede usar el botón 🎄 del encabezado o el modo lectura simple (Aa). */
 @media (prefers-reduced-motion: reduce) {
   html.festive:not(.reading-mode) .fx-bulb { animation-duration: var(--dur, 1.6s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode)[data-fx-lights="party"] .fx-bulb { animation-duration: .9s !important; }
   html.festive:not(.reading-mode) .fx-star { animation-duration: var(--dur, 3s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-shooting-star { animation-duration: var(--dur, 10s) !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-audio-toggle.is-playing { animation-duration: 2.2s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-badge { animation-duration: .6s, 4s !important; animation-iteration-count: 1, infinite !important; }
   html.festive:not(.reading-mode) .hero-title .fx-word { animation-duration: 8s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .hero-cta-btn::after { animation-duration: 3.5s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .brand-mark::after { animation-duration: 4s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-tree .fx-tree-body { animation-duration: 6s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-tree .fx-top-star,
-  html.festive:not(.reading-mode) .fx-tree .fx-top-glow { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+  html.festive:not(.reading-mode) .fx-tree .fx-top-glow,
+  html.festive:not(.reading-mode) .fx-tree .fx-tree-aura { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-tree .fx-orn { animation-duration: var(--dur, 1.8s) !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-tree .fx-tinsel { animation-duration: 2.2s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-tree .fx-gift { animation-duration: 3.2s !important; animation-iteration-count: infinite !important; }
@@ -728,12 +849,14 @@ html[data-theme="dark"] .fx-footer-msg { color: #FF8A91; }
   html.festive:not(.reading-mode) .detail-overlay::before { animation-duration: 2.8s !important; animation-iteration-count: infinite !important; }
   html.festive:not(.reading-mode) .fx-tree.fx-burst .fx-top-star { animation-duration: .75s !important; animation-iteration-count: 1 !important; }
   html.festive:not(.reading-mode) .fx-tree.fx-burst .fx-gift { animation-duration: .6s !important; animation-iteration-count: 1 !important; }
-  html.festive:not(.reading-mode) .fx-spark { animation-duration: .8s !important; animation-iteration-count: 1 !important; }
+  html.festive:not(.reading-mode) .fx-spark { animation-duration: .85s !important; animation-iteration-count: 1 !important; }
 }
 
 /* Modo lectura simple (Aa): pausa todas las animaciones festivas */
 html.festive.reading-mode .fx-bulb,
 html.festive.reading-mode .fx-star,
+html.festive.reading-mode .fx-shooting-star,
+html.festive.reading-mode .fx-audio-toggle,
 html.festive.reading-mode .fx-tree *,
 html.festive.reading-mode .fx-forest *,
 html.festive.reading-mode .fx-faq-bauble,
@@ -768,7 +891,7 @@ html.festive.reading-mode .brand-mark::after {
     --accent: #B3122B;
   }
   .fx-snow, .fx-garland, .fx-stars, .fx-forest, .fx-footer-trees, .fx-faq-banner,
-  .fx-badge, .fx-toggle, .fx-tree, html.festive .hero-visual, .fx-footer-msg { display: none !important; }
+  .fx-badge, .fx-toggle, .fx-audio-toggle, .fx-tree, .fx-tree-hint, html.festive .hero-visual, .fx-footer-msg { display: none !important; }
   html.festive body,
   html.festive[data-theme="dark"] body { background: #FFFFFF !important; color: #111111; }
   html.festive :is(.hero, .vocational-test-section, .university-section, .faq-section, .site-footer, .detail-overlay) {
