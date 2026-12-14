@@ -1,7 +1,7 @@
 /* =====================================================================
    festive.js — Tema navideño v2.0 con nieve 3D, luces interactivas y audio
    ---------------------------------------------------------------------
-   · Se activa automáticamente entre el 15 de diciembre y el 6 de enero.
+   · Se activa automáticamente entre el 8 de diciembre y el 6 de enero.
    · Para verlo antes (vista previa): agregar ?festivo=1 a la URL.
      ?festivo=0 lo apaga. El botón 🎄 del header también lo prende/apaga.
    · Optimizado para celulares y compus modestas: sprites pre-renderizados
@@ -17,7 +17,7 @@
 
   function inSeason(d) {
     var m = d.getMonth(), day = d.getDate();
-    return (m === 11 && day >= 15) || (m === 0 && day <= 6);
+    return (m === 11 && day >= 8) || (m === 0 && day <= 6);
   }
   function safeGet(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
   function safeSet(store, k, v) { try { if (v == null) store.removeItem(k); else store.setItem(k, v); } catch (e) {} }
