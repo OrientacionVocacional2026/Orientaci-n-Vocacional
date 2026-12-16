@@ -68,18 +68,18 @@ function buildCareerPage(c) {
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(c.nombre)} — Orientación Vocacional</title>
+<title>${esc(c.nombre)} — Dónde estudiar, duración y salidas | Orientación Vocacional</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="${esc(c.nombre)} — Orientación Vocacional">
+<meta property="og:title" content="${esc(c.nombre)} — Dónde estudiar en Chaco y NEA">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(BASE_URL + "icons/icon-512.png")}">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="${esc(c.nombre)} — Orientación Vocacional">
+<meta name="twitter:title" content="${esc(c.nombre)} — Dónde estudiar en Chaco y NEA">
 <meta name="twitter:description" content="${esc(desc)}">
 <link rel="stylesheet" href="../../style.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -113,9 +113,10 @@ function buildCareerPage(c) {
 }
 
 function buildSitemap() {
-  const today = "2026-11-25";
+  const today = "2026-12-15";
   const urls = [
-    `  <url>\n    <loc>${BASE_URL}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`
+    `  <url>\n    <loc>${BASE_URL}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+    `  <url>\n    <loc>${BASE_URL}test-vocacional/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`
   ].concat(
     CAREERS.slice()
       .sort((a, b) => a.id.localeCompare(b.id))
